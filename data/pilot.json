@@ -1,0 +1,1710 @@
+{
+  "snapshot": {
+    "id": "0.124i-catalog-1",
+    "version": "0.124i",
+    "released": "2024-09-06",
+    "checked": "2026-12-12",
+    "releaseSource": "release",
+    "coverage": "以 0.124i 更新日志为锚，覆盖入口两端、同批用曲和此前明确代理首更的 30 个世界。公开资料交叉核验。",
+    "gaps": [
+      "Cipher Keyboard 入口最初的编辑分工仍待核实。已有 Nabisae 的世界级贡献署名。",
+      "入口和用曲按样本与当期公开记录交叉核验。各世界的游戏事件和历史改动尚未全量整理。",
+      "代理边已纳入能对应到具体首更版本和世界的个案。节点图继续按首作资料和图片许可补齐。"
+    ]
+  },
+  "sources": {
+    "release": {
+      "title": "制作维基 · 0.124i",
+      "url": "https://wikiwiki.jp/yumenikki-g3/changelog/22",
+      "locator": "0.124i · MAP2909 和曲目 835D"
+    },
+    "releaseWiki": {
+      "title": "Yume Wiki · 0.124i 版本记录",
+      "url": "https://yume.wiki/2kki/Version_History/0125-0121#Version_0.124i",
+      "locator": "2024 年 9 月 6 日 · Pillar of Rest 与曲目 0835D"
+    },
+    "debut": {
+      "title": "Yume Wiki · 0.120f patch 5",
+      "url": "https://yume.wiki/2kki/Version_History/0120-0116#Version_0.120f",
+      "locator": "Nabisae 首次发布的同批世界"
+    },
+    "nabisae": {
+      "title": "Yume Wiki · Nabisae 作者页",
+      "url": "https://yume.wiki/Category:Nabisae",
+      "locator": "加入日期 2023 年 8 月 21 日"
+    },
+    "early": {
+      "title": "Yume Wiki · 0.116c",
+      "url": "https://yume.wiki/2kki/Version_History/0120-0116#Version_0.116c",
+      "locator": "0.116c · octave、Towihanu、Astral World 首发及新增曲目 513"
+    },
+    "amoeba": {
+      "title": "Yume Wiki · Amoeba Woods",
+      "url": "https://yume.wiki/index.php?oldid=745482",
+      "locator": "BGM、MAP2909、主要作者与首次加入版本",
+      "revision": 745482,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "excerpt": "Amoeba Woods is an area accessible from the door on the T key of Cipher Keyboard.",
+      "fields": {
+        "首次加入": "0.120f patch 5",
+        "曲目文件": "Y2_y24u_00031_100.ogg",
+        "播放场景": "Pillar of Rest",
+        "音乐室编号": "835D"
+      }
+    },
+    "cipher": {
+      "title": "Yume Wiki · Cipher Keyboard",
+      "url": "https://yume.wiki/index.php?oldid=741542",
+      "locator": "主要作者、贡献者与连接",
+      "revision": 741542,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "excerpt": "Cipher Keyboard is one of the main areas accessible from the Nexus.",
+      "fields": {
+        "首次加入": "0.107e"
+      }
+    },
+    "astral": {
+      "title": "Yume Wiki · Astral World",
+      "url": "https://yume.wiki/index.php?oldid=741376",
+      "locator": "代理说明、主要作者与 BGM",
+      "revision": 741376,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "excerpt": "octave implemented this world on behalf of its creator Towihanu.",
+      "fields": {
+        "首次加入": "0.116c"
+      }
+    },
+    "chain": {
+      "title": "Yume Wiki · Chain World",
+      "url": "https://yume.wiki/index.php?oldid=612126",
+      "locator": "MAP2399、作者、首发版本",
+      "revision": 612126,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "excerpt": "Chain World is an area accessible from a chain painting in the Art Gallery.",
+      "fields": {
+        "首次加入": "0.121d"
+      }
+    },
+    "art": {
+      "title": "Yume Wiki · Art Gallery",
+      "url": "https://yume.wiki/index.php?oldid=746706",
+      "locator": "MAP0013、主要作者及 Chain World 入口",
+      "revision": 746706,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "excerpt": "The Art Gallery  is a hub area accessible from many different worlds, such as Blue Forest or Toy World.",
+      "fields": {
+        "首次加入": "0.070"
+      }
+    },
+    "magenta": {
+      "title": "Yume Wiki · Magenta Village",
+      "url": "https://yume.wiki/index.php?oldid=741811",
+      "locator": "作者及首次加入版本",
+      "revision": 741811,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "excerpt": "Magenta Village is an area accessible from the large pink gate in Amoeba Woods and from Paint Splatter Park.",
+      "fields": {
+        "首次加入": "0.120f patch 5"
+      }
+    },
+    "sandy": {
+      "title": "Yume Wiki · Sandy Cavern",
+      "url": "https://yume.wiki/index.php?oldid=741631",
+      "locator": "作者及首次加入版本",
+      "revision": 741631,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "excerpt": "The Sandy Cavern is an area accessible from a path through the trees to the northeast of the Magenta Village gate in the Amoeba Woods.",
+      "fields": {
+        "首次加入": "0.120f patch 5"
+      }
+    },
+    "changelog17": {
+      "title": "制作维基 · 0.121d 更新日志",
+      "url": "https://wikiwiki.jp/yumenikki-g3/changelog/17",
+      "locator": "新增 MAP0013 → MAP2399；MAP0822 → MAP2392 的入口图形调整"
+    },
+    "ports124i": {
+      "title": "制作维基 · 0.124i 既存地图改动",
+      "url": "https://wikiwiki.jp/yumenikki-g3/changelog/22",
+      "locator": "既存マップへの変更：按作者分段的地图号与新增入口"
+    },
+    "assets124i": {
+      "title": "制作维基 · 0.124i 音乐文件及编号",
+      "url": "https://wikiwiki.jp/yumenikki-g3/changelog/22",
+      "locator": "Music 与 SR 分室：0.124i 加入的文件和音乐室编号"
+    },
+    "sounds1000": {
+      "title": "Yume Wiki · 音乐一览 1001–1100",
+      "url": "https://yume.wiki/2kki/Soundtrack/1001-1100",
+      "locator": "1023、1075A/B、1076、1078、1079A、1080、1081 的作曲者与使用场景"
+    },
+    "proxyRegister": {
+      "title": "制作维基 · 代理实装担当表",
+      "url": "https://wikiwiki.jp/yumenikki-g3/代理実装/代理実装担当リスト",
+      "locator": "spiritbackup 与 delta_judgment 的首次更新及代理人"
+    },
+    "history120h": {
+      "title": "Yume Wiki · 0.120h patch 1",
+      "url": "https://yume.wiki/2kki/Version_History/0120-0116#Version_0.120h",
+      "locator": "spiritbackup、Horatsuki，Glacier Maze 与 White Black World 的首次实装"
+    },
+    "wiki-azure-arm-land": {
+      "title": "Yume Wiki · Azure Arm Land",
+      "url": "https://yume.wiki/index.php?oldid=665944",
+      "locator": "Locationbox · 世界版本、主创、地图编号及曲目字段",
+      "revision": 665944,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "fields": {
+        "首次加入": "0.124i",
+        "地图 ID": "3371, 3376",
+        "主创署名": "AcceleratingWind",
+        "条目所列 BGM": "DD_envelop / 1075A；DD_envelop / 1075B"
+      }
+    },
+    "wiki-demoscene-tapestry-club": {
+      "title": "Yume Wiki · Demoscene Tapestry Club",
+      "url": "https://yume.wiki/index.php?oldid=741673",
+      "locator": "Locationbox · 世界版本、主创、地图编号及曲目字段",
+      "revision": 741673,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "fields": {
+        "首次加入": "0.124i",
+        "地图 ID": "3372",
+        "主创署名": "AcceleratingWind",
+        "条目所列 BGM": "kot-chaebol / 1076"
+      }
+    },
+    "wiki-ox-horn-plaza": {
+      "title": "Yume Wiki · Ox Horn Plaza",
+      "url": "https://yume.wiki/index.php?oldid=614893",
+      "locator": "Locationbox · 世界版本、主创、地图编号及曲目字段",
+      "revision": 614893,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "fields": {
+        "首次加入": "0.124i",
+        "地图 ID": "3373",
+        "主创署名": "AcceleratingWind",
+        "条目所列 BGM": "Awind - Feelings / 1077"
+      }
+    },
+    "wiki-barcode-plains": {
+      "title": "Yume Wiki · Barcode Plains",
+      "url": "https://yume.wiki/index.php?oldid=743325",
+      "locator": "Locationbox · 世界版本、主创、地图编号及曲目字段",
+      "revision": 743325,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "fields": {
+        "首次加入": "0.124i",
+        "地图 ID": "3374, 3375, 3379",
+        "主创署名": "AcceleratingWind",
+        "条目所列 BGM": "gz1k-6-void2 / 1078"
+      }
+    },
+    "wiki-tarnished-chocolate-world": {
+      "title": "Yume Wiki · Tarnished Chocolate World",
+      "url": "https://yume.wiki/index.php?oldid=743021",
+      "locator": "Locationbox · 世界版本、主创、地图编号及曲目字段",
+      "revision": 743021,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "fields": {
+        "首次加入": "0.124i",
+        "地图 ID": "3377",
+        "主创署名": "AcceleratingWind",
+        "条目所列 BGM": "Colby_Erase / 1081"
+      }
+    },
+    "wiki-asphalt-monolith": {
+      "title": "Yume Wiki · Asphalt Monolith",
+      "url": "https://yume.wiki/index.php?oldid=614597",
+      "locator": "Locationbox · 世界版本、主创、地图编号及曲目字段",
+      "revision": 614597,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "fields": {
+        "首次加入": "0.124i",
+        "地图 ID": "3380, 3467, 3468",
+        "主创署名": "AcceleratingWind",
+        "条目所列 BGM": "joo_untitled2 / 1123；Awind - Asphalt / 1082"
+      }
+    },
+    "wiki-garden-festival": {
+      "title": "Yume Wiki · Garden Festival",
+      "url": "https://yume.wiki/index.php?oldid=741273",
+      "locator": "Locationbox · 世界版本、主创、地图编号及曲目字段",
+      "revision": 741273,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "fields": {
+        "首次加入": "0.124i",
+        "地图 ID": "3421",
+        "主创署名": "Holdery",
+        "条目所列 BGM": "Holdery_Garden_Festival_Main_Theme / 1084；Holdery_lending_a_hand_is_always_appreciated! / 1085；Holdery_Flower_Dance / 1086；Holdery_All_Alone / 1087；Holdery_Lending_A_Hand_Is_Always_Appreciated_Epilogue! / 1375；Holdery_Lively_Garden / 1376；Holdery_Recollection / 1377"
+      }
+    },
+    "wiki-dna-room": {
+      "title": "Yume Wiki · DNA Room",
+      "url": "https://yume.wiki/index.php?oldid=741535",
+      "locator": "Locationbox · 世界版本、主创、地图编号及曲目字段",
+      "revision": 741535,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "fields": {
+        "首次加入": "0.106b",
+        "地图 ID": "0755",
+        "主创署名": "Kuroku",
+        "条目所列 BGM": "家 / 355；kuro9 kyoku / 356"
+      }
+    },
+    "wiki-magic-nexus": {
+      "title": "Yume Wiki · Magic Nexus",
+      "url": "https://yume.wiki/index.php?oldid=639057",
+      "locator": "Locationbox · 世界版本、主创、地图编号及曲目字段",
+      "revision": 639057,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "fields": {
+        "首次加入": "0.121h patch 1",
+        "地图 ID": "2704",
+        "主创署名": "Stheven",
+        "条目所列 BGM": "jjj_escape / 1091；wishing / 1154；Stheven_Choirs"
+      }
+    },
+    "wiki-nefarious-chessboard": {
+      "title": "Yume Wiki · Nefarious Chessboard",
+      "url": "https://yume.wiki/index.php?oldid=741412",
+      "locator": "Locationbox · 世界版本、主创、地图编号及曲目字段",
+      "revision": 741412,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "fields": {
+        "首次加入": "0.120d patch 6",
+        "地图 ID": "2266",
+        "主创署名": "Bean",
+        "条目所列 BGM": "soundc / 426C；sounda / 129C；OP曲「ゆめ2っき」By音師竹内 / 002E"
+      }
+    },
+    "wiki-symbolon": {
+      "title": "Yume Wiki · Symbolon",
+      "url": "https://yume.wiki/index.php?oldid=741611",
+      "locator": "Locationbox · 世界版本、主创、地图编号及曲目字段",
+      "revision": 741611,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "fields": {
+        "首次加入": "0.106c",
+        "地图 ID": "0146, 0619",
+        "主创署名": "kuraud",
+        "条目所列 BGM": "qs0UrDFJ-bgm049_2x / 352A"
+      }
+    },
+    "wiki-waterlogged-flats": {
+      "title": "Yume Wiki · Waterlogged Flats",
+      "url": "https://yume.wiki/index.php?oldid=742102",
+      "locator": "Locationbox · 世界版本、主创、地图编号及曲目字段",
+      "revision": 742102,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "fields": {
+        "首次加入": "0.124d",
+        "地图 ID": "3248, 3249, 3250",
+        "主创署名": "Murasaki no Yume",
+        "条目所列 BGM": "konaki_atmos_05 / 528D；konaki_atmos_04 / 529B；n3-Tcs / 176F；moseni_lunaRv / 115G；y24u_00022 / 873B；kappa_13 / 399I"
+      }
+    },
+    "wiki-integer-world": {
+      "title": "Yume Wiki · Integer World",
+      "url": "https://yume.wiki/index.php?oldid=619980",
+      "locator": "Locationbox · 世界版本、主创、地图编号及曲目字段",
+      "revision": 619980,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "fields": {
+        "首次加入": "0.113i",
+        "地图 ID": "1391",
+        "主创署名": "spelude",
+        "条目所列 BGM": "uti-a2 / 027D"
+      }
+    },
+    "wiki-chocolate-world": {
+      "title": "Yume Wiki · Chocolate World",
+      "url": "https://yume.wiki/index.php?oldid=741239",
+      "locator": "Locationbox · 世界版本、主创、地图编号及曲目字段",
+      "revision": 741239,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "fields": {
+        "首次加入": "0.056",
+        "地图 ID": "0012",
+        "主创署名": "20",
+        "条目所列 BGM": "qs0UrDFJ-bgm054 / 040A"
+      }
+    },
+    "wiki-bleeding-heads-garden": {
+      "title": "Yume Wiki · Bleeding Heads Garden",
+      "url": "https://yume.wiki/index.php?oldid=741750",
+      "locator": "Locationbox · 世界版本、主创、地图编号及曲目字段",
+      "revision": 741750,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "fields": {
+        "首次加入": "0.112i",
+        "地图 ID": "0858, 0859",
+        "主创署名": "2i9",
+        "条目所列 BGM": "2i9_mus7 / 466"
+      }
+    },
+    "wiki-concrete-world": {
+      "title": "Yume Wiki · Concrete World",
+      "url": "https://yume.wiki/index.php?oldid=665657",
+      "locator": "Locationbox · 世界版本、主创、地图编号及曲目字段",
+      "revision": 665657,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "fields": {
+        "首次加入": "0.067",
+        "地图 ID": "0112, 0114, 0116",
+        "主创署名": "dedp",
+        "条目所列 BGM": "dedp_qs0UrDFJ_bgm076 / 055A；dedp_12 The Bosun Freaked / 020A"
+      }
+    },
+    "wiki-rapeseed-fields": {
+      "title": "Yume Wiki · Rapeseed Fields",
+      "url": "https://yume.wiki/index.php?oldid=741762",
+      "locator": "Locationbox · 世界版本、主创、地图编号及曲目字段",
+      "revision": 741762,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "fields": {
+        "首次加入": "0.102e",
+        "地图 ID": "0667",
+        "主创署名": "Mosenite",
+        "条目所列 BGM": "moseni_leaf / 116A"
+      }
+    },
+    "wiki-pattern-cubes-world": {
+      "title": "Yume Wiki · Pattern Cubes World",
+      "url": "https://yume.wiki/index.php?oldid=740746",
+      "locator": "Locationbox · 世界版本、主创、地图编号及曲目字段",
+      "revision": 740746,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "fields": {
+        "首次加入": "0.123h",
+        "地图 ID": "2907",
+        "主创署名": "Nabisae",
+        "条目所列 BGM": "Colby_Pebble / 1023"
+      }
+    },
+    "wiki-abandoned-campsite": {
+      "title": "Yume Wiki · Abandoned Campsite",
+      "url": "https://yume.wiki/index.php?oldid=741446",
+      "locator": "Locationbox · 世界版本、主创、地图编号及曲目字段",
+      "revision": 741446,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "fields": {
+        "首次加入": "0.121d",
+        "地图 ID": "2591 (Main Area), 2597 (Interiors), 3011 (Light Lady Tent)",
+        "主创署名": "delta_judgment",
+        "条目所列 BGM": "delta_song_1 / 767A, 767B, 767C"
+      }
+    },
+    "wiki-pointing-labyrinth": {
+      "title": "Yume Wiki · Pointing Labyrinth",
+      "url": "https://yume.wiki/index.php?oldid=741463",
+      "locator": "Locationbox · 世界版本、主创、地图编号及曲目字段",
+      "revision": 741463,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "fields": {
+        "首次加入": "0.121d",
+        "地图 ID": "2593, 3032",
+        "主创署名": "delta_judgment",
+        "条目所列 BGM": "delta_song_2 / 768A, 768B"
+      }
+    },
+    "wiki-pale-plateau": {
+      "title": "Yume Wiki · Pale Plateau",
+      "url": "https://yume.wiki/index.php?oldid=741855",
+      "locator": "Locationbox · 世界版本、主创、地图编号及曲目字段",
+      "revision": 741855,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "fields": {
+        "首次加入": "0.121d",
+        "地图 ID": "2592, 3816",
+        "主创署名": "delta_judgment",
+        "条目所列 BGM": "delta_song_3 / 769A；soundd / 133G"
+      }
+    },
+    "wiki-glacier-maze": {
+      "title": "Yume Wiki · Glacier Maze",
+      "url": "https://yume.wiki/index.php?oldid=742168",
+      "locator": "Locationbox · 世界版本、主创、地图编号及曲目字段",
+      "revision": 742168,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "fields": {
+        "首次加入": "0.120h patch 1",
+        "地图 ID": "2471, 2472",
+        "主创署名": "spiritbackup",
+        "条目所列 BGM": "Sea meta_edit / 696A；0109BGM5 / 220C；meta_bloom / 697"
+      }
+    },
+    "wiki-white-black-world": {
+      "title": "Yume Wiki · White Black World",
+      "url": "https://yume.wiki/index.php?oldid=745881",
+      "locator": "Locationbox · 世界版本、主创、地图编号及曲目字段",
+      "revision": 745881,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "fields": {
+        "首次加入": "0.120h patch 1",
+        "地图 ID": "2473",
+        "主创署名": "spiritbackup",
+        "条目所列 BGM": "kikai004 / 062F"
+      }
+    },
+    "history123h": {
+      "title": "Yume Wiki · 0.123h 版本记录",
+      "url": "https://yume.wiki/2kki/Version_History/0125-0121#Version_0.123h",
+      "locator": "Nabisae 加入 Pattern Cubes World，同版加入 1023"
+    }
+  },
+  "authors": [
+    {
+      "id": "nabisae",
+      "name": "Nabisae",
+      "aliases": [
+        "ナビサエ"
+      ],
+      "sources": [
+        "nabisae"
+      ],
+      "firstWorldEvidence": [
+        "debut",
+        "nabisae"
+      ],
+      "firstWorlds": [
+        "amoeba-woods",
+        "magenta-village",
+        "sandy-cavern"
+      ]
+    },
+    {
+      "id": "vanegi",
+      "name": "VANEGI",
+      "aliases": [],
+      "sources": [
+        "cipher"
+      ],
+      "firstWorlds": []
+    },
+    {
+      "id": "y24u",
+      "name": "Y24U",
+      "aliases": [],
+      "sources": [
+        "amoeba"
+      ],
+      "firstWorlds": [],
+      "roleNote": "本小样仅收录作曲署名。"
+    },
+    {
+      "id": "octave",
+      "name": "octave",
+      "aliases": [],
+      "sources": [
+        "astral",
+        "early"
+      ],
+      "firstWorlds": []
+    },
+    {
+      "id": "towihanu",
+      "name": "Towihanu",
+      "aliases": [],
+      "sources": [
+        "astral",
+        "early"
+      ],
+      "firstWorlds": []
+    },
+    {
+      "id": "20",
+      "name": "20",
+      "aliases": [],
+      "sources": [
+        "art"
+      ],
+      "firstWorlds": []
+    },
+    {
+      "id": "acceleratingwind",
+      "name": "AcceleratingWind",
+      "aliases": [],
+      "sources": [
+        "wiki-azure-arm-land"
+      ],
+      "firstWorlds": []
+    },
+    {
+      "id": "holdery",
+      "name": "Holdery",
+      "aliases": [],
+      "sources": [
+        "wiki-garden-festival"
+      ],
+      "firstWorlds": []
+    },
+    {
+      "id": "kuroku",
+      "name": "Kuroku",
+      "aliases": [],
+      "sources": [
+        "wiki-dna-room"
+      ],
+      "firstWorlds": []
+    },
+    {
+      "id": "stheven",
+      "name": "Stheven",
+      "aliases": [],
+      "sources": [
+        "wiki-magic-nexus"
+      ],
+      "firstWorlds": []
+    },
+    {
+      "id": "bean",
+      "name": "Bean",
+      "aliases": [],
+      "sources": [
+        "wiki-nefarious-chessboard"
+      ],
+      "firstWorlds": []
+    },
+    {
+      "id": "kuraud",
+      "name": "kuraud",
+      "aliases": [],
+      "sources": [
+        "wiki-symbolon"
+      ],
+      "firstWorlds": []
+    },
+    {
+      "id": "murasaki-no-yume",
+      "name": "Murasaki no Yume",
+      "aliases": [],
+      "sources": [
+        "wiki-waterlogged-flats"
+      ],
+      "firstWorlds": []
+    },
+    {
+      "id": "spelude",
+      "name": "spelude",
+      "aliases": [],
+      "sources": [
+        "wiki-integer-world"
+      ],
+      "firstWorlds": []
+    },
+    {
+      "id": "2i9",
+      "name": "2i9",
+      "aliases": [],
+      "sources": [
+        "wiki-bleeding-heads-garden"
+      ],
+      "firstWorlds": []
+    },
+    {
+      "id": "dedp",
+      "name": "dedp",
+      "aliases": [],
+      "sources": [
+        "wiki-concrete-world"
+      ],
+      "firstWorlds": []
+    },
+    {
+      "id": "mosenite",
+      "name": "Mosenite",
+      "aliases": [],
+      "sources": [
+        "wiki-rapeseed-fields"
+      ],
+      "firstWorlds": []
+    },
+    {
+      "id": "delta-judgment",
+      "name": "delta_judgment",
+      "aliases": [],
+      "sources": [
+        "wiki-abandoned-campsite"
+      ],
+      "firstWorlds": [
+        "abandoned-campsite",
+        "pale-plateau",
+        "pointing-labyrinth"
+      ],
+      "firstWorldEvidence": [
+        "changelog17",
+        "proxyRegister"
+      ]
+    },
+    {
+      "id": "spiritbackup",
+      "name": "spiritbackup",
+      "aliases": [],
+      "sources": [
+        "wiki-glacier-maze"
+      ],
+      "firstWorlds": [
+        "glacier-maze",
+        "white-black-world"
+      ],
+      "firstWorldEvidence": [
+        "history120h",
+        "proxyRegister"
+      ]
+    },
+    {
+      "id": "dollxtc",
+      "name": "dollxtc",
+      "aliases": [],
+      "sources": [
+        "sounds1000"
+      ],
+      "firstWorlds": []
+    },
+    {
+      "id": "kot",
+      "name": "KOT",
+      "aliases": [],
+      "sources": [
+        "sounds1000"
+      ],
+      "firstWorlds": []
+    },
+    {
+      "id": "825",
+      "name": "825",
+      "aliases": [],
+      "sources": [
+        "sounds1000"
+      ],
+      "firstWorlds": []
+    },
+    {
+      "id": "colby",
+      "name": "Colby",
+      "aliases": [],
+      "sources": [
+        "sounds1000"
+      ],
+      "firstWorlds": []
+    },
+    {
+      "id": "madoxy",
+      "name": "madoxy",
+      "aliases": [],
+      "sources": [
+        "sounds1000"
+      ],
+      "firstWorlds": []
+    },
+    {
+      "id": "lavenderhearts",
+      "name": "lavenderhearts",
+      "aliases": [],
+      "sources": [
+        "sounds1000"
+      ],
+      "firstWorlds": []
+    },
+    {
+      "id": "aku",
+      "name": "aku",
+      "aliases": [],
+      "sources": [
+        "changelog17",
+        "chain"
+      ],
+      "firstWorlds": []
+    },
+    {
+      "id": "horatsuki",
+      "name": "Horatsuki",
+      "aliases": [],
+      "sources": [
+        "proxyRegister"
+      ],
+      "firstWorlds": []
+    }
+  ],
+  "worlds": [
+    {
+      "id": "amoeba-woods",
+      "name": "Amoeba Woods",
+      "added": "0.120f patch 5",
+      "authors": [
+        "nabisae"
+      ],
+      "sources": [
+        "amoeba",
+        "debut"
+      ]
+    },
+    {
+      "id": "magenta-village",
+      "name": "Magenta Village",
+      "added": "0.120f patch 5",
+      "authors": [
+        "nabisae"
+      ],
+      "sources": [
+        "magenta",
+        "debut"
+      ]
+    },
+    {
+      "id": "sandy-cavern",
+      "name": "Sandy Cavern",
+      "added": "0.120f patch 5",
+      "authors": [
+        "nabisae"
+      ],
+      "sources": [
+        "sandy",
+        "debut"
+      ]
+    },
+    {
+      "id": "cipher-keyboard",
+      "name": "Cipher Keyboard",
+      "added": "0.107e",
+      "authors": [
+        "vanegi"
+      ],
+      "sources": [
+        "cipher"
+      ]
+    },
+    {
+      "id": "astral-world",
+      "name": "Astral World",
+      "added": "0.116c",
+      "authors": [
+        "towihanu"
+      ],
+      "sources": [
+        "astral",
+        "early"
+      ]
+    },
+    {
+      "id": "chain-world",
+      "name": "Chain World",
+      "added": "0.121d",
+      "authors": [
+        "nabisae"
+      ],
+      "sources": [
+        "chain",
+        "changelog17"
+      ]
+    },
+    {
+      "id": "art-gallery",
+      "name": "Art Gallery",
+      "added": "0.070",
+      "authors": [
+        "20"
+      ],
+      "sources": [
+        "art",
+        "changelog17"
+      ]
+    },
+    {
+      "id": "azure-arm-land",
+      "name": "Azure Arm Land",
+      "added": "0.124i",
+      "authors": [
+        "acceleratingwind"
+      ],
+      "sources": [
+        "wiki-azure-arm-land"
+      ]
+    },
+    {
+      "id": "demoscene-tapestry-club",
+      "name": "Demoscene Tapestry Club",
+      "added": "0.124i",
+      "authors": [
+        "acceleratingwind"
+      ],
+      "sources": [
+        "wiki-demoscene-tapestry-club"
+      ]
+    },
+    {
+      "id": "ox-horn-plaza",
+      "name": "Ox Horn Plaza",
+      "added": "0.124i",
+      "authors": [
+        "acceleratingwind"
+      ],
+      "sources": [
+        "wiki-ox-horn-plaza"
+      ]
+    },
+    {
+      "id": "barcode-plains",
+      "name": "Barcode Plains",
+      "added": "0.124i",
+      "authors": [
+        "acceleratingwind"
+      ],
+      "sources": [
+        "wiki-barcode-plains"
+      ]
+    },
+    {
+      "id": "tarnished-chocolate-world",
+      "name": "Tarnished Chocolate World",
+      "added": "0.124i",
+      "authors": [
+        "acceleratingwind"
+      ],
+      "sources": [
+        "wiki-tarnished-chocolate-world"
+      ]
+    },
+    {
+      "id": "asphalt-monolith",
+      "name": "Asphalt Monolith",
+      "added": "0.124i",
+      "authors": [
+        "acceleratingwind"
+      ],
+      "sources": [
+        "wiki-asphalt-monolith"
+      ]
+    },
+    {
+      "id": "garden-festival",
+      "name": "Garden Festival",
+      "added": "0.124i",
+      "authors": [
+        "holdery"
+      ],
+      "sources": [
+        "wiki-garden-festival"
+      ]
+    },
+    {
+      "id": "dna-room",
+      "name": "DNA Room",
+      "added": "0.106b",
+      "authors": [
+        "kuroku"
+      ],
+      "sources": [
+        "wiki-dna-room"
+      ]
+    },
+    {
+      "id": "magic-nexus",
+      "name": "Magic Nexus",
+      "added": "0.121h patch 1",
+      "authors": [
+        "stheven"
+      ],
+      "sources": [
+        "wiki-magic-nexus"
+      ]
+    },
+    {
+      "id": "nefarious-chessboard",
+      "name": "Nefarious Chessboard",
+      "added": "0.120d patch 6",
+      "authors": [
+        "bean"
+      ],
+      "sources": [
+        "wiki-nefarious-chessboard"
+      ]
+    },
+    {
+      "id": "symbolon",
+      "name": "Symbolon",
+      "added": "0.106c",
+      "authors": [
+        "kuraud"
+      ],
+      "sources": [
+        "wiki-symbolon"
+      ]
+    },
+    {
+      "id": "waterlogged-flats",
+      "name": "Waterlogged Flats",
+      "added": "0.124d",
+      "authors": [
+        "murasaki-no-yume"
+      ],
+      "sources": [
+        "wiki-waterlogged-flats"
+      ]
+    },
+    {
+      "id": "integer-world",
+      "name": "Integer World",
+      "added": "0.113i",
+      "authors": [
+        "spelude"
+      ],
+      "sources": [
+        "wiki-integer-world"
+      ]
+    },
+    {
+      "id": "chocolate-world",
+      "name": "Chocolate World",
+      "added": "0.056",
+      "authors": [
+        "20"
+      ],
+      "sources": [
+        "wiki-chocolate-world"
+      ]
+    },
+    {
+      "id": "bleeding-heads-garden",
+      "name": "Bleeding Heads Garden",
+      "added": "0.112i",
+      "authors": [
+        "2i9"
+      ],
+      "sources": [
+        "wiki-bleeding-heads-garden"
+      ]
+    },
+    {
+      "id": "concrete-world",
+      "name": "Concrete World",
+      "added": "0.067",
+      "authors": [
+        "dedp"
+      ],
+      "sources": [
+        "wiki-concrete-world"
+      ]
+    },
+    {
+      "id": "rapeseed-fields",
+      "name": "Rapeseed Fields",
+      "added": "0.102e",
+      "authors": [
+        "mosenite"
+      ],
+      "sources": [
+        "wiki-rapeseed-fields"
+      ]
+    },
+    {
+      "id": "pattern-cubes-world",
+      "name": "Pattern Cubes World",
+      "added": "0.123h",
+      "authors": [
+        "nabisae"
+      ],
+      "sources": [
+        "wiki-pattern-cubes-world"
+      ]
+    },
+    {
+      "id": "abandoned-campsite",
+      "name": "Abandoned Campsite",
+      "added": "0.121d",
+      "authors": [
+        "delta-judgment"
+      ],
+      "sources": [
+        "wiki-abandoned-campsite"
+      ]
+    },
+    {
+      "id": "pointing-labyrinth",
+      "name": "Pointing Labyrinth",
+      "added": "0.121d",
+      "authors": [
+        "delta-judgment"
+      ],
+      "sources": [
+        "wiki-pointing-labyrinth"
+      ]
+    },
+    {
+      "id": "pale-plateau",
+      "name": "Pale Plateau",
+      "added": "0.121d",
+      "authors": [
+        "delta-judgment"
+      ],
+      "sources": [
+        "wiki-pale-plateau"
+      ]
+    },
+    {
+      "id": "glacier-maze",
+      "name": "Glacier Maze",
+      "added": "0.120h patch 1",
+      "authors": [
+        "spiritbackup"
+      ],
+      "sources": [
+        "wiki-glacier-maze"
+      ]
+    },
+    {
+      "id": "white-black-world",
+      "name": "White Black World",
+      "added": "0.120h patch 1",
+      "authors": [
+        "spiritbackup"
+      ],
+      "sources": [
+        "wiki-white-black-world"
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "id": "y24u-00031",
+      "name": "y24u_00031",
+      "authors": [
+        "y24u"
+      ],
+      "sources": [
+        "amoeba",
+        "releaseWiki"
+      ]
+    },
+    {
+      "id": "octave-03",
+      "name": "octave_03",
+      "authors": [
+        "octave"
+      ],
+      "sources": [
+        "astral"
+      ]
+    },
+    {
+      "id": "dd-envelop",
+      "name": "DD_envelop",
+      "authors": [
+        "dollxtc"
+      ],
+      "sources": [
+        "assets124i",
+        "wiki-azure-arm-land",
+        "sounds1000"
+      ]
+    },
+    {
+      "id": "kot-chaebol",
+      "name": "kot-chaebol",
+      "authors": [
+        "kot"
+      ],
+      "sources": [
+        "assets124i",
+        "wiki-demoscene-tapestry-club",
+        "sounds1000"
+      ]
+    },
+    {
+      "id": "gz1k-6-void2",
+      "name": "gz1k-6-void2",
+      "authors": [
+        "825"
+      ],
+      "sources": [
+        "assets124i",
+        "wiki-barcode-plains",
+        "sounds1000"
+      ]
+    },
+    {
+      "id": "colby-erase",
+      "name": "Colby_Erase",
+      "authors": [
+        "colby"
+      ],
+      "sources": [
+        "assets124i",
+        "wiki-tarnished-chocolate-world",
+        "sounds1000"
+      ]
+    },
+    {
+      "id": "madoxy-35",
+      "name": "madoxy_35",
+      "authors": [
+        "madoxy"
+      ],
+      "sources": [
+        "assets124i",
+        "wiki-barcode-plains",
+        "sounds1000"
+      ]
+    },
+    {
+      "id": "lavenderhearts-octopus",
+      "name": "lavenderhearts_octopus",
+      "authors": [
+        "lavenderhearts"
+      ],
+      "sources": [
+        "releaseWiki",
+        "wiki-barcode-plains",
+        "sounds1000"
+      ]
+    },
+    {
+      "id": "quarantine",
+      "name": "quarantine",
+      "authors": [
+        "aku"
+      ],
+      "sources": [
+        "changelog17",
+        "chain"
+      ]
+    },
+    {
+      "id": "colby-pebble",
+      "name": "Colby_Pebble",
+      "authors": [
+        "colby"
+      ],
+      "sources": [
+        "wiki-pattern-cubes-world",
+        "sounds1000"
+      ]
+    }
+  ],
+  "passages": [
+    {
+      "id": "cipher-blue-hallway",
+      "from": "cipher-keyboard",
+      "to": "amoeba-woods",
+      "sources": [
+        "cipher",
+        "amoeba",
+        "changelog17"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "music-amoeba-y24u",
+      "type": "music",
+      "world": "amoeba-woods",
+      "track": "y24u-00031",
+      "status": "verified",
+      "version": "0.124i",
+      "sources": [
+        "amoeba",
+        "releaseWiki",
+        "release"
+      ],
+      "observations": [
+        "Pillar of Rest（地图 2909）使用 y24u_00031，音乐室编号 835D。版本记录将该场景与 835D 均列为本版新增。"
+      ]
+    },
+    {
+      "id": "music-astral-octave",
+      "type": "music",
+      "world": "astral-world",
+      "track": "octave-03",
+      "status": "verified",
+      "version": "0.116c",
+      "sources": [
+        "astral",
+        "early"
+      ],
+      "observations": [
+        "Astral World 与音乐室编号 513 同在 0.116c 加入。世界条目标明对应曲目 octave_03、作曲者 octave。"
+      ]
+    },
+    {
+      "id": "contrib-chain-entry",
+      "type": "contribution",
+      "actor": "nabisae",
+      "world": "art-gallery",
+      "subtype": "connection",
+      "destination": "chain-world",
+      "status": "verified",
+      "version": "0.121d",
+      "sources": [
+        "changelog17",
+        "chain",
+        "art"
+      ],
+      "observations": [
+        "在 Art Gallery 的 MAP0013 新增前往 Chain World（MAP2399）的入口。游戏通行由 Art Gallery 指向 Chain World；作者贡献方向为 Nabisae 指向 20。"
+      ]
+    },
+    {
+      "id": "contrib-cipher-entry",
+      "type": "contribution",
+      "actor": "nabisae",
+      "world": "cipher-keyboard",
+      "subtype": "connection",
+      "destination": "amoeba-woods",
+      "passage": "cipher-blue-hallway",
+      "status": "pending",
+      "version": "0.120f patch 5",
+      "sources": [
+        "cipher",
+        "debut",
+        "changelog17"
+      ],
+      "observations": [
+        "文档记录首发通路及后续入口图形改动。新增事件的归属待核。"
+      ]
+    },
+    {
+      "id": "contrib-cipher-credit",
+      "type": "contribution",
+      "actor": "nabisae",
+      "world": "cipher-keyboard",
+      "subtype": "unspecified",
+      "status": "verified",
+      "version": "0.124i",
+      "sources": [
+        "cipher",
+        "debut",
+        "changelog17"
+      ],
+      "observations": [
+        "Cipher Keyboard 列 Nabisae 为贡献者；这一条保留世界级署名，连接子类有独立待核证据。"
+      ]
+    },
+    {
+      "id": "proxy-astral",
+      "type": "proxy",
+      "actor": "octave",
+      "world": "astral-world",
+      "recipient": "towihanu",
+      "status": "verified",
+      "version": "0.116c",
+      "sources": [
+        "astral",
+        "early"
+      ],
+      "observations": [
+        "世界条目记载 octave 代 Towihanu 实装 Astral World；0.116c 版本记录列出双方及该世界首次加入。"
+      ]
+    },
+    {
+      "id": "contrib-0755-3371",
+      "type": "contribution",
+      "actor": "acceleratingwind",
+      "world": "dna-room",
+      "subtype": "connection",
+      "destination": "azure-arm-land",
+      "status": "verified",
+      "version": "0.124i",
+      "sources": [
+        "ports124i",
+        "wiki-dna-room",
+        "wiki-azure-arm-land"
+      ],
+      "observations": [
+        "AcceleratingWind 在 DNA Room（MAP0755）增加通往 Azure Arm Land（MAP3371）的入口。该操作列在制作日志的既存地图改动中。"
+      ]
+    },
+    {
+      "id": "contrib-2704-3371",
+      "type": "contribution",
+      "actor": "acceleratingwind",
+      "world": "magic-nexus",
+      "subtype": "connection",
+      "destination": "azure-arm-land",
+      "status": "verified",
+      "version": "0.124i",
+      "sources": [
+        "ports124i",
+        "wiki-magic-nexus",
+        "wiki-azure-arm-land"
+      ],
+      "observations": [
+        "AcceleratingWind 在 Magic Nexus（MAP2704）增加通往 Azure Arm Land（MAP3371）的入口。该操作列在制作日志的既存地图改动中。"
+      ]
+    },
+    {
+      "id": "contrib-2266-3371",
+      "type": "contribution",
+      "actor": "acceleratingwind",
+      "world": "nefarious-chessboard",
+      "subtype": "connection",
+      "destination": "azure-arm-land",
+      "status": "verified",
+      "version": "0.124i",
+      "sources": [
+        "ports124i",
+        "wiki-nefarious-chessboard",
+        "wiki-azure-arm-land"
+      ],
+      "observations": [
+        "AcceleratingWind 在 Nefarious Chessboard（MAP2266）增加通往 Azure Arm Land（MAP3371）的入口。该操作列在制作日志的既存地图改动中。"
+      ]
+    },
+    {
+      "id": "contrib-0146-3372",
+      "type": "contribution",
+      "actor": "acceleratingwind",
+      "world": "symbolon",
+      "subtype": "connection",
+      "destination": "demoscene-tapestry-club",
+      "status": "verified",
+      "version": "0.124i",
+      "sources": [
+        "ports124i",
+        "wiki-symbolon",
+        "wiki-demoscene-tapestry-club"
+      ],
+      "observations": [
+        "AcceleratingWind 在 Symbolon（MAP0146）增加通往 Demoscene Tapestry Club（MAP3372）的入口。该操作列在制作日志的既存地图改动中。"
+      ]
+    },
+    {
+      "id": "contrib-3248-3373",
+      "type": "contribution",
+      "actor": "acceleratingwind",
+      "world": "waterlogged-flats",
+      "subtype": "connection",
+      "destination": "ox-horn-plaza",
+      "status": "verified",
+      "version": "0.124i",
+      "sources": [
+        "ports124i",
+        "wiki-waterlogged-flats",
+        "wiki-ox-horn-plaza"
+      ],
+      "observations": [
+        "AcceleratingWind 在 Waterlogged Flats（MAP3248）增加通往 Ox Horn Plaza（MAP3373）的入口。该操作列在制作日志的既存地图改动中。"
+      ]
+    },
+    {
+      "id": "contrib-1391-3374",
+      "type": "contribution",
+      "actor": "acceleratingwind",
+      "world": "integer-world",
+      "subtype": "connection",
+      "destination": "barcode-plains",
+      "status": "verified",
+      "version": "0.124i",
+      "sources": [
+        "ports124i",
+        "wiki-integer-world",
+        "wiki-barcode-plains"
+      ],
+      "observations": [
+        "AcceleratingWind 在 Integer World（MAP1391）增加通往 Barcode Plains（MAP3374）的入口。该操作列在制作日志的既存地图改动中。"
+      ]
+    },
+    {
+      "id": "contrib-0012-3377",
+      "type": "contribution",
+      "actor": "acceleratingwind",
+      "world": "chocolate-world",
+      "subtype": "connection",
+      "destination": "tarnished-chocolate-world",
+      "status": "verified",
+      "version": "0.124i",
+      "sources": [
+        "ports124i",
+        "wiki-chocolate-world",
+        "wiki-tarnished-chocolate-world"
+      ],
+      "observations": [
+        "AcceleratingWind 在 Chocolate World（MAP0012）增加通往 Tarnished Chocolate World（MAP3377）的入口。该操作列在制作日志的既存地图改动中。"
+      ]
+    },
+    {
+      "id": "contrib-0858-3377",
+      "type": "contribution",
+      "actor": "acceleratingwind",
+      "world": "bleeding-heads-garden",
+      "subtype": "connection",
+      "destination": "tarnished-chocolate-world",
+      "status": "verified",
+      "version": "0.124i",
+      "sources": [
+        "ports124i",
+        "wiki-bleeding-heads-garden",
+        "wiki-tarnished-chocolate-world"
+      ],
+      "observations": [
+        "AcceleratingWind 在 Bleeding Heads Garden（MAP0858）增加通往 Tarnished Chocolate World（MAP3377）的入口。该操作列在制作日志的既存地图改动中。"
+      ]
+    },
+    {
+      "id": "contrib-2907-3377",
+      "type": "contribution",
+      "actor": "acceleratingwind",
+      "world": "pattern-cubes-world",
+      "subtype": "connection",
+      "destination": "tarnished-chocolate-world",
+      "status": "verified",
+      "version": "0.124i",
+      "sources": [
+        "ports124i",
+        "wiki-pattern-cubes-world",
+        "wiki-tarnished-chocolate-world"
+      ],
+      "observations": [
+        "AcceleratingWind 在 Pattern Cubes World（MAP2907）增加通往 Tarnished Chocolate World（MAP3377）的入口。该操作列在制作日志的既存地图改动中。"
+      ]
+    },
+    {
+      "id": "contrib-0116-3380",
+      "type": "contribution",
+      "actor": "acceleratingwind",
+      "world": "concrete-world",
+      "subtype": "connection",
+      "destination": "asphalt-monolith",
+      "status": "verified",
+      "version": "0.124i",
+      "sources": [
+        "ports124i",
+        "wiki-concrete-world",
+        "wiki-asphalt-monolith"
+      ],
+      "observations": [
+        "AcceleratingWind 在 Concrete World（MAP0116）增加通往 Asphalt Monolith（MAP3380）的入口。该操作列在制作日志的既存地图改动中。"
+      ]
+    },
+    {
+      "id": "contrib-0667-3421",
+      "type": "contribution",
+      "actor": "holdery",
+      "world": "rapeseed-fields",
+      "subtype": "connection",
+      "destination": "garden-festival",
+      "status": "verified",
+      "version": "0.124i",
+      "sources": [
+        "ports124i",
+        "wiki-rapeseed-fields",
+        "wiki-garden-festival"
+      ],
+      "observations": [
+        "Holdery 在 Rapeseed Fields（MAP0667）增加通往 Garden Festival（MAP3421）的入口。该操作列在制作日志的既存地图改动中。"
+      ]
+    },
+    {
+      "id": "music-azure-arm-land-dd-envelop",
+      "type": "music",
+      "world": "azure-arm-land",
+      "track": "dd-envelop",
+      "status": "verified",
+      "version": "0.124i",
+      "sources": [
+        "assets124i",
+        "wiki-azure-arm-land",
+        "sounds1000"
+      ],
+      "observations": [
+        "普通场景和 Giant Hand（两种速度合为一首）使用 DD_envelop（音乐室 1075A / 1075B），作曲署名为 dollxtc。用曲和版本依据见下列来源。"
+      ]
+    },
+    {
+      "id": "music-demoscene-tapestry-club-kot-chaebol",
+      "type": "music",
+      "world": "demoscene-tapestry-club",
+      "track": "kot-chaebol",
+      "status": "verified",
+      "version": "0.124i",
+      "sources": [
+        "assets124i",
+        "wiki-demoscene-tapestry-club",
+        "sounds1000"
+      ],
+      "observations": [
+        "条目列为使用 kot-chaebol（音乐室 1076），作曲署名为 KOT。用曲和版本依据见下列来源。"
+      ]
+    },
+    {
+      "id": "music-barcode-plains-gz1k-6-void2",
+      "type": "music",
+      "world": "barcode-plains",
+      "track": "gz1k-6-void2",
+      "status": "verified",
+      "version": "0.124i",
+      "sources": [
+        "assets124i",
+        "wiki-barcode-plains",
+        "sounds1000"
+      ],
+      "observations": [
+        "条目列为使用 gz1k-6-void2（音乐室 1078），作曲署名为 825。用曲和版本依据见下列来源。"
+      ]
+    },
+    {
+      "id": "music-tarnished-chocolate-world-colby-erase",
+      "type": "music",
+      "world": "tarnished-chocolate-world",
+      "track": "colby-erase",
+      "status": "verified",
+      "version": "0.124i",
+      "sources": [
+        "assets124i",
+        "wiki-tarnished-chocolate-world",
+        "sounds1000"
+      ],
+      "observations": [
+        "条目列为使用 Colby_Erase（音乐室 1081），作曲署名为 Colby。用曲和版本依据见下列来源。"
+      ]
+    },
+    {
+      "id": "music-barcode-plains-madoxy-35",
+      "type": "music",
+      "world": "barcode-plains",
+      "track": "madoxy-35",
+      "status": "verified",
+      "version": "0.124i",
+      "sources": [
+        "assets124i",
+        "wiki-barcode-plains",
+        "sounds1000"
+      ],
+      "observations": [
+        "It Hurts使用 madoxy_35（音乐室 1079A），作曲署名为 madoxy。用曲和版本依据见下列来源。"
+      ]
+    },
+    {
+      "id": "music-barcode-plains-lavenderhearts-octopus",
+      "type": "music",
+      "world": "barcode-plains",
+      "track": "lavenderhearts-octopus",
+      "status": "verified",
+      "version": "0.124i",
+      "sources": [
+        "releaseWiki",
+        "wiki-barcode-plains",
+        "sounds1000"
+      ],
+      "observations": [
+        "Windmill Lake使用 lavenderhearts_octopus（音乐室 1080），作曲署名为 lavenderhearts。用曲和版本依据见下列来源。"
+      ]
+    },
+    {
+      "id": "music-chain-world-quarantine",
+      "type": "music",
+      "world": "chain-world",
+      "track": "quarantine",
+      "status": "verified",
+      "version": "0.121d",
+      "sources": [
+        "changelog17",
+        "chain"
+      ],
+      "observations": [
+        "条目列为使用 quarantine（音乐室 763），作曲署名为 aku。用曲和版本依据见下列来源。"
+      ]
+    },
+    {
+      "id": "music-pattern-cubes-world-colby-pebble",
+      "type": "music",
+      "world": "pattern-cubes-world",
+      "track": "colby-pebble",
+      "status": "verified",
+      "version": "0.123h",
+      "sources": [
+        "history123h",
+        "wiki-pattern-cubes-world",
+        "sounds1000"
+      ],
+      "observations": [
+        "Pattern Cubes World 与音乐室编号 1023 同在 0.123h 加入。曲目表明确把 1023 对应到这个世界，并署名 Colby。"
+      ]
+    },
+    {
+      "id": "proxy-abandoned-campsite",
+      "type": "proxy",
+      "actor": "nabisae",
+      "world": "abandoned-campsite",
+      "recipient": "delta-judgment",
+      "status": "verified",
+      "version": "0.121d",
+      "sources": [
+        "proxyRegister",
+        "changelog17",
+        "wiki-abandoned-campsite"
+      ],
+      "observations": [
+        "制作维基的代理表记载 Nabisae 对应 delta_judgment。首更版本 0.121d 的更新记录列有这一世界，世界页面的首发版本与主创署名相符。"
+      ]
+    },
+    {
+      "id": "proxy-pointing-labyrinth",
+      "type": "proxy",
+      "actor": "nabisae",
+      "world": "pointing-labyrinth",
+      "recipient": "delta-judgment",
+      "status": "verified",
+      "version": "0.121d",
+      "sources": [
+        "proxyRegister",
+        "changelog17",
+        "wiki-pointing-labyrinth"
+      ],
+      "observations": [
+        "制作维基的代理表记载 Nabisae 对应 delta_judgment。首更版本 0.121d 的更新记录列有这一世界，世界页面的首发版本与主创署名相符。"
+      ]
+    },
+    {
+      "id": "proxy-pale-plateau",
+      "type": "proxy",
+      "actor": "nabisae",
+      "world": "pale-plateau",
+      "recipient": "delta-judgment",
+      "status": "verified",
+      "version": "0.121d",
+      "sources": [
+        "proxyRegister",
+        "changelog17",
+        "wiki-pale-plateau"
+      ],
+      "observations": [
+        "制作维基的代理表记载 Nabisae 对应 delta_judgment。首更版本 0.121d 的更新记录列有这一世界，世界页面的首发版本与主创署名相符。"
+      ]
+    },
+    {
+      "id": "proxy-glacier-maze",
+      "type": "proxy",
+      "actor": "horatsuki",
+      "world": "glacier-maze",
+      "recipient": "spiritbackup",
+      "status": "verified",
+      "version": "0.120h patch 1",
+      "sources": [
+        "proxyRegister",
+        "history120h",
+        "wiki-glacier-maze"
+      ],
+      "observations": [
+        "制作维基的代理表记载 Horatsuki 对应 spiritbackup。首更版本 0.120h patch 1 的更新记录列有这一世界，世界页面的首发版本与主创署名相符。"
+      ]
+    },
+    {
+      "id": "proxy-white-black-world",
+      "type": "proxy",
+      "actor": "horatsuki",
+      "world": "white-black-world",
+      "recipient": "spiritbackup",
+      "status": "verified",
+      "version": "0.120h patch 1",
+      "sources": [
+        "proxyRegister",
+        "history120h",
+        "wiki-white-black-world"
+      ],
+      "observations": [
+        "制作维基的代理表记载 Horatsuki 对应 spiritbackup。首更版本 0.120h patch 1 的更新记录列有这一世界，世界页面的首发版本与主创署名相符。"
+      ]
+    }
+  ]
+}

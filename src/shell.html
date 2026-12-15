@@ -1,0 +1,61 @@
+<div class="viewport" aria-label="作者关系画布">
+  <div id="graph" aria-hidden="true"></div>
+</div>
+<form class="toolbar pixel-panel" id="filters" role="search">
+  <div class="search-control" id="search-control">
+    <label for="author-search">搜索</label>
+    <input id="author-search" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false">
+    <ul id="search-results" class="search-results pixel-panel" role="listbox" hidden></ul>
+  </div>
+  <button type="button" class="mobile-controls-toggle" id="toggle-controls" aria-label="展开筛选" aria-controls="extra-controls" aria-expanded="false">☰</button>
+  <div id="extra-controls" class="extra-controls">
+    <div class="scope-controls">
+    <label>作者 <select id="author-select"><option value="">全部</option></select></label>
+    <fieldset class="kinds">
+      <legend class="visually-hidden">关系类型</legend>
+      <label class="music"><input type="checkbox" name="type" value="music" checked> 音乐</label>
+      <label class="contribution"><input type="checkbox" name="type" value="contribution" checked> 贡献</label>
+      <label class="proxy"><input type="checkbox" name="type" value="proxy" checked> 代理</label>
+    </fieldset>
+    </div>
+    <div class="relationship-controls">
+    <label>方向 <select id="direction"><option value="all">全部</option><option value="out">流出</option><option value="in">流入</option></select></label>
+    <label>贡献 <select id="contribution"><option value="all">全部</option><option value="connection">连接</option><option value="unspecified">内容未注明</option></select></label>
+    <button type="button" id="clear-focus">重置</button>
+    <button type="button" id="fit-view">适应画布</button>
+    </div>
+  </div>
+</form>
+<div class="side-tabs" aria-label="侧边面板">
+  <button type="button" id="toggle-authors" aria-controls="sidebar" aria-expanded="false">作者</button>
+  <button type="button" id="toggle-worlds" aria-controls="sidebar" aria-expanded="false" hidden>世界</button>
+  <button type="button" id="toggle-evidence" aria-controls="sidebar" aria-expanded="false">关系</button>
+</div>
+<aside id="sidebar" class="sidebar pixel-panel" aria-labelledby="panel-title" hidden>
+  <div class="panel-header"><h2 id="panel-title" tabindex="-1">关系证据</h2><button id="close-panel" type="button" aria-label="收起面板">×</button></div>
+  <div id="author-panel" hidden><ul id="authors"></ul></div>
+  <div id="world-panel" hidden>
+    <label>搜索世界或作者 <input id="world-search" type="search" autocomplete="off"></label>
+    <label>范围 <select id="world-scope"><option value="all">全部公开目录</option><option value="snapshot">关系快照版本</option><option value="unknown">快照版本未确认</option></select></label>
+    <p id="world-count" class="muted" role="status"></p>
+    <ul id="world-results"></ul>
+    <button type="button" id="world-next">显示更多</button>
+  </div>
+  <div id="relation-panel">
+    <div id="details"></div>
+    <ul id="relationships"></ul>
+    <p id="status" role="status"></p>
+  </div>
+</aside>
+<button type="button" id="toggle-options" class="bottom-tab" aria-controls="view-options" aria-expanded="false">⌃ 图例与设置</button>
+<section id="view-options" class="view-options pixel-panel" aria-label="图例与设置" hidden>
+  <label>布局 <select id="layout-mode"><option value="free">自由布局</option><option value="year">按加入年份</option></select></label>
+  <label>标签 <select id="label-display"><option value="all">全部</option><option value="focus">选中与悬停</option><option value="none">隐藏</option></select></label>
+  <button type="button" id="coverage">快照与来源</button>
+  <p><span class="music">音乐</span> · <span class="contribution">贡献</span> · <span class="proxy">代理</span> · 箭头指向关系对象，线宽表示证据数。</p>
+</section>
+<footer class="footer">
+  <h1>梦2记作者关系图</h1>
+  <span id="version"></span> · <span id="data-date"></span>
+  <a href="third-party.txt" id="licenses">许可与署名</a>
+</footer>

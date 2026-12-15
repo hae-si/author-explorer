@@ -1,0 +1,4 @@
+/docs/
+/dist/
+/node_modules/
+/data/current.json.*.tmp

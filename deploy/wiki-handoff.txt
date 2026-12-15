@@ -1,0 +1,14 @@
+梦2记作者关系图 · 上线前安装说明
+
+由目标维基界面管理员执行以下操作。优先在「梦2记作者关系图/测试」验收，完成后再建立正式入口。
+
+1. 创建「梦2记作者关系图/数据.json」，内容模型选 JSON，粘贴 data.json。若新页面默认是维基文本，按站点界面用 Special:ChangeContentModel 转成 JSON，再保存并在未登录状态确认可读。
+2. 创建「梦2记作者关系图/许可」，以维基文本粘贴 licenses.wikitext。
+3. 将两个 Gadget-author-explorer 文件的内容分别保存为 MediaWiki:Gadget-author-explorer.js 和 MediaWiki:Gadget-author-explorer.css。将 gadget-label.wikitext 保存到 MediaWiki:Gadget-author-explorer。
+4. 把 gadget-definition.wikitext 的一行加入 MediaWiki:Gadgets-definition。如果页面为空，先加节标题 == 图谱 ==。旧条目保留。
+5. 把 mount.wikitext 贴到测试页。该片段含专用分类，只在有此分类的普通浏览页面加载。正式页使用同一片段。用访客会话检查测试页、手机皮肤、普通条目及页面历史。
+6. 检查站内数据修订、全量世界和作者目录（含版本筛选）、搜索、三种边、来源跳转及许可页。图谱数据载入失败时页面应标注使用上次载入的版本或随包附带的快照。
+
+启用自动发布前，准备可编辑指定 JSON 页的独立账号。安装 Gadget 需要界面管理员；数据账号的写入验证与发布分开。项目源目录的 README 和部署文档记录了试运行、上线与回滚命令。
+
+从旧 Gadget 升级时，先保存新版 JS，再替换 JSON 数据页。新版兼容早期普通 JSON。大快照的数据页包含压缩后的 JSON 负载，供 Gadget 解包读取。可直接阅读未压缩的 dist/graph.json。

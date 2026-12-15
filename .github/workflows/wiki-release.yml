@@ -1,0 +1,45 @@
+name: Author Explorer data
+on:
+  schedule:
+    - cron: '15 20 * * *'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Write approved snapshot to the Wiki
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: author-explorer-wiki-data
+  cancel-in-progress: false
+
+jobs:
+  wiki-data:
+    if: github.event_name == 'workflow_dispatch' || vars.AUTHOR_EXPLORER_AUTO_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run wiki:refresh
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wiki-snapshot
+          path: |
+            dist/graph.json
+            dist/wiki/data.json
+      - if: github.event_name == 'workflow_dispatch' && !inputs.publish
+        run: npm run wiki:publish
+      - if: github.event_name == 'schedule' || inputs.publish
+        env:
+          AUTHOR_EXPLORER_BOT_USER: ${{ secrets.AUTHOR_EXPLORER_BOT_USER }}
+          AUTHOR_EXPLORER_BOT_PASSWORD: ${{ secrets.AUTHOR_EXPLORER_BOT_PASSWORD }}
+        run: npm run wiki:publish -- --apply

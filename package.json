@@ -1,0 +1,21 @@
+{
+  "name": "2kki-author-explorer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "test": "node --test",
+    "wiki:refresh": "node scripts/refresh-wiki.mjs",
+    "wiki:publish": "node scripts/wiki-publish.mjs",
+    "sources:check": "node scripts/check-sources.mjs",
+    "test:browser": "node scripts/browser-preflight.mjs"
+  },
+  "dependencies": {
+    "force-graph": "1.52.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
