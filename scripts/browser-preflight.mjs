@@ -24,6 +24,17 @@ let unavailable = false;
 let apiReads = 0;
 const server = createServer(async (request, response) => {
   const path = new URL(request.url, 'http://localhost').pathname;
+  if (path.startsWith('/assets/')) {
+    try {
+      const body = await readFile(new URL('.' + path, dist));
+      const type = { '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg' }[
+        path.slice(path.lastIndexOf('.'))] ?? 'application/octet-stream';
+      response.writeHead(200, { 'Content-Type': type }).end(body);
+    } catch {
+      response.writeHead(404).end();
+    }
+    return;
+  }
   if (path === '/api.php') {
     apiReads++;
     assert.equal(new URL(request.url, 'http://localhost').searchParams.get('titles'), '梦2记作者关系图/数据.json');
@@ -96,6 +107,13 @@ try {
     if (response.exceptionDetails) throw new Error(JSON.stringify(response.exceptionDetails));
     return response.result.value;
   }
+  async function waitFor(expression, message, attempts = 100) {
+    for (let attempt = 0; attempt < attempts; attempt++) {
+      if (await evaluate(expression)) return;
+      await delay(100);
+    }
+    throw new Error(message ?? 'Timed out waiting for: ' + expression);
+  }
   let navigation = 0;
   async function navigate(path) {
     const url = base + path + '?preflight=' + ++navigation;
@@ -108,8 +126,8 @@ try {
     }
     throw new Error('Page did not finish mounting: ' + path);
   }
-  async function coverage() {
-    return evaluate("document.querySelector('#toggle-options').click(); document.querySelector('#coverage').click(); document.querySelector('#details').innerText");
+  async function snapshotId() {
+    return evaluate("document.querySelector('#author-explorer')?.dataset.snapshot");
   }
 
   await command('Page.enable');
@@ -120,28 +138,128 @@ try {
   assert.equal(await evaluate("document.querySelector('#wiki-base').innerText"), '测试页正文');
   await navigate('/wiki-test');
   assert.equal(apiReads, 1);
-  assert.match(await coverage(), /browser-live-test/);
+  assert.equal(await snapshotId(), 'browser-live-test');
   assert.equal(await evaluate("document.querySelector('#licenses').pathname"), '/license-page');
   assert.equal(await evaluate("document.querySelector('.snapshot-message') === null"), true);
 
   unavailable = true;
   await navigate('/wiki-test');
-  assert.match(await coverage(), /browser-live-test/);
+  assert.equal(await snapshotId(), 'browser-live-test');
   assert.match(await evaluate("document.querySelector('.snapshot-message').innerText"), /上次成功/);
   await evaluate('localStorage.clear()');
   await navigate('/wiki-test');
-  assert.ok((await coverage()).includes(fallback.manifest.id));
+  assert.equal(await snapshotId(), fallback.manifest.id);
   assert.match(await evaluate("document.querySelector('.snapshot-message').innerText"), /随 Gadget/);
 
   await command('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await navigate('/');
   assert.equal(await evaluate("document.querySelector('#author-select').options.length"), (fallback.catalog?.authors.length ?? fallback.nodes.length) + 1);
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('.kind-toggle')].map(button => button.dataset.type)"),
+    ['contribution', 'music', 'proxy']);
+  assert.equal(await evaluate("document.querySelectorAll('input[name=type]').length"), 0);
+  assert.equal(await evaluate("document.querySelector('#contribution') === null"), true);
+  assert.equal(await evaluate("document.querySelector('#coverage') === null"), true);
+  assert.equal(await evaluate("document.querySelectorAll('.kind-toggle[aria-pressed=true]').length"), 3);
+  assert.equal(await evaluate("document.querySelectorAll('.kind-toggle .kind-square').length"), 3);
+  assert.ok(await evaluate(`[...document.querySelectorAll('.kind-toggle')].every(button =>
+    getComputedStyle(button).backgroundColor === getComputedStyle(document.querySelector('#edge-display')).backgroundColor &&
+    getComputedStyle(button.querySelector('.kind-square')).backgroundColor !== 'rgba(0, 0, 0, 0)')`));
+  await evaluate("document.querySelector('.kind-toggle[data-type=music]').click()");
+  assert.equal(await evaluate("document.querySelector('.kind-toggle[data-type=music]').getAttribute('aria-pressed')"), 'false');
+  await evaluate("document.querySelector('.kind-toggle[data-type=music]').click()");
+  assert.equal(await evaluate("document.querySelector('.kind-toggle[data-type=music]').getAttribute('aria-pressed')"), 'true');
+
+  await evaluate(`(() => {
+    const ctx = document.querySelector('#graph canvas').getContext('2d');
+    const clear = ctx.clearRect.bind(ctx);
+    const fill = ctx.fill.bind(ctx);
+    ctx.clearRect = (...args) => {
+      window.relationArrows = { strong: 0, weak: 0 };
+      return clear(...args);
+    };
+    ctx.fill = (...args) => {
+      if (window.relationArrows) {
+        if (['#e2cf8e', '#d5adb8', '#adcef6'].includes(ctx.fillStyle)) window.relationArrows.strong++;
+        if (/^rgba\\((226, 207, 142|213, 173, 184|173, 206, 246),/.test(ctx.fillStyle)) window.relationArrows.weak++;
+      }
+      return fill(...args);
+    };
+    document.querySelector('#toggle-controls').click();
+  })()`);
+  await waitFor('window.relationArrows?.strong > 0', 'Overview did not paint relationship arrows');
+  const overviewCount = await evaluate('window.relationArrows.strong');
+  assert.equal(await evaluate('window.relationArrows.weak'), 0);
+  assert.equal(await evaluate("document.querySelector('#edge-display').getBoundingClientRect().width > 0"), true);
+  const changeSelect = (id, value) => evaluate(`(() => {
+    const select = document.getElementById(${JSON.stringify(id)});
+    select.value = ${JSON.stringify(value)};
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+  })()`);
+  await changeSelect('edge-display', 'all');
+  await waitFor(`window.relationArrows?.strong + window.relationArrows?.weak === ${fallback.links.length}`,
+    'Full view did not paint all relationship arrows');
+  assert.equal(await evaluate('window.relationArrows.strong'), overviewCount);
+  assert.ok(await evaluate('window.relationArrows.weak > 0'));
+  await changeSelect('edge-display', 'overview');
+  const focusAuthor = fallback.links[0].from;
+  const focusName = fallback.nodes.find(node => node.id === focusAuthor).name;
+  const directCount = fallback.links.filter(link => link.from === focusAuthor || link.to === focusAuthor).length;
+  await evaluate(`(() => {
+    const search = document.querySelector('#author-search');
+    search.value = ${JSON.stringify(focusName)};
+    search.dispatchEvent(new Event('input', { bubbles: true }));
+    [...document.querySelectorAll('#search-results [role=option]')]
+      .find(option => option.textContent === search.value).click();
+  })()`);
+  assert.equal(await evaluate("document.querySelector('#author-select').value"), focusAuthor);
+  await waitFor(`window.relationArrows?.strong === ${directCount} && window.relationArrows?.weak === 0`,
+    'Author focus did not paint all direct relationship arrows');
+  assert.equal(await evaluate("document.querySelectorAll('#relationships button').length"), directCount);
+  const outgoingCount = fallback.links.filter(link => link.from === focusAuthor).length;
+  assert.equal(await evaluate("document.querySelector('#direction').closest('#view-options').id"), 'view-options');
+  await evaluate("document.querySelector('#toggle-options').click()");
+  assert.ok(await evaluate("document.querySelector('#direction').getBoundingClientRect().width > 0"));
+  await changeSelect('direction', 'out');
+  await waitFor(`window.relationArrows?.strong === ${outgoingCount}`, 'Outgoing filter did not apply to the focused author');
+  await evaluate("document.querySelector('#clear-focus').click(); document.querySelector('#toggle-options').click(); document.querySelector('#toggle-controls').click()");
+  assert.equal(await evaluate("document.querySelector('#direction').value"), 'all');
+
+  await evaluate("document.querySelector('#toggle-options').click()");
+  await waitFor("document.querySelector('#view-options') && !document.querySelector('#view-options').hidden",
+    'Settings panel did not open');
+  assert.equal(await evaluate("document.querySelector('#toggle-options').getAttribute('aria-expanded')"), 'true');
+  assert.equal(await evaluate("document.querySelectorAll('#ui-theme option').length"), 51);
+  assert.equal(await evaluate("document.querySelector('#ui-theme').value"), 'Default_Custom');
+  assert.equal(await evaluate("document.querySelector('#ui-theme').selectedOptions[0].textContent"), '默认（自定义）');
+  assert.equal(await evaluate("document.querySelectorAll('#font-style option').length"), 7);
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('#label-display option')].map(option => option.value)"),
+    ['priority', 'never', 'hover', 'select', 'always']);
+  assert.equal(await evaluate("document.querySelector('#label-display').value"), 'priority');
+  const settingsText = await evaluate("document.querySelector('#view-options').innerText");
+  for (const label of ['菜单样式', '字体样式', '陈列方式', '方向', '名称显示']) assert.ok(settingsText.includes(label), 'Missing setting: ' + label);
+  for (const excluded of ['语言', '渲染模式', '连线方式', '旧版本要素', '路径规划模式', '尺寸差值', '堆叠阈值', '快照与来源']) {
+    assert.ok(!settingsText.includes(excluded), 'Unexpected setting: ' + excluded);
+  }
+  assert.equal(await evaluate("document.querySelector('#coverage') === null"), true);
+  await evaluate("(() => { const select=document.querySelector('#ui-theme'); select.value='Snowy_Village'; select.dispatchEvent(new Event('change',{bubbles:true})); })()");
+  await waitFor("document.querySelector('#author-explorer').dataset.menuTheme === 'Snowy_Village'", 'Menu theme value did not apply');
+  await waitFor("getComputedStyle(document.querySelector('.toolbar')).backgroundImage.includes('/assets/ui/Snowy_Village/containerbg.png')",
+    'Menu theme background did not apply');
+  await evaluate("(() => { const select=document.querySelector('#ui-theme'); select.value='Default_Custom'; select.dispatchEvent(new Event('change',{bubbles:true})); })()");
+  await waitFor("document.querySelector('#author-explorer').dataset.menuTheme === 'Default_Custom'", 'Menu theme did not reset');
+  await evaluate("(() => { const select=document.querySelector('#font-style'); select.value='1'; select.dispatchEvent(new Event('change',{bubbles:true})); })()");
+  await waitFor("document.querySelector('#author-explorer').dataset.fontStyle === '1'", 'Font style did not apply');
+  await evaluate("(() => { const select=document.querySelector('#font-style'); select.value='0'; select.dispatchEvent(new Event('change',{bubbles:true})); })()");
+  await evaluate("document.querySelector('#toggle-options').click()");
+  await waitFor("document.querySelector('#view-options').hidden", 'Settings panel did not close');
+  assert.equal(await evaluate("document.querySelector('#toggle-options').getAttribute('aria-expanded')"), 'false');
+
   const datedAuthor = fallback.nodes.find(author => author.timeline?.kind === 'joined');
   assert.ok(datedAuthor, 'Latest build includes author join dates');
   await evaluate(`window.yearGuides = new Set();
     const paintText = CanvasRenderingContext2D.prototype.fillText;
     CanvasRenderingContext2D.prototype.fillText = function (label, ...args) {
-      if (this.fillStyle === '#d7c5ec') window.yearGuides.add(label);
+      if (/^(?:19|20)\\d{2}$|^年份未知$/.test(label) && /sans-serif/.test(this.font)) window.yearGuides.add(label);
       return paintText.call(this, label, ...args);
     };
     document.querySelector('#toggle-options').click();
@@ -156,7 +274,8 @@ try {
     document.querySelector('#author-select').dispatchEvent(new Event('change'))`);
   assert.ok((await evaluate("document.querySelector('#details').innerText")).includes('加入年份 · ' + datedAuthor.timeline.year));
   await evaluate(`document.querySelector('#layout-mode').value = 'free';
-    document.querySelector('#layout-mode').dispatchEvent(new Event('change'))`);
+    document.querySelector('#layout-mode').dispatchEvent(new Event('change'));
+    if (!document.querySelector('#view-options').hidden) document.querySelector('#toggle-options').click()`);
   if (fallback.catalog) {
     await evaluate("document.querySelector('#toggle-worlds').click()");
     assert.match(await evaluate("document.querySelector('#world-count').innerText"), new RegExp(String(fallback.catalog.worlds.length)));
@@ -179,11 +298,52 @@ try {
     await evaluate("[...document.querySelectorAll('#relationships button')].find(button => button.innerText.includes(" +
       JSON.stringify(edgeTitle) + ") && button.innerText.includes('贡献')).click()");
     assert.match(await evaluate("document.querySelector('#details').innerText"), /贡献作者/);
+
+    const picturedAuthor = fallback.nodes.find(node => node.firstWorld?.image);
+    const composerAuthor = fallback.nodes.find(node => !node.firstWorld &&
+      fallback.catalog.authors.some(author => author.id === node.id && author.roles.includes('作曲署名')));
+    const thumbWorld = fallback.catalog.worlds.find(world => world.image);
+    assert.ok(picturedAuthor, 'Latest build includes author first-world thumbnails');
+    assert.ok(composerAuthor, 'Latest build includes music-only authors without a submitted world');
+    assert.ok(thumbWorld, 'Latest build includes world thumbnails');
+
+    await evaluate("document.querySelector('#toggle-authors').click()");
+    await waitFor("document.querySelectorAll('#authors .thumb-image').length > 0", 'Author list has no thumbnails');
+    await waitFor("[...document.querySelectorAll('#authors img.thumb-image')].some(image => image.complete && image.naturalWidth > 0)",
+      'Author list thumbnails did not load');
+
+    await evaluate("(() => { const select=document.querySelector('#author-select'); select.value=" + JSON.stringify(picturedAuthor.id) +
+      "; select.dispatchEvent(new Event('change',{bubbles:true})); })()");
+    await waitFor("document.querySelector('#details img.thumb-image')?.complete && document.querySelector('#details img.thumb-image')?.naturalWidth > 0",
+      'Author detail thumbnail did not load');
+    assert.match(await evaluate("document.querySelector('#details').innerText"), /图片署名/);
+    assert.match(await evaluate("document.querySelector('#details').innerText"), /Yume Wiki 文件页/);
+    assert.match(await evaluate("document.querySelector('#details .thumb-image').getAttribute('src')"),
+      /\/assets\/thumbs\/[\w-]+\.webp$/);
+
+    await evaluate("(() => { const select=document.querySelector('#author-select'); select.value=" + JSON.stringify(composerAuthor.id) +
+      "; select.dispatchEvent(new Event('change',{bubbles:true})); })()");
+    await waitFor("document.querySelector('#details .thumb-empty .thumb-fallback')?.textContent === '♪'",
+      'Music-only author did not show the placeholder');
+    assert.match(await evaluate("document.querySelector('#details').innerText"), /乐曲作者/);
+    assert.equal(await evaluate("document.querySelector('#details img.thumb-image') === null"), true);
+    assert.equal(await evaluate("document.querySelector('#authors button[aria-pressed=true] .thumb-fallback')?.textContent"), '♪');
+
+    await evaluate("document.querySelector('#toggle-worlds').click()");
+    await evaluate("(() => { const scope=document.querySelector('#world-scope'); scope.value='all'; scope.dispatchEvent(new Event('change')); })()");
+    await evaluate("(() => { const search=document.querySelector('#world-search'); search.value=" + JSON.stringify(thumbWorld.title) +
+      "; search.dispatchEvent(new Event('input')); })()");
+    await waitFor("document.querySelector('#world-results img.thumb-image')?.complete && document.querySelector('#world-results img.thumb-image')?.naturalWidth > 0",
+      'World catalogue thumbnail did not load');
+    assert.match(await evaluate("document.querySelector('#world-results img.thumb-image').getAttribute('src')"),
+      /\/assets\/thumbs\/[\w-]+\.webp$/);
+    assert.ok(await evaluate("document.querySelector('#world-results').innerText.includes(" + JSON.stringify(thumbWorld.title) + ")"));
+    assert.match(await evaluate("document.querySelector('#world-results').innerText"), /Yume Wiki/);
   }
   assert.equal(await evaluate('document.documentElement.scrollWidth'), 390);
   assert.equal(await evaluate("getComputedStyle(document.querySelector('#extra-controls')).display"), 'none');
   assert.deepEqual(errors, []);
-  console.log('Browser preflight passed: ordinary page, Wiki JSON and fallbacks, mobile standalone, and year layout.');
+  console.log('Browser preflight passed: ordinary page, Wiki JSON and fallbacks, mobile standalone, overview/full/focused arrows, year layout, world/author thumbnails, relation toggles, and menu themes.');
 } finally {
   clearTimeout(deadline);
   socket?.close();

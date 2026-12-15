@@ -4,6 +4,14 @@ export const licensePage = '梦2记作者关系图/许可';
 
 const types = ['music', 'contribution', 'proxy'];
 const secureUrl = value => typeof value === 'string' && /^https:\/\/[^\s]+$/i.test(value);
+const nonEmptyText = value => typeof value === 'string' && value.trim().length > 0;
+const assetUrl = value => typeof value === 'string' &&
+  (/^assets\/[\w-]+\.(?:png|webp|jpe?g)$/i.test(value) || /^assets\/thumbs\/[\w-]+\.webp$/i.test(value));
+const imageSrc = value => secureUrl(value) || assetUrl(value);
+const thumbnailValid = (image, { sources = false } = {}) => Boolean(image) && typeof image === 'object' &&
+  imageSrc(image.src) && secureUrl(image.page) && nonEmptyText(image.label) &&
+  nonEmptyText(image.credit) && nonEmptyText(image.rights) &&
+  (!sources || sourcesValid(image.sources));
 const stringList = values => Array.isArray(values) && values.every(value => typeof value === 'string');
 const sourcesValid = sources => Array.isArray(sources) && sources.length > 0 && sources.every(source =>
   source?.title && secureUrl(source.url) && (!source.license || secureUrl(source.license)));
@@ -34,8 +42,7 @@ export function validateGraph(graph) {
     if (node.firstWorld) {
       const { image, jointDebuts, sources } = node.firstWorld;
       if (!stringList(jointDebuts) || !sourcesValid(sources)) throw new Error('Invalid first-world credit');
-      if (image && (!secureUrl(image.src) && !/^assets\/[\w-]+\.(?:png|webp|jpe?g)$/i.test(image.src) ||
-          !image.credit || !image.rights || !sourcesValid(image.sources))) {
+      if (image && !thumbnailValid(image, { sources: true })) {
         throw new Error('Invalid thumbnail attribution');
       }
     }
@@ -89,6 +96,9 @@ function validateCatalog(catalog) {
         !stringList(world.primary) || !stringList(world.contributors) ||
         [...world.primary, ...world.contributors].some(id => !ids.has(id))) {
       throw new Error('Invalid catalogue world or author reference');
+    }
+    if (world.image !== undefined && !thumbnailValid(world.image)) {
+      throw new Error('Invalid catalogue thumbnail attribution');
     }
     urls.add(world.url);
   }

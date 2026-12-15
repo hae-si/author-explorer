@@ -2,7 +2,54 @@ import { worldVersionStatus } from './catalog.js';
 import ForceGraph from 'force-graph';
 import { initGraphTouch } from './graph-touch.js';
 import { drawExplorerCaption } from './explorer-ui.js';
+import { createCommunityLayout, layoutVelocityDecay, overviewEdgeStyles } from './community-layout.js';
 import { createYearLayout } from './year-layout.js';
+import { defaultFontStyle, defaultMenuTheme, menuThemes } from './menu-themes.js';
+
+const MIN_TEXT_CONTRAST = 4;
+const settingsStorageKey = '2kki-author-explorer:settings';
+
+function rgbChannels(value) {
+  if (!Array.isArray(value) || value.length < 3) return null;
+  const channels = value.slice(0, 3).map(channel => {
+    const number = Number(channel);
+    return Number.isFinite(number) ? Math.max(0, Math.min(255, Math.round(number))) : null;
+  });
+  return channels.includes(null) ? null : channels;
+}
+
+function rgba(color) {
+  return `rgba(${color[0]}, ${color[1]}, ${color[2]}, 1)`;
+}
+
+function channelLuminance(channel) {
+  const value = channel / 255;
+  return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+}
+
+function luminance(color) {
+  return 0.2126 * channelLuminance(color[0]) + 0.7152 * channelLuminance(color[1]) + 0.0722 * channelLuminance(color[2]);
+}
+
+function contrastRatio(left, right) {
+  const first = luminance(left);
+  const second = luminance(right);
+  return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
+}
+
+function blendColor(color, background, amount) {
+  return color.map((channel, index) => Math.round(channel * (1 - amount) + background[index] * amount));
+}
+
+// Picks the first preferred colour that is readable on the given background, otherwise black/white.
+function readableColor(preferred, background, minimum = MIN_TEXT_CONTRAST) {
+  for (const candidate of preferred) {
+    if (candidate && contrastRatio(candidate, background) >= minimum) return candidate;
+  }
+  const white = [255, 255, 255];
+  const black = [0, 0, 0];
+  return contrastRatio(white, background) >= contrastRatio(black, background) ? white : black;
+}
 
 export function mountExplorer(root, data, { licenseUrl, note }) {
   const byId = id => root.querySelector('#' + id);
@@ -23,7 +70,7 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
     proxy: { label: '代理实装', color: '#adcef6', selectedColor: '#c6e2ff' }
   };
   const subtypeNames = { connection: '连接', unspecified: '内容未注明' };
-  const state = { author: null, edge: null, coverage: false, panel: null, hover: null };
+  const state = { author: null, edge: null, panel: null, hover: null };
   let suggestionIndex = 0;
   const controls = byId('filters');
   const panelTitle = byId('panel-title');
@@ -31,12 +78,8 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
   const relationshipList = byId('relationships');
   const details = byId('details');
   const direction = byId('direction');
-  const contribution = byId('contribution');
-  const contributionSubtypes = new Set(Object.values(data.evidence)
-    .filter(record => record.type === 'contribution').map(record => record.subtype));
-  for (const option of contribution.options) {
-    if (option.value !== 'all' && !contributionSubtypes.has(option.value)) option.disabled = true;
-  }
+  const edgeDisplay = byId('edge-display');
+  const kindButtons = [...root.querySelectorAll('.kind-toggle')];
   const search = byId('author-search');
   const surface = byId('graph');
   const sidebar = byId('sidebar');
@@ -44,54 +87,182 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
   const searchResults = byId('search-results');
   const labelDisplay = byId('label-display');
   const layoutMode = byId('layout-mode');
+  const uiThemeSelect = byId('ui-theme');
+  const fontStyleSelect = byId('font-style');
+  const options = byId('view-options');
+  const optionsToggle = byId('toggle-options');
   const yearLayout = createYearLayout(authorDirectory);
   let byYear = false;
   const ignoreGraphTouchClick = initGraphTouch(surface);
   const nodeWidth = 47;
   const nodeHeight = 34;
   const assets = new URL((root.dataset.assetBase ?? '.').replace(/\/$/, '') + '/', document.baseURI);
+  root.dataset.snapshot = data.manifest.id;
+  root.dataset.settings = 'closed';
+  root.addEventListener('error', thumbError, true);
 
-  const graphNodes = data.nodes.map(author => ({ ...author }));
-  let sceneNodes = graphNodes;
-  let isolatedAuthor = null;
-  const graphLinks = data.links.map(edge => ({ ...edge, source: edge.from, target: edge.to }));
-  const pairs = new Map();
-  for (const link of graphLinks) {
-    const pair = [link.from, link.to].sort();
-    const key = JSON.stringify(pair);
-    if (!pairs.has(key)) pairs.set(key, []);
-    pairs.get(key).push(link);
+  const themeOptions = (Array.isArray(menuThemes) ? menuThemes : []).filter(theme =>
+    theme && typeof theme.id === 'string' && theme.id && Array.isArray(theme.fonts) && theme.fonts.length);
+  const themeById = new Map(themeOptions.map(theme => [theme.id, theme]));
+  const fallbackTheme = {
+    id: 'Default_Custom', label: '默认（自定义）', baseBg: [49, 25, 29], altBg: [97, 73, 77],
+    shadow: [0, 0, 0], fonts: Array.from({ length: 7 }, () => ({ base: [215, 215, 215], alt: [215, 171, 171] }))
+  };
+  const defaultThemeId = themeById.has(defaultMenuTheme) ? defaultMenuTheme
+    : (themeOptions[0]?.id ?? fallbackTheme.id);
+  const defaultFont = Number.isInteger(defaultFontStyle) && defaultFontStyle >= 0 && defaultFontStyle < 7
+    ? defaultFontStyle : 0;
+  const storedSettings = readStoredSettings();
+  let currentThemeId = typeof storedSettings.menuTheme === 'string' && themeById.has(storedSettings.menuTheme)
+    ? storedSettings.menuTheme : defaultThemeId;
+  let currentFontStyle = Number.isInteger(storedSettings.fontStyle) && storedSettings.fontStyle >= 0 &&
+    storedSettings.fontStyle < 7 ? storedSettings.fontStyle : defaultFont;
+  let canvasPalette = { base: '#f9f2ff', alt: '#fff1a3' };
+
+  if (themeOptions.length) {
+    for (const theme of themeOptions) {
+      const option = element('option', theme.label || theme.id);
+      option.value = theme.id;
+      uiThemeSelect.append(option);
+    }
+  } else {
+    const option = element('option', fallbackTheme.label);
+    option.value = fallbackTheme.id;
+    uiThemeSelect.append(option);
+    themeById.set(fallbackTheme.id, fallbackTheme);
   }
-  for (const links of pairs.values()) {
-    for (const [index, link] of links.entries()) {
-      const curve = (index - (links.length - 1) / 2) * 0.28;
-      link.curve = link.from < link.to ? curve : -curve;
-      link.layout = index === 0;
+  uiThemeSelect.value = currentThemeId;
+  fontStyleSelect.value = String(currentFontStyle);
+  applyMenuTheme(currentThemeId, currentFontStyle);
+
+  function readStoredSettings() {
+    try {
+      const raw = window.localStorage?.getItem(settingsStorageKey);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch {
+      return {};
     }
   }
 
+  function storeSettings() {
+    try {
+      window.localStorage?.setItem(settingsStorageKey, JSON.stringify({
+        menuTheme: currentThemeId, fontStyle: currentFontStyle
+      }));
+    } catch {
+      // Storage is optional (private mode, file URLs, embedded previews).
+    }
+  }
+
+  function themeAsset(themeId, file) {
+    try {
+      return new URL(`assets/ui/${encodeURIComponent(themeId)}/${file}`, assets).href;
+    } catch {
+      return '';
+    }
+  }
+
+  function applyMenuTheme(themeId, fontStyle) {
+    const theme = themeById.get(themeId) ?? themeById.get(defaultThemeId) ?? fallbackTheme;
+    const baseBg = rgbChannels(theme.baseBg) ?? fallbackTheme.baseBg;
+    const altBg = rgbChannels(theme.altBg) ?? fallbackTheme.altBg;
+    const shadow = rgbChannels(theme.shadow) ?? fallbackTheme.shadow;
+    const fonts = Array.isArray(theme.fonts) && theme.fonts.length ? theme.fonts : fallbackTheme.fonts;
+    const safeFontStyle = Number.isInteger(fontStyle) && fontStyle >= 0 && fontStyle < fonts.length ? fontStyle : 0;
+    const font = fonts[safeFontStyle] ?? fonts[0];
+    const fontBase = rgbChannels(font?.base) ?? [255, 255, 255];
+    const fontAlt = rgbChannels(font?.alt) ?? fontBase;
+    // Theme fonts can be dark on dark or pale on light backgrounds; keep the selected style's
+    // first readable colour, preferring its base/alt colours before a monochrome fallback.
+    const baseText = readableColor([fontBase, fontAlt], baseBg);
+    const altText = readableColor([fontAlt, fontBase], baseBg);
+    const selectedText = readableColor([fontAlt, fontBase], altBg);
+    const mutedText = readableColor([blendColor(baseText, baseBg, 0.32), baseText], baseBg);
+    const containerBg = themeAsset(theme.id, 'containerbg.png');
+    const borderImage = themeAsset(theme.id, 'border.png');
+    const arrowUp = themeAsset(theme.id, 'arrowup.png');
+    const arrowDown = themeAsset(theme.id, 'arrowdown.png');
+    const variables = {
+      '--theme-container-bg': containerBg ? `url("${containerBg}")` : 'none',
+      '--theme-border': borderImage ? `url("${borderImage}")` : 'none',
+      '--theme-arrow-up': arrowUp ? `url("${arrowUp}")` : 'none',
+      '--theme-arrow-down': arrowDown ? `url("${arrowDown}")` : 'none',
+      '--theme-base-bg': rgba(baseBg),
+      '--theme-alt-bg': rgba(altBg),
+      '--theme-shadow': rgba(shadow),
+      '--theme-base': rgba(baseText),
+      '--theme-alt': rgba(altText),
+      '--theme-selected-text': rgba(selectedText),
+      '--theme-muted': rgba(mutedText)
+    };
+    for (const [name, value] of Object.entries(variables)) root.style.setProperty(name, value);
+    currentThemeId = theme.id;
+    currentFontStyle = safeFontStyle;
+    root.dataset.menuTheme = theme.id;
+    root.dataset.fontStyle = String(safeFontStyle);
+    if (uiThemeSelect) uiThemeSelect.value = theme.id;
+    if (fontStyleSelect) fontStyleSelect.value = String(safeFontStyle);
+    canvasPalette = { base: rgba(baseText), alt: rgba(altText) };
+    if (document.body?.classList?.contains('author-explorer-page')) {
+      document.body.style.backgroundColor = rgba(baseBg);
+    }
+  }
+
+  const graphNodes = data.nodes.map(author => ({ ...author, roles: authors.get(author.id)?.roles ?? author.roles ?? [] }));
+  const layout = createCommunityLayout(graphNodes, data.links, { nodeWidth, nodeHeight });
+  const nodesById = new Map(graphNodes.map(node => {
+    const { x, y } = layout.authors.get(node.id);
+    Object.assign(node, { x, y });
+    return [node.id, node];
+  }));
+  const priorityNodes = graphNodes.filter(node => layout.authors.get(node.id).priority)
+    .sort((a, b) => layout.authors.get(a.id).rank - layout.authors.get(b.id).rank);
+  let sceneNodes = graphNodes;
+  let isolatedAuthor = null;
+  const graphLinks = data.links.map(edge => {
+    const pair = layout.pairByLink.get(edge.id);
+    const curve = (pair.links.indexOf(edge) - (pair.links.length - 1) / 2) * 0.28;
+    return {
+      ...edge, source: nodesById.get(edge.from), target: nodesById.get(edge.to),
+      curve: edge.from === pair.source ? curve : -curve,
+      pairWeight: pair.normalized
+    };
+  });
+
   let activeNodes = new Set();
   let visibleLinks = new Map();
+  let edgeStyles = new Map();
   let firstFit = true;
+  const freePositions = new Map();
   const photos = new Map();
   const graph = new ForceGraph(surface)
     .graphData({ nodes: graphNodes, links: graphLinks })
     .backgroundColor('rgba(0,0,0,0)')
     .nodeRelSize(nodeWidth / 2)
-    .minZoom(0.35)
+    .minZoom(0.035)
     .maxZoom(4.2)
     .nodeCanvasObject(drawNode)
     .nodePointerAreaPaint((node, color, ctx) => {
       ctx.fillStyle = color;
       ctx.fillRect(node.x - nodeWidth / 2, node.y - nodeHeight / 2, nodeWidth, nodeHeight);
     })
-    .linkVisibility(link => visibleLinks.has(link.id))
-    .linkColor(link => state.edge === link.id ? types[link.type].selectedColor : types[link.type].color)
-    .linkWidth(link => Math.min(5.5, 1.65 + Math.log2(visibleLinks.get(link.id)?.length ?? 1)))
+    .linkVisibility(link => state.edge === link.id || edgeStyles.has(link.id))
+    .linkColor(link => {
+      const type = types[link.type];
+      if (state.edge === link.id) return type.selectedColor;
+      return edgeStyles.get(link.id) === 'weak' ? type.color + '47' : type.color;
+    })
+    .linkWidth(link => {
+      const width = Math.min(6, 1.25 + Math.log2(link.weight) + 1.6 * link.pairWeight);
+      return state.edge !== link.id && edgeStyles.get(link.id) === 'weak' ? width * 0.65 : width;
+    })
     .linkCurvature(link => link.curve)
     .linkDirectionalArrowLength(6)
     .linkDirectionalArrowRelPos(0.77)
     .onRenderFramePre(drawYearGuides)
+    .onRenderFramePost(drawOverviewLabels)
     .linkHoverPrecision(7)
     .nodeLabel('')
     .linkLabel('')
@@ -116,38 +287,36 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
     .onEngineStop(() => {
       if (firstFit) {
         firstFit = false;
-        fitView(0);
+        if (!state.author) fitView(0);
       }
     })
-    .cooldownTicks(110);
+    .d3VelocityDecay(layoutVelocityDecay)
+    .warmupTicks(55)
+    .cooldownTicks(145);
 
-  const neighborCounts = new Map(graphNodes.map(node => [node.id, 0]));
-  for (const links of pairs.values()) {
-    const { from, to } = links[0];
-    neighborCounts.set(from, neighborCounts.get(from) + 1);
-    neighborCounts.set(to, neighborCounts.get(to) + 1);
-  }
-  graph.d3Force('link').strength(link => link.layout ? 0.52 : 0)
-    .distance(link => Math.max(116, 11 * Math.max(neighborCounts.get(link.from), neighborCounts.get(link.to))));
-  graph.d3Force('gather-components', alpha => {
-    for (const node of sceneNodes) {
-      node.vx -= node.x * alpha * 0.025;
-      if (byYear) {
-        node.y = yearLayout.limit(node, node.y);
-        node.vy += (yearLayout.target(node) - node.y) * alpha * 0.45;
-        node.vy = yearLayout.limit(node, node.y + node.vy) - node.y;
-      } else {
-        node.vy -= node.y * alpha * 0.025;
-      }
-    }
-  });
-  graph.d3Force('charge').strength(-165);
+  graph.d3Force('link', null)
+    .d3Force('center', null)
+    .d3Force('author-pairs', layout.createSpringForce())
+    .d3Force('collide', layout.createCollisionForce())
+    .d3Force('placement', layout.createPlacementForce({ isYear: () => byYear, yearLayout }));
+  graph.d3Force('charge').strength(layout.charge).distanceMax(500);
   layoutMode.addEventListener('change', () => {
-    byYear = layoutMode.value === 'year';
-    for (const node of sceneNodes) {
-      if (byYear) node.y = yearLayout.target(node);
-      if (node.id === isolatedAuthor) node.fy = byYear ? yearLayout.target(node) : 0;
+    const nextByYear = layoutMode.value === 'year';
+    if (nextByYear === byYear) return;
+    byYear = nextByYear;
+    for (const node of graphNodes) {
+      if (byYear) {
+        freePositions.set(node.id, { x: node.x, y: node.y });
+        node.y = yearLayout.target(node);
+      } else {
+        Object.assign(node, freePositions.get(node.id));
+      }
+      node.vx = 0;
       node.vy = 0;
+    }
+    if (isolatedAuthor) {
+      const [node] = sceneNodes;
+      node.y = node.fy = byYear ? yearLayout.target(node) : 0;
     }
     fitView(0);
     firstFit = true;
@@ -157,7 +326,7 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
     const { width, height } = entries[0].contentRect;
     if (width > 0 && height > 0) {
       graph.width(width).height(height);
-      if (!firstFit && !state.author) fitView(0);
+      if (!state.author) fitView(0);
     }
   });
   observer.observe(surface);
@@ -168,12 +337,16 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
 
   for (const author of data.nodes) {
     const photo = author.firstWorld?.image;
-    if (photo) {
-      const bitmap = new Image();
-      bitmap.addEventListener('load', () => graph.nodeCanvasObject(drawNode), { once: true });
-      bitmap.src = new URL(photo.src, assets).href;
-      photos.set(author.id, bitmap);
-    }
+    const src = imageUrl(photo?.src);
+    if (!src) continue;
+    const bitmap = new Image();
+    bitmap.addEventListener('load', () => graph.nodeCanvasObject(drawNode), { once: true });
+    bitmap.addEventListener('error', () => {
+      photos.delete(author.id);
+      graph.nodeCanvasObject(drawNode);
+    }, { once: true });
+    bitmap.src = src;
+    photos.set(author.id, bitmap);
   }
 
   function drawNode(node, ctx, scale) {
@@ -195,13 +368,20 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
     } else {
       ctx.fillStyle = '#483858';
       for (let step = 4; step < nodeWidth - 4; step += 6) ctx.fillRect(x + step, y + 4, 1, nodeHeight - 8);
+      if (isComposerWithoutWorld(node)) {
+        ctx.fillStyle = '#e9d9ff';
+        ctx.font = 'bold 18px "MS Gothic", Consolas, "Microsoft YaHei", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('♪', node.x, node.y);
+      }
     }
     ctx.strokeStyle = selected ? '#fff1a3' : (hovered ? '#f5e9ff' : '#a797c7');
     ctx.lineWidth = (selected || hovered ? 2.2 : 1.1) / scale;
     ctx.strokeRect(x, y, nodeWidth, nodeHeight);
-    if (labelDisplay.value === 'all' || (labelDisplay.value === 'focus' && (selected || hovered))) {
+    if (labelVisible(node, selected, hovered, scale)) {
       drawExplorerCaption(ctx, node.name, node.x, node.y, nodeWidth - 3,
-        Math.max(7, 12 / scale), selected ? '#fff1a3' : '#f9f2ff');
+        Math.max(7, 12 / scale), selected || hovered ? canvasPalette.alt : canvasPalette.base);
     }
     ctx.restore();
   }
@@ -249,6 +429,143 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
       list.append(item);
     }
     return list;
+  }
+
+  function rolesOf(author) {
+    return Array.isArray(author?.roles) ? author.roles : [];
+  }
+
+  // Authors with a composer credit but no main-authored world are marked with a music note.
+  // A first-world image is never borrowed from another world or from the world catalogue.
+  function isComposerWithoutWorld(author) {
+    const roles = rolesOf(author);
+    return !author?.firstWorld && roles.includes('作曲署名') && !roles.includes('主创');
+  }
+
+  function labelVisible(node, selected, hovered, scale) {
+    const mode = labelDisplay.value;
+    if (mode === 'never') return false;
+    if (mode === 'hover') return hovered;
+    if (mode === 'select') return selected;
+    if (mode === 'always' || selected || hovered) return true;
+    return activeNodes.has(node.id) && scale >= 0.85;
+  }
+
+  function drawOverviewLabels(ctx, scale) {
+    if (labelDisplay.value !== 'priority' || scale >= 0.85 || isolatedAuthor) return;
+    const boxes = [];
+    ctx.save();
+    ctx.font = 10 / scale + 'px "MS Gothic", Consolas, monospace';
+    ctx.fillStyle = canvasPalette.base;
+    ctx.strokeStyle = '#110b1d';
+    ctx.lineWidth = 2 / scale;
+    ctx.lineJoin = 'round';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (const node of priorityNodes) {
+      if (!activeNodes.has(node.id) || node.id === state.author || node.id === state.hover) continue;
+      if (scale < 0.24 && layout.authors.get(node.id).rank !== 0) continue;
+      const y = node.y + nodeHeight / 2 + 7 / scale;
+      const width = Math.min(76 / scale, ctx.measureText(node.name).width);
+      const box = { x: node.x, y, width };
+      if (boxes.some(other => Math.abs(other.x - box.x) < (other.width + box.width) / 2 + 4 / scale &&
+        Math.abs(other.y - box.y) < 12 / scale)) continue;
+      boxes.push(box);
+      ctx.strokeText(node.name, node.x, y, width);
+      ctx.fillText(node.name, node.x, y, width);
+    }
+    ctx.restore();
+  }
+
+  function firstGlyph(value) {
+    return Array.from(String(value ?? '').trim())[0] ?? '·';
+  }
+
+  function imageUrl(src) {
+    if (typeof src !== 'string' || !src.trim()) return '';
+    try {
+      const url = new URL(src, assets);
+      return ['https:', 'http:', 'file:', 'blob:'].includes(url.protocol) ? url.href : '';
+    } catch {
+      return '';
+    }
+  }
+
+  function imagePageUrl(image) {
+    const page = image?.page;
+    const href = typeof page === 'string' ? page : page?.url;
+    return typeof href === 'string' && /^https?:\/\//i.test(href) ? href : '';
+  }
+
+  function externalLink(text, href, className) {
+    const link = element('a', text, className);
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    return link;
+  }
+
+  function thumbFrame(glyph, kind, { decorative = false, title = '' } = {}) {
+    const frame = element('span', '', 'thumb thumb-' + kind);
+    if (decorative) frame.setAttribute('aria-hidden', 'true');
+    if (title) frame.title = title;
+    const fallback = element('span', glyph, 'thumb-fallback');
+    fallback.setAttribute('aria-hidden', 'true');
+    frame.append(fallback);
+    return frame;
+  }
+
+  function appendThumbImage(frame, image, alt = '') {
+    const src = imageUrl(image?.src);
+    if (!src) return false;
+    const img = element('img', '', 'thumb-image');
+    img.alt = alt;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.draggable = false;
+    img.src = src;
+    frame.append(img);
+    return true;
+  }
+
+  // One capture-phase listener handles every thumbnail, including lists that are re-rendered often.
+  function thumbError(event) {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement) || !image.classList.contains('thumb-image')) return;
+    const frame = image.closest('.thumb');
+    if (frame) frame.classList.add('thumb-failed');
+    const scope = image.closest('.thumb-figure, .catalog-world, #authors li');
+    if (scope) for (const note of scope.querySelectorAll('.thumb-error')) note.hidden = false;
+    image.remove();
+  }
+
+  function thumbAlt(image, fallbackName) {
+    return typeof image?.label === 'string' && image.label.trim() ? image.label : fallbackName + ' 缩略图';
+  }
+
+  // The catalogue list stays compact: credit and the Yume Wiki marker are visible, while the
+  // full credit/rights text is exposed through title (and in full in the author detail panel).
+  function attributionLine(image) {
+    const attribution = element('small', '', 'thumb-attribution');
+    const credit = typeof image?.credit === 'string' ? image.credit.trim() : '';
+    const rights = typeof image?.rights === 'string' ? image.rights.trim() : '';
+    const page = imagePageUrl(image);
+    const full = [credit, rights].filter(Boolean).join(' · ');
+    if (full) attribution.title = full;
+    const linked = text => {
+      if (!page) return element('span', text);
+      const link = externalLink(text, page);
+      if (full) link.title = full;
+      return link;
+    };
+    attribution.append(element('span', '图 · '));
+    if (credit && /yume\s*wiki/i.test(credit)) {
+      attribution.append(linked(credit));
+    } else {
+      attribution.append(linked('Yume Wiki'));
+      if (credit) attribution.append(element('span', ' · '), linked(credit));
+    }
+    return attribution;
   }
 
   function normalized(value) {
@@ -308,7 +625,6 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
     if (!state.author && !state.edge && !search.value) return;
     state.author = null;
     state.edge = null;
-    state.coverage = false;
     search.value = '';
     direction.value = 'all';
     closeSuggestions();
@@ -318,7 +634,6 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
   function selectAuthor(id, moveFocus = true, zoom = true) {
     state.author = id;
     state.edge = null;
-    state.coverage = false;
     search.value = authors.get(id).name;
     closeSuggestions();
     render();
@@ -330,14 +645,15 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
   function openEdge(id, moveFocus = true) {
     if (!visibleLinks.has(id)) return;
     state.edge = id;
-    state.coverage = false;
     showPanel('relations');
+    graph.linkVisibility(graph.linkVisibility());
+    graph.linkWidth(graph.linkWidth());
     graph.linkColor(graph.linkColor());
     if (moveFocus) panelTitle.focus();
   }
 
   function updateGraph() {
-    const isolated = state.author && !graphNodes.some(node => node.id === state.author) ? state.author : null;
+    const isolated = state.author && !nodesById.has(state.author) ? state.author : null;
     if (isolated !== isolatedAuthor) {
       isolatedAuthor = isolated;
       if (isolated) {
@@ -350,8 +666,11 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
       }
       graph.graphData({ nodes: sceneNodes, links: isolated ? [] : graphLinks });
     }
-    const checked = new Set(new FormData(controls).getAll('type'));
+    const checked = new Set(kindButtons
+      .filter(button => button.getAttribute('aria-pressed') === 'true')
+      .map(button => button.dataset.type));
     const matches = new Set(matchingAuthors().map(author => author.id));
+    const eligible = [];
     activeNodes = state.author ? new Set([state.author]) : new Set(matches);
     visibleLinks = new Map();
     direction.disabled = !state.author;
@@ -365,16 +684,17 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
         if (direction.value === 'out' && !outgoing) continue;
         if (direction.value === 'in' && !incoming) continue;
       }
-      const ids = link.evidence.filter(id =>
-        link.type !== 'contribution' || contribution.value === 'all' ||
-        data.evidence[id].subtype === contribution.value);
-      if (ids.length === 0) continue;
-      visibleLinks.set(link.id, ids);
+      if (link.evidence.length === 0) continue;
+      eligible.push(link);
+      visibleLinks.set(link.id, link.evidence);
       if (state.author || !normalized(search.value)) {
         activeNodes.add(link.from);
         activeNodes.add(link.to);
       }
     }
+    edgeStyles = overviewEdgeStyles(eligible, layout.pairByLink, {
+      showAll: edgeDisplay.value === 'all', focused: Boolean(state.author)
+    });
     if (!visibleLinks.has(state.edge)) state.edge = null;
     graph.linkVisibility(graph.linkVisibility());
     graph.linkWidth(graph.linkWidth());
@@ -386,12 +706,67 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
     authorList.replaceChildren();
     for (const author of state.author ? authorDirectory : matchingAuthors()) {
       const item = element('li');
-      const control = button(author.name, () => selectAuthor(author.id));
+      const control = button('', () => selectAuthor(author.id));
       control.setAttribute('aria-pressed', String(state.author === author.id));
+      const first = author.firstWorld;
+      const image = first?.image;
+      const composer = isComposerWithoutWorld(author);
+      let glyph = firstGlyph(author.name);
+      let hint = '无投稿世界';
+      let note = '无投稿世界';
+      if (image) {
+        glyph = firstGlyph(first.name);
+        hint = `首作 · ${first.name}`;
+        note = '';
+      } else if (composer) {
+        glyph = '♪';
+        hint = '乐曲作者 · 无投稿世界';
+        note = '乐曲作者';
+      } else if (first) {
+        glyph = firstGlyph(first.name);
+        hint = `首作 · ${first.name}（缩略图暂未提供）`;
+        note = '';
+      }
+      const thumb = thumbFrame(glyph, 'author', { decorative: true, title: hint });
+      if (image) appendThumbImage(thumb, image, '');
+      control.append(thumb, element('span', author.name, 'author-name'));
+      if (note) {
+        const label = element('span', note, 'author-note');
+        label.setAttribute('aria-hidden', 'true');
+        control.append(label);
+      }
+      control.title = hint;
       item.append(control);
       authorList.append(item);
     }
     if (!authorList.children.length) authorList.append(element('li', '没有匹配的署名。', 'muted'));
+  }
+
+  function imageFigure(first) {
+    const image = first.image;
+    const figure = element('figure', '', 'thumb-figure');
+    const frame = thumbFrame(firstGlyph(first.name), 'detail', {
+      title: [image.label, image.credit, image.rights].filter(Boolean).join(' · ')
+    });
+    const shown = appendThumbImage(frame, image, thumbAlt(image, first.name));
+    figure.append(frame);
+    const caption = element('figcaption');
+    const credit = typeof image.credit === 'string' ? image.credit.trim() : '';
+    const rights = typeof image.rights === 'string' ? image.rights.trim() : '';
+    const page = imagePageUrl(image);
+    if (credit) caption.append(element('p', '图片署名：' + credit, 'thumb-credit'));
+    if (rights) caption.append(element('p', rights, 'muted'));
+    if (page) {
+      const line = element('p', '', 'muted');
+      line.append(externalLink('Yume Wiki 文件页', page));
+      caption.append(line);
+    }
+    if (!shown) caption.append(element('p', '缩略图地址无效，已显示占位。', 'muted'));
+    const failure = element('p', '缩略图加载失败，已显示占位。', 'thumb-error');
+    failure.hidden = true;
+    caption.append(failure);
+    figure.append(caption);
+    return figure;
   }
 
   function renderAuthor(id) {
@@ -419,7 +794,17 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
       details.append(section);
     }
     if (!first) {
-      details.append(element('p', '首作世界待核或未收录。', 'muted'));
+      const composer = isComposerWithoutWorld(author);
+      const empty = element('div', '', 'thumb-empty');
+      empty.append(thumbFrame(composer ? '♪' : firstGlyph(author.name), 'detail', {
+        decorative: true,
+        title: composer ? '乐曲作者 · 无投稿世界' : '无投稿世界'
+      }));
+      details.append(empty,
+        element('p', composer ? '首作 · 乐曲作者（无投稿世界）' : '首作 · 无投稿世界或待核'),
+        element('p', composer
+          ? '目录记录了其作曲署名，但没有作为主创投稿的世界；不显示首作缩略图。'
+          : '目录未记录其作为主创的投稿世界（可能待核或未收录）；不显示首作缩略图。', 'muted'));
       return;
     }
     details.append(element('p', `首作 · ${first.name} · ${first.added}`));
@@ -427,23 +812,49 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
       details.append(element('p', '同批首作：' + first.jointDebuts.join('、'), 'muted'));
     }
     if (first.image) {
-      const image = element('img', '', 'node-photo');
-      image.alt = first.image.label;
-      image.src = new URL(first.image.src, assets).href;
-      image.addEventListener('error', () => image.remove(), { once: true });
-      details.append(image, element('p', first.image.credit, 'muted'), element('p', first.image.rights, 'muted'));
+      details.append(imageFigure(first));
+      const imageSources = Array.isArray(first.image.sources) ? first.image.sources : [];
+      if (imageSources.length) {
+        const sources = element('details', '', 'thumb-sources');
+        sources.append(element('summary', '缩略图来源与许可'), sourceList(imageSources));
+        details.append(sources);
+      }
+    } else {
+      const empty = element('div', '', 'thumb-empty');
+      empty.append(thumbFrame(firstGlyph(first.name), 'detail', {
+        decorative: true,
+        title: `首作 · ${first.name}（缩略图暂未提供）`
+      }));
+      details.append(empty, element('p', '该首作暂无 Yume Wiki 缩略图（尚未收录或图片未提供），此处显示占位。', 'muted'));
     }
-    if (!first.image) details.append(element('p', 'Yume Wiki 缩略图许可待核。', 'muted'));
     details.append(sourceList(first.sources));
   }
 
   function worldItem(world, authorId) {
     const item = element('li', '', 'catalog-world');
-    const link = element('a', world.title);
-    link.href = world.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    item.append(link);
+    const image = world.image;
+    const imageMeta = image && typeof image === 'object' ? image : null;
+    let thumbShown = false;
+    if (imageMeta) {
+      const frame = thumbFrame(firstGlyph(world.title), 'world', {
+        title: [imageMeta.credit, imageMeta.rights].filter(Boolean).join(' · ')
+      });
+      thumbShown = appendThumbImage(frame, imageMeta, thumbAlt(imageMeta, world.title));
+      const thumbLink = externalLink('', world.url, 'world-thumb-link');
+      thumbLink.setAttribute('aria-label', '在 Yume Wiki 查看 ' + world.title);
+      thumbLink.tabIndex = -1;
+      thumbLink.title = [imageMeta.label, imageMeta.credit, imageMeta.rights].filter(Boolean).join(' · ');
+      thumbLink.append(frame);
+      item.append(thumbLink);
+    } else {
+      const placeholder = element('span', '', 'world-thumb-link');
+      placeholder.append(thumbFrame(firstGlyph(world.title), 'world', {
+        decorative: true, title: '暂无 Yume Wiki 缩略图'
+      }));
+      item.append(placeholder);
+    }
+    const info = element('div', '', 'world-info');
+    info.append(externalLink(world.title, world.url, 'world-title'));
     const primary = world.primary.map(id => authors.get(id)?.name ?? id).join('、');
     const contributors = world.contributors.map(id => authors.get(id)?.name ?? id).join('、');
     const version = world.added ? '加入 ' + world.added : '加入版本未注明';
@@ -451,8 +862,15 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
       ? '不在 ' + data.manifest.version : '快照状态待核';
     const credit = authorId ? (world.primary.includes(authorId) ? '主创' : '贡献署名') :
       (primary ? '主创 ' + primary : '主创未注明');
-    item.append(element('small', [version, scope, credit].join(' · '), 'muted'));
-    if (!authorId && contributors) item.append(element('small', '贡献署名 ' + contributors, 'muted'));
+    info.append(element('small', [version, scope, credit].join(' · '), 'muted'));
+    if (!authorId && contributors) info.append(element('small', '贡献署名 ' + contributors, 'muted'));
+    if (imageMeta) {
+      info.append(attributionLine(imageMeta));
+      const failure = element('small', thumbShown ? '缩略图加载失败' : '缩略图地址无效', 'thumb-error');
+      failure.hidden = thumbShown;
+      info.append(failure);
+    }
+    item.append(info);
     return item;
   }
 
@@ -492,44 +910,13 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
     }
   }
 
-  function renderCoverage() {
-    const manifest = data.manifest;
-    if (note) details.append(element('p', note, 'muted'));
-    details.append(element('p', manifest.coverage),
-      element('p', `${manifest.worlds} 个世界 · ${manifest.authors} 位作者 · ${manifest.links} 条边`));
-    if (catalog) {
-      details.append(element('p', '全量公开目录 · ' + catalog.worlds.length + ' 个世界 · ' + catalog.authors.length + ' 个署名'),
-        element('p', 'Wiki 采集日期 ' + catalog.checked, 'muted'),
-        sourceList(catalog.sources));
-    }
-    const worlds = element('details');
-    worlds.append(element('summary', '查看关系采集范围'), element('p', manifest.worldNames.join('、'), 'muted'));
-    details.append(element('p', '数据批次 · ' + manifest.id, 'muted'), worlds);
-    for (const [type, counts] of Object.entries(manifest.counts)) {
-      details.append(element('p', `${types[type].label}：${counts.verified} 条已核，${counts.pending} 条待核`, 'muted'));
-    }
-    for (const gap of manifest.gaps) details.append(element('p', gap, 'muted'));
-    details.append(sourceList([manifest.releaseSource]));
-    for (const fact of data.pending) {
-      const item = element('article', '', 'evidence');
-      item.append(element('h3', `${fact.world.name} · 待核`));
-      for (const observation of fact.observations) item.append(element('p', observation, 'muted'));
-      item.append(sourceList(fact.sources));
-      details.append(item);
-    }
-  }
-
   function renderPanel() {
     details.replaceChildren();
     relationshipList.replaceChildren();
     const status = byId('status');
     status.textContent = '';
-    panelTitle.textContent = state.panel === 'authors' ? '作者' : state.panel === 'worlds' ? '世界目录' : (state.coverage ? '快照与来源' : '关系证据');
+    panelTitle.textContent = state.panel === 'authors' ? '作者' : state.panel === 'worlds' ? '世界目录' : '关系证据';
     if (state.panel !== 'relations') return;
-    if (state.coverage) {
-      renderCoverage();
-      return;
-    }
     if (state.edge) renderEvidence(data.links.find(link => link.id === state.edge));
     else if (state.author) renderAuthor(state.author);
     for (const link of data.links) {
@@ -591,10 +978,10 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
     if (author) selectAuthor(author.id);
   });
   controls.addEventListener('change', render);
+  direction.addEventListener('change', render);
   search.addEventListener('input', () => {
     state.author = null;
     state.edge = null;
-    state.coverage = false;
     suggestionIndex = 0;
     render();
     renderSuggestions();
@@ -633,7 +1020,9 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
   });
   byId('clear-focus').addEventListener('click', () => {
     controls.reset();
-    labelDisplay.value = 'all';
+    direction.value = 'all';
+    for (const button of kindButtons) button.setAttribute('aria-pressed', 'true');
+    labelDisplay.value = 'priority';
     clearSelection();
     render();
     fitView();
@@ -649,7 +1038,6 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
     if (state.panel) panelTitle.focus();
   });
   byId('toggle-evidence').addEventListener('click', () => {
-    state.coverage = false;
     showPanel(state.panel === 'relations' ? null : 'relations');
     if (state.panel) panelTitle.focus();
   });
@@ -672,21 +1060,52 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
     showPanel(null);
     trigger.focus();
   });
-  const options = byId('view-options');
-  byId('toggle-options').addEventListener('click', event => {
-    options.hidden = !options.hidden;
-    event.currentTarget.setAttribute('aria-expanded', String(!options.hidden));
+  const syncOptionsOffset = () => {
+    if (options.hidden) {
+      root.style.removeProperty('--options-height');
+      return;
+    }
+    root.style.setProperty('--options-height', options.offsetHeight + 46 + 'px');
+  };
+  const setOptionsOpen = open => {
+    options.hidden = !open;
+    root.dataset.settings = open ? 'open' : 'closed';
+    optionsToggle.setAttribute('aria-expanded', String(open));
+    syncOptionsOffset();
+  };
+  optionsToggle.addEventListener('click', () => setOptionsOpen(options.hidden));
+  const closeSettingsOnEscape = event => {
+    if (event.key !== 'Escape' || options.hidden) return;
+    event.preventDefault();
+    setOptionsOpen(false);
+    optionsToggle.focus();
+  };
+  root.addEventListener('keydown', closeSettingsOnEscape);
+  document.addEventListener('keydown', closeSettingsOnEscape);
+  new ResizeObserver(() => syncOptionsOffset()).observe(options);
+  syncOptionsOffset();
+
+  for (const button of kindButtons) {
+    button.addEventListener('click', () => {
+      const pressed = button.getAttribute('aria-pressed') === 'true';
+      button.setAttribute('aria-pressed', String(!pressed));
+      render();
+    });
+  }
+  uiThemeSelect.addEventListener('change', () => {
+    applyMenuTheme(uiThemeSelect.value, Number(fontStyleSelect.value));
+    storeSettings();
+    graph.nodeCanvasObject(drawNode);
+  });
+  fontStyleSelect.addEventListener('change', () => {
+    applyMenuTheme(currentThemeId, Number(fontStyleSelect.value));
+    storeSettings();
+    graph.nodeCanvasObject(drawNode);
   });
   labelDisplay.addEventListener('change', () => graph.nodeCanvasObject(drawNode));
-  byId('coverage').addEventListener('click', () => {
-    state.coverage = true;
-    options.hidden = true;
-    byId('toggle-options').setAttribute('aria-expanded', 'false');
-    showPanel('relations');
-    panelTitle.focus();
-  });
   byId('fit-view').addEventListener('click', () => fitView());
   byId('version').textContent = 'Wiki 快照 ' + data.manifest.version;
+  byId('version').title = '快照批次 ' + data.manifest.id;
   byId('data-date').textContent = '采集 ' + data.manifest.checked;
   byId('licenses').href = licenseUrl ?? new URL('third-party.txt', assets).href;
   if (note) {

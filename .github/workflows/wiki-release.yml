@@ -36,6 +36,9 @@ jobs:
           path: |
             dist/graph.json
             dist/wiki/data.json
+            dist/wiki/assets/thumbs/**
+            dist/wiki/assets/ui/**
+            dist/wiki/mount.wikitext
       - if: github.event_name == 'workflow_dispatch' && !inputs.publish
         run: npm run wiki:publish
       - if: github.event_name == 'schedule' || inputs.publish

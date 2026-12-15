@@ -1,10 +1,11 @@
-import { createHash, randomUUID } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { promisify } from 'node:util';
 import { worldVersionStatus, compareVersions } from '../src/catalog.js';
 import { validateGraph } from '../src/graph-format.js';
 import { buildGraph } from './model.mjs';
+import { attachThumbnails, fetchAndCacheThumbnails, snapshotDigest } from './wiki-thumbnails.mjs';
 
 const root = new URL('../', import.meta.url);
 const wiki = 'https://yume.wiki';
@@ -292,9 +293,7 @@ function normalize({ release, pages, categoryRows, authorPage, pilot, checked })
     authors: orderedAuthors.map(({ id, name, roles, url }) => ({ id, name, roles: [...roles].sort(), url })),
     worlds: catalogWorlds
   };
-  const digest = createHash('sha256').update(JSON.stringify([
-    sources, catalog, facts, orderedAuthors.map(author => author.timeline)
-  ])).digest('hex').slice(0, 10);
+  const digest = snapshotDigest({ sources, catalog, facts, authors: orderedAuthors });
   return {
     snapshot: {
       id: version.replaceAll(' ', '-') + '-' + digest, version, checked, releaseSource: 'release',
@@ -341,6 +340,10 @@ if (compareVersions(release.version, release.version) === null || !Number.isSafe
 if (pages.size < baseline.worlds.length * 0.95) throw Error('Worlds received below prior catalogue coverage: ' + pages.size);
 const checked = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai', dateStyle: 'short' }).format(new Date());
 const current = normalize({ release, pages, categoryRows, authorPage, pilot, checked });
+const { thumbnails, gaps } = await fetchAndCacheThumbnails(current.catalog.worlds, {
+  request, log: message => console.log(message)
+});
+attachThumbnails(current, thumbnails, { gaps });
 const graph = validateGraph({ ...buildGraph(current), catalog: current.catalog });
 if (graph.nodes.length < baseline.authors.length * 0.9 || !graph.links.some(link => link.type === 'contribution') ||
     !graph.links.some(link => link.type === 'music')) throw Error('Author or relationship coverage unexpectedly low');

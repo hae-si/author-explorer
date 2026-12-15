@@ -11,20 +11,20 @@
   <div id="extra-controls" class="extra-controls">
     <div class="scope-controls">
     <label>作者 <select id="author-select"><option value="">全部</option></select></label>
-    <fieldset class="kinds">
+    <fieldset class="kinds" aria-describedby="type-legend">
       <legend class="visually-hidden">关系类型</legend>
-      <label class="music"><input type="checkbox" name="type" value="music" checked> 音乐</label>
-      <label class="contribution"><input type="checkbox" name="type" value="contribution" checked> 贡献</label>
-      <label class="proxy"><input type="checkbox" name="type" value="proxy" checked> 代理</label>
+      <button type="button" class="kind-toggle" data-type="contribution" aria-pressed="true" title="贡献：贡献者 → 被贡献世界的作者"><span class="kind-square" aria-hidden="true"></span>贡献</button>
+      <button type="button" class="kind-toggle" data-type="music" aria-pressed="true" title="音乐使用：使用曲目的世界作者 → 作曲作者"><span class="kind-square" aria-hidden="true"></span>音乐</button>
+      <button type="button" class="kind-toggle" data-type="proxy" aria-pressed="true" title="代理实装：代理实装者 → 内容作者"><span class="kind-square" aria-hidden="true"></span>代理</button>
     </fieldset>
     </div>
     <div class="relationship-controls">
-    <label>方向 <select id="direction"><option value="all">全部</option><option value="out">流出</option><option value="in">流入</option></select></label>
-    <label>贡献 <select id="contribution"><option value="all">全部</option><option value="connection">连接</option><option value="unspecified">内容未注明</option></select></label>
+    <label>关系显示 <select id="edge-display"><option value="overview">主要关系</option><option value="all">完整关系</option></select></label>
     <button type="button" id="clear-focus">重置</button>
     <button type="button" id="fit-view">适应画布</button>
     </div>
   </div>
+  <p id="type-legend" class="visually-hidden">关系类型图例：黄色方块为音乐使用（使用曲目的世界作者 → 作曲作者），粉色方块为贡献（贡献者 → 被贡献世界的作者），蓝色方块为代理实装（代理实装者 → 内容作者）。箭头指向关系对象，线宽结合证据数与作者对的综合权重。</p>
 </form>
 <div class="side-tabs" aria-label="侧边面板">
   <button type="button" id="toggle-authors" aria-controls="sidebar" aria-expanded="false">作者</button>
@@ -47,12 +47,13 @@
     <p id="status" role="status"></p>
   </div>
 </aside>
-<button type="button" id="toggle-options" class="bottom-tab" aria-controls="view-options" aria-expanded="false">⌃ 图例与设置</button>
-<section id="view-options" class="view-options pixel-panel" aria-label="图例与设置" hidden>
-  <label>布局 <select id="layout-mode"><option value="free">自由布局</option><option value="year">按加入年份</option></select></label>
-  <label>标签 <select id="label-display"><option value="all">全部</option><option value="focus">选中与悬停</option><option value="none">隐藏</option></select></label>
-  <button type="button" id="coverage">快照与来源</button>
-  <p><span class="music">音乐</span> · <span class="contribution">贡献</span> · <span class="proxy">代理</span> · 箭头指向关系对象，线宽表示证据数。</p>
+<button type="button" id="toggle-options" class="settings-tab" aria-controls="view-options" aria-expanded="false" aria-label="图例与设置" title="图例与设置"><span class="menu-tab-arrow" aria-hidden="true"></span></button>
+<section id="view-options" class="view-options pixel-panel settings-panel" aria-label="图例与设置" hidden>
+  <div class="control"><label for="ui-theme">菜单样式</label><select id="ui-theme" name="uiTheme"></select></div>
+  <div class="control"><label for="font-style">字体样式</label><select id="font-style" name="fontStyle"><option value="0" selected>样式１</option><option value="1">样式２</option><option value="2">样式３</option><option value="3">样式４</option><option value="4">样式５</option><option value="5">样式６</option><option value="6">样式７</option></select></div>
+  <div class="control"><label for="layout-mode">陈列方式</label><select id="layout-mode" name="layoutMode"><option value="free" selected>自由布局</option><option value="year">按加入年份</option></select></div>
+  <div class="control"><label for="direction">方向</label><select id="direction"><option value="all">全部</option><option value="out">流出</option><option value="in">流入</option></select></div>
+  <div class="control"><label for="label-display">名称显示</label><select id="label-display" name="labelMode"><option value="priority" selected>优先显示重要作者</option><option value="never">始终隐藏</option><option value="hover">鼠标悬停显示</option><option value="select">选中时显示</option><option value="always">始终显示</option></select></div>
 </section>
 <footer class="footer">
   <h1>梦2记作者关系图</h1>

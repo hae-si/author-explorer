@@ -8,14 +8,18 @@
     "preview": "node scripts/preview.mjs",
     "test": "node --test",
     "wiki:refresh": "node scripts/refresh-wiki.mjs",
+    "wiki:thumbnails": "node scripts/fetch-thumbnails.mjs",
     "wiki:publish": "node scripts/wiki-publish.mjs",
     "sources:check": "node scripts/check-sources.mjs",
-    "test:browser": "node scripts/browser-preflight.mjs"
+    "test:browser": "node scripts/browser-preflight.mjs",
+    "themes:generate": "node scripts/generate-menu-themes.mjs"
   },
   "dependencies": {
+    "d3-force-3d": "3.0.8",
     "force-graph": "1.52.1"
   },
   "devDependencies": {
-    "esbuild": "^0.25.0"
+    "esbuild": "^0.25.0",
+    "sharp": "^0.35.6"
   }
 }
