@@ -6,6 +6,8 @@ import { worldVersionStatus, compareVersions } from '../src/catalog.js';
 import { validateGraph } from '../src/graph-format.js';
 import { buildGraph } from './model.mjs';
 import { attachThumbnails, fetchAndCacheThumbnails, snapshotDigest } from './wiki-thumbnails.mjs';
+import { wikiAuthorIdentity, wikiAuthorKey } from './wiki-author-identity.mjs';
+import { appendReviewedProxyFacts, proxyCoverageNote } from './wiki-proxy.mjs';
 
 const root = new URL('../', import.meta.url);
 const wiki = 'https://yume.wiki';
@@ -154,7 +156,7 @@ async function readAuthors(title, role) {
   return rows;
 }
 
-function normalize({ release, pages, categoryRows, authorPage, pilot, checked }) {
+function normalize({ release, pages, categoryRows, authorPage, pilot, reviewedProxies, checked }) {
   const { version, revision } = release;
   const latestYear = Number(checked.slice(0, 4));
   const joined = authorDates(authorPage, latestYear);
@@ -165,14 +167,17 @@ function normalize({ release, pages, categoryRows, authorPage, pilot, checked })
       url: wiki + '/index.php?oldid=' + authorPage.revid, license: wikiLicense }
   };
   const historicalAuthors = new Map(pilot.authors.flatMap(author =>
-    [author.name, ...author.aliases].map(name => [stable(name), author])));
+    [author.name, ...author.aliases].map(name => [wikiAuthorKey(name), author])));
   const historicalWorlds = new Map(pilot.worlds.map(world => [stable(world.name), world]));
   const authors = new Map();
   function authorId(name, role) {
-    const historical = historicalAuthors.get(stable(name));
-    const id = historical?.id ?? key('wiki', stable(name));
+    const identity = wikiAuthorIdentity(name);
+    const authorKey = wikiAuthorKey(name);
+    const historical = historicalAuthors.get(authorKey);
+    const id = historical?.id ?? key('wiki', authorKey);
     if (!authors.has(id)) authors.set(id, {
-      id, name: historical?.name ?? name, aliases: historical?.aliases ?? [],
+      id, name: historical?.name ?? identity?.name ?? name,
+      aliases: [...new Set([...(historical?.aliases ?? []), ...(identity ? [identity.alias] : [])])],
       roles: new Set(), url: '', sources: new Set(), firstWorlds: [], firstWorldEvidence: []
     });
     const author = authors.get(id);
@@ -183,7 +188,7 @@ function normalize({ release, pages, categoryRows, authorPage, pilot, checked })
     if (!named(name) || categoryGroups.has(name)) continue;
     const id = authorId(name, role);
     const author = authors.get(id);
-    author.url = categoryUrl(name);
+    author.url = wikiAuthorIdentity(name)?.url ?? categoryUrl(name);
     author.sources.add('authors');
   }
   const catalogWorlds = [];
@@ -235,7 +240,7 @@ function normalize({ release, pages, categoryRows, authorPage, pilot, checked })
   }
   const activeIds = new Set(active.map(world => world.id));
   const authorByName = new Map([...authors.values()].flatMap(author =>
-    [author.name, ...author.aliases].map(name => [stable(name), author])));
+    [author.name, ...author.aliases].map(name => [wikiAuthorKey(name), author])));
   for (const { id, primary, contributors, music } of active) {
     for (const actor of contributors) {
       if (primary.every(owner => owner === actor)) continue;
@@ -251,7 +256,7 @@ function normalize({ release, pages, categoryRows, authorPage, pilot, checked })
         uncreditedMusic++;
         continue;
       }
-      const composers = [...new Set(names.map(name => authorByName.get(stable(name))?.id).filter(Boolean))].sort();
+      const composers = [...new Set(names.map(name => authorByName.get(wikiAuthorKey(name))?.id).filter(Boolean))].sort();
       if (!composers.length) {
         thirdPartyMusic++;
         continue;
@@ -274,6 +279,8 @@ function normalize({ release, pages, categoryRows, authorPage, pilot, checked })
     fact.sources.forEach((source, index) => { sources[refs[index]] = pilot.sources[source]; });
     facts.push({ ...fact, sources: refs });
   }
+  appendReviewedProxyFacts({ version, sources, authors: authors.values(), worlds: worlds.values(), activeIds, facts },
+    reviewedProxies);
   const orderedAuthors = [...authors.values()].sort((a, b) => a.name.localeCompare(b.name, 'en'));
   for (const author of orderedAuthors) {
     const years = new Set([author.name, ...author.aliases].map(name => joined.get(stable(name))).filter(Boolean));
@@ -300,7 +307,7 @@ function normalize({ release, pages, categoryRows, authorPage, pilot, checked })
       coverage: '按 Yume Wiki 最新版本采集。全量目录含历史世界，自动关系取在当前版本、具备主创署名的世界。',
       gaps: [
         '贡献署名按世界计数。具体做了什么需查独立资料。',
-        '代理边来自人工核验的历史实装记录，证据保留原版本。',
+        proxyCoverageNote,
         `世界在当前版本状态待核 ${unknown} 个；当前世界缺主创 ${missingPrimary} 个。`,
         `BGM 条目缺曲名或作曲署名 ${uncreditedMusic} 条；作曲者未在梦2记作者目录或世界署名中匹配 ${thirdPartyMusic} 条。`
       ]
@@ -331,15 +338,15 @@ async function acquire() {
   return { pages, release: end, categoryRows: categoryRows.flat(), authorPage };
 }
 
-const [pilot, baseline, { release, pages, categoryRows, authorPage }] = await Promise.all([
-  read('data/pilot.json'), read('data/catalog.json'), acquire()
+const [pilot, baseline, reviewedProxies, { release, pages, categoryRows, authorPage }] = await Promise.all([
+  read('data/pilot.json'), read('data/catalog.json'), read('data/reviewed-proxies.json'), acquire()
 ]);
 if (compareVersions(release.version, release.version) === null || !Number.isSafeInteger(release.revision)) {
   throw Error('Invalid Yume Wiki release metadata');
 }
 if (pages.size < baseline.worlds.length * 0.95) throw Error('Worlds received below prior catalogue coverage: ' + pages.size);
 const checked = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai', dateStyle: 'short' }).format(new Date());
-const current = normalize({ release, pages, categoryRows, authorPage, pilot, checked });
+const current = normalize({ release, pages, categoryRows, authorPage, pilot, reviewedProxies, checked });
 const { thumbnails, gaps } = await fetchAndCacheThumbnails(current.catalog.worlds, {
   request, log: message => console.log(message)
 });

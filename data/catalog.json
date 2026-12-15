@@ -483,22 +483,15 @@
       "url": ""
     },
     {
-      "id": "wiki-ZGVsdGEganVkZ21lbnQ",
-      "name": "Delta judgment",
+      "id": "delta-judgment",
+      "name": "delta_judgment",
       "roles": [
+        "主创",
         "作曲署名",
         "地图作者",
         "目录署名"
       ],
-      "url": "https://yume.wiki/Category:Delta_judgment"
-    },
-    {
-      "id": "delta-judgment",
-      "name": "delta_judgment",
-      "roles": [
-        "主创"
-      ],
-      "url": ""
+      "url": "https://yume.wiki/Delta_judgment"
     },
     {
       "id": "wiki-ZG9jdG9y",
@@ -1852,23 +1845,16 @@
       "url": "https://yume.wiki/Category:Towihanu"
     },
     {
-      "id": "wiki-dHJvbWJvbmUgcmVuZWdhZGU",
-      "name": "Trombone Renegade",
-      "roles": [
-        "作曲署名",
-        "地图作者",
-        "目录署名"
-      ],
-      "url": "https://yume.wiki/Category:Trombone_Renegade"
-    },
-    {
       "id": "wiki-dHJvbWJvbmVfcmVuZWdhZGU",
       "name": "Trombone_Renegade",
       "roles": [
         "主创",
+        "作曲署名",
+        "地图作者",
+        "目录署名",
         "贡献署名"
       ],
-      "url": ""
+      "url": "https://yume.wiki/Trombone_Renegade"
     },
     {
       "id": "wiki-dHdpc3RlZHN5bnRocw",

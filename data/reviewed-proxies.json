@@ -1,0 +1,65 @@
+{
+  "sources": {
+    "reviewed-proxy-register": {
+      "title": "梦2记制作维基 · 代理实装担当名单",
+      "url": "https://wikiwiki.jp/yumenikki-g3/代理実装/代理実装担当リスト",
+      "locator": "核对代理人与被代理作者及首次更新版本"
+    },
+    "reviewed-proxy-map-allocation": {
+      "title": "梦2记制作维基 · 地图编号分配表",
+      "url": "https://wikiwiki.jp/yumenikki-g3/割り当て詳細/マップの割り当て",
+      "locator": "核对实装地图所在编号区间的代理人与实际使用者"
+    },
+    "reviewed-proxy-changelog17": {
+      "title": "梦2记制作维基 · 更新记录 17",
+      "url": "https://wikiwiki.jp/yumenikki-g3/changelog/17",
+      "locator": "0.122a patch 1，Arva 新增 MAP2404"
+    },
+    "reviewed-proxy-changelog22": {
+      "title": "梦2记制作维基 · 更新记录 22",
+      "url": "https://wikiwiki.jp/yumenikki-g3/changelog/22",
+      "locator": "0.124f patch 3 及 0.124i 的新增地图"
+    }
+  },
+  "implementations": [
+    {
+      "proxy": "Yasakoten",
+      "author": "Arva",
+      "version": "0.122a patch 1",
+      "sources": ["reviewed-proxy-register", "reviewed-proxy-map-allocation", "reviewed-proxy-changelog17"],
+      "worlds": [
+        { "name": "Stingray Skies", "observation": "Arva 首更新增 MAP2404。分配表把该地图区间记为 Yasakoten / Arva，代理表及世界首发署名与之相符。" }
+      ]
+    },
+    {
+      "proxy": "Nakatsu",
+      "author": "Concertalyis",
+      "version": "0.124f patch 3",
+      "sources": ["reviewed-proxy-register", "reviewed-proxy-map-allocation", "reviewed-proxy-changelog22"],
+      "worlds": [
+        { "name": "City of Revival", "observation": "Concertalyis 首更新增 City of Revival。发布日志列 MAP3261–3266，世界页列 MAP3321–3326，按世界名称和首发版本对应。世界页现用编号区间与制作维基代理名单均指向 Nakatsu / Concertalyis。" }
+      ]
+    },
+    {
+      "proxy": "Nakatsu",
+      "author": "Openbreeze",
+      "version": "0.124f patch 3",
+      "sources": ["reviewed-proxy-register", "reviewed-proxy-map-allocation", "reviewed-proxy-changelog22"],
+      "worlds": [
+        { "name": "Abandoned Joes", "observation": "更新日志列为 Openbreeze 新增的 MAP2334；地图分配区间为 Nakatsu / Openbreeze。" },
+        { "name": "Black Dust Desert", "observation": "更新日志列为 Openbreeze 新增的 MAP2335；地图分配区间为 Nakatsu / Openbreeze。" },
+        { "name": "Abstract Corrosions", "observation": "更新日志列为 Openbreeze 新增的 MAP2338；地图分配区间为 Nakatsu / Openbreeze。" },
+        { "name": "Wishing Stones", "observation": "更新日志列为 Openbreeze 新增的 MAP2340；地图分配区间为 Nakatsu / Openbreeze。" }
+      ]
+    },
+    {
+      "proxy": "Nabisae",
+      "author": "AcceleratingWind",
+      "version": "0.124i",
+      "sources": ["reviewed-proxy-register", "reviewed-proxy-map-allocation", "reviewed-proxy-changelog22"],
+      "worlds": [
+        { "name": "Azure Arm Land", "observation": "0.124i 日志在 AcceleratingWind 的更新中新增 MAP3371 和 MAP3376，分配表将这一编号区间列为 Nabisae / AcceleratingWind，世界页亦列出这两张地图与相应署名。" }
+      ]
+    }
+  ]
+}

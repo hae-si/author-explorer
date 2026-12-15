@@ -1,4 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { wikiAuthorIdentity, wikiAuthorKey } from './wiki-author-identity.mjs';
 
 const root = new URL('../', import.meta.url);
 const readJson = async path => JSON.parse((await readFile(new URL(path, root), 'utf8')).replace(/^\uFEFF/, ''));
@@ -11,12 +12,13 @@ const validName = value => typeof value === 'string' && value.trim() && !/^(?:no
 const list = values => Array.isArray(values) ? values.filter(validName).map(value => value.trim()) : [];
 const authors = new Map();
 for (const author of pilot.authors) {
-  authors.set(key(author.name), { id: author.id, name: author.name, roles: new Set(), category: false });
+  authors.set(wikiAuthorKey(author.name), { id: author.id, name: author.name, roles: new Set(), category: false });
 }
 function assignAuthor(name, role) {
-  const normal = key(name);
+  const normal = wikiAuthorKey(name);
   if (!authors.has(normal)) authors.set(normal, {
-    id: 'wiki-' + Buffer.from(normal).toString('base64url'), name, roles: new Set(), category: false
+    id: 'wiki-' + Buffer.from(normal).toString('base64url'), name: wikiAuthorIdentity(name)?.name ?? name,
+    roles: new Set(), category: false
   });
   const author = authors.get(normal);
   author.roles.add(role);
@@ -64,7 +66,8 @@ const catalog = {
   ],
   authors: [...authors.values()].map(({ roles, category, ...author }) => ({
     ...author, roles: [...roles].sort(),
-    url: category ? 'https://yume.wiki/Category:' + encodeURIComponent(author.name.replaceAll(' ', '_')) : ''
+    url: category ? (wikiAuthorIdentity(author.name)?.url ??
+      'https://yume.wiki/Category:' + encodeURIComponent(author.name.replaceAll(' ', '_'))) : ''
   })).sort((a, b) => a.name.localeCompare(b.name, 'en')),
   worlds: [...parsed.values()].sort((a, b) => a.title.localeCompare(b.title, 'en'))
 };

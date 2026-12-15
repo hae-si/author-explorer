@@ -1,6 +1,24 @@
 梦2记作者关系图 · 上线前安装说明
 
-由目标维基界面管理员执行以下操作。优先在「梦2记作者关系图/测试」验收，完成后再建立正式入口。
+优先在「梦2记作者关系图/测试」验收，完成后再建立正式入口。可请站长指定现有界面管理员安装 Gadget，由项目维护者负责测试和普通页面文案。
+
+请站长确认
+
+2026-12-15 已通过本站公开 API 确认 MediaWiki 1.47.0 启用 Gadgets，且当前登记列表为空。interface-admin 组具备以下三个界面权限。MediaWiki:Gadgets-definition、图谱 JS/CSS、测试页、正式页、数据页和许可页在核查时均待创建。数据页的站点默认内容模型为维基文本，初装时需显式选为 JSON。
+
+- Gadget 安装由具备 editinterface、editsitejs、editsitecss 的站内界面管理员（interface-admin）操作。若由项目维护者亲自安装，请按本站规则临时授予该组。具体页面是 MediaWiki:Gadgets-definition、MediaWiki:Gadget-author-explorer 及其 .js、.css 页面。
+- 给项目维护者编辑「梦2记作者关系图/测试」「梦2记作者关系图」「梦2记作者关系图/许可」的权限。由站长或获准编辑首页、导航的人员添加入口。若指定页面有保护，请确认维护者的实际编辑权限及页面保护级别。
+- 请由站长安排创建普通名字空间中的「梦2记作者关系图/数据.json」，确认主槽内容模型为 JSON、游客可读取。本站公开权限表显示，已注册用户组具备 editcontentmodel。初装可请有权限的账号使用 Special:ChangeContentModel，站方如调整页面保护，按实际保护级别验收。
+- 自动更新可在人工安装验收后再开。专用账号须能通过 Action API 编辑现有的 JSON 数据页，若页面受保护，权限需与保护级别匹配。使用 Special:BotPasswords 签发 API 凭据，核对本站 Special:ListGrants 中的 basic 和 editpage。脚本使用 nocreate 和 assert=user，日常更新无需创建页面、安装 Gadget 或标记机器人编辑。请站长确认从拟用的 GitHub Actions 环境能访问 API。
+- 请确认允许使用的公开 HTTPS 素材目录，托管 dist/wiki/assets/ 后提供基址。素材的署名与授权按各文件来源核对。
+
+官方参考
+
+https://www.mediawiki.org/wiki/Extension:Gadgets
+https://www.mediawiki.org/wiki/Manual:User_rights
+https://www.mediawiki.org/wiki/Manual:Bot_passwords
+
+安装步骤
 
 1. 创建「梦2记作者关系图/数据.json」，内容模型选 JSON，粘贴 data.json。若新页面默认是维基文本，按站点界面用 Special:ChangeContentModel 转成 JSON，再保存并在未登录状态确认可读。
 2. 创建「梦2记作者关系图/许可」，以维基文本粘贴 licenses.wikitext。
