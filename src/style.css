@@ -39,6 +39,11 @@
 .explorer :is(button,select) { cursor: pointer; }
 .explorer input::placeholder { color: var(--theme-muted); opacity: 1; }
 .explorer select option { background-color: var(--theme-base-bg); color: var(--theme-base); }
+/* Cosmos applies important form colors inside #mw-content. */
+.skin-cosmos #author-explorer.explorer select {
+  background-color: var(--theme-base-bg) !important;
+  color: var(--theme-base) !important;
+}
 .explorer button:hover, .explorer button[aria-pressed=true]:not(.kind-toggle), .explorer button[aria-expanded=true] {
   background-color: var(--theme-alt-bg); color: var(--theme-selected-text);
 }
