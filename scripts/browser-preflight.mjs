@@ -141,6 +141,12 @@ try {
   assert.equal(await snapshotId(), 'browser-live-test');
   assert.equal(await evaluate("document.querySelector('#licenses').pathname"), '/license-page');
   assert.equal(await evaluate("document.querySelector('.snapshot-message') === null"), true);
+  assert.match(await evaluate("getComputedStyle(document.querySelector('.menu-tab-arrow')).backgroundImage"),
+    /data:image\/png;base64,/);
+  await evaluate("document.querySelector('#toggle-options').click()");
+  assert.equal(await evaluate("document.querySelector('#view-options').hidden"), false);
+  assert.match(await evaluate("getComputedStyle(document.querySelector('.menu-tab-arrow')).backgroundImage"),
+    /data:image\/png;base64,/);
 
   unavailable = true;
   await navigate('/wiki-test');

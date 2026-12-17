@@ -43,8 +43,14 @@ export async function main() {
     throw error;
   }
   if (!uiInfo.isDirectory()) throw new Error('src/assets/ui must be a directory');
-  const uiThemes = (await readdir(uiSource, { withFileTypes: true }))
-    .filter(entry => entry.isDirectory()).length;
+  const uiThemeDirectories = (await readdir(uiSource, { withFileTypes: true }))
+    .filter(entry => entry.isDirectory());
+  const uiThemes = uiThemeDirectories.length;
+  const menuImages = Object.fromEntries(await Promise.all(uiThemeDirectories.map(async ({ name }) => [
+    name, Object.fromEntries(await Promise.all(['containerbg.png', 'border.png', 'arrowup.png', 'arrowdown.png']
+      .map(async file => [file, 'data:image/png;base64,' +
+        (await readFile(path(`src/assets/ui/${name}/${file}`))).toString('base64') ])))
+  ])));
   await mkdir(path('dist/'), { recursive: true });
 
   const shell = await read('src/shell.html');
@@ -59,7 +65,8 @@ export async function main() {
     minify: true,
     metafile: true,
     write: false,
-    define: { PILOT_DATA: JSON.stringify(wireGraph), PILOT_SHELL: JSON.stringify(shell), WIKI_BUILD: String(wiki) }
+    define: { PILOT_DATA: JSON.stringify(wireGraph), PILOT_SHELL: JSON.stringify(shell),
+      WIKI_BUILD: String(wiki), WIKI_MENU_IMAGES: JSON.stringify(wiki ? menuImages : null) }
   });
 
   const [standalone, wiki] = await Promise.all([bundle(false), bundle(true)]);

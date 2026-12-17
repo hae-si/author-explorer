@@ -19,7 +19,7 @@ async function init() {
     loaded = await loadWikiGraph(mw.util.wikiScript('api'), PILOT_DATA);
   } else loaded = { graph: await decodeWikiGraph(PILOT_DATA), note: '' };
   root.innerHTML = PILOT_SHELL;
-  mountExplorer(root, loaded.graph, { licenseUrl, note: loaded.note });
+  mountExplorer(root, loaded.graph, { licenseUrl, note: loaded.note, menuImages: WIKI_MENU_IMAGES });
 }
 
 if (document.readyState === 'loading') {

@@ -51,7 +51,7 @@ function readableColor(preferred, background, minimum = MIN_TEXT_CONTRAST) {
   return contrastRatio(white, background) >= contrastRatio(black, background) ? white : black;
 }
 
-export function mountExplorer(root, data, { licenseUrl, note }) {
+export function mountExplorer(root, data, { licenseUrl, note, menuImages }) {
   const byId = id => root.querySelector('#' + id);
   const catalog = data.catalog;
   const authors = new Map((catalog?.authors ?? []).map(author => [author.id, { ...author, aliases: [] }]));
@@ -96,7 +96,8 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
   const ignoreGraphTouchClick = initGraphTouch(surface);
   const nodeWidth = 47;
   const nodeHeight = 34;
-  const assets = new URL((root.dataset.assetBase ?? '.').replace(/\/$/, '') + '/', document.baseURI);
+  const assets = new URL((root.dataset.assetBase || '.').replace(/\/$/, '') + '/', document.baseURI);
+  const showThumbnails = !menuImages || Boolean(root.dataset.assetBase);
   root.dataset.snapshot = data.manifest.id;
   root.dataset.settings = 'closed';
   root.addEventListener('error', thumbError, true);
@@ -157,6 +158,7 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
   }
 
   function themeAsset(themeId, file) {
+    if (menuImages) return menuImages[themeId]?.[file] ?? '';
     try {
       return new URL(`assets/ui/${encodeURIComponent(themeId)}/${file}`, assets).href;
     } catch {
@@ -482,7 +484,7 @@ export function mountExplorer(root, data, { licenseUrl, note }) {
   }
 
   function imageUrl(src) {
-    if (typeof src !== 'string' || !src.trim()) return '';
+    if (!showThumbnails || typeof src !== 'string' || !src.trim()) return '';
     try {
       const url = new URL(src, assets);
       return ['https:', 'http:', 'file:', 'blob:'].includes(url.protocol) ? url.href : '';
