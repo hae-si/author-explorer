@@ -54,7 +54,8 @@ export async function main() {
     outfile: 'explorer.js',
     bundle: true,
     format: 'iife',
-    target: 'es2022',
+    // ResourceLoader's minifier rejects syntax such as optional chaining in Gadget source.
+    target: wiki ? 'es2017' : 'es2022',
     minify: true,
     metafile: true,
     write: false,
