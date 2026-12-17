@@ -46,7 +46,10 @@ const server = createServer(async (request, response) => {
     response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(
       '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<link rel="stylesheet" href="/gadget.css"><p id="wiki-base">测试页正文</p>' +
-      '<style>.skin-cosmos #mw-content select { background-color: white !important; color: #202122 !important; }</style>' +
+      '<style>.skin-cosmos #mw-content select, .skin-cosmos #mw-content ' +
+      'input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"])' +
+      ':not([type="hidden"]):not([type="range"]):not([type="color"]) ' +
+      '{ background-color: white !important; color: #202122 !important; }</style>' +
       (path === '/wiki-test' ? '<div class="skin-cosmos"><div id="mw-content">' +
         '<div id="author-explorer">Wiki 图谱占位</div></div></div>' : '') +
       '<script>window.mw={util:{wikiScript:()=>"/api.php",getUrl:()=>"/license-page"}};</script>' +
@@ -149,10 +152,12 @@ try {
   assert.equal(await evaluate("document.querySelector('#view-options').hidden"), false);
   assert.equal(await evaluate(`(() => {
     const select = document.querySelector('#ui-theme');
-    const control = getComputedStyle(select);
     const option = getComputedStyle(select.options[0]);
-    return control.backgroundColor !== 'rgb(255, 255, 255)' &&
-      control.backgroundColor === option.backgroundColor && control.color === option.color;
+    return ['#ui-theme', '#author-search', '#world-search'].every(selector => {
+      const control = getComputedStyle(document.querySelector(selector));
+      return control.backgroundColor !== 'rgb(255, 255, 255)' &&
+        control.backgroundColor === option.backgroundColor && control.color === option.color;
+    });
   })()`), true);
   assert.match(await evaluate("getComputedStyle(document.querySelector('.menu-tab-arrow')).backgroundImage"),
     /data:image\/png;base64,/);
