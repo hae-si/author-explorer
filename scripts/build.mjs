@@ -114,6 +114,9 @@ export async function main() {
     + 'Touch handling reused; canvas label placement and control layout adapted.\n\n'
     + await read('licenses/yume-2kki-explorer.txt');
   notices.unshift(upstream.trim());
+  notices.unshift('Author Explorer · hae-si\n'
+    + 'Author chronicle, historical research and source annotations · U.U\n'
+    + 'G3 changelog references point to the original publications. Full changelogs are kept in the local reference archive.');
   const themeNotice = 'Yume 2kki menu theme assets · game assets via Yume 2kki Explorer\n'
     + 'The 51 menu theme image sets under assets/ui/ are game assets from Yume 2kki, obtained through '
     + 'Flashfyre\'s Yume 2kki Explorer repository (https://github.com/Flashfyre/Yume-2kki-Explorer). '

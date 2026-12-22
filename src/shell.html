@@ -16,15 +16,17 @@
       <button type="button" class="kind-toggle" data-type="contribution" aria-pressed="true" title="贡献：贡献者 → 被贡献世界的作者"><span class="kind-square" aria-hidden="true"></span>贡献</button>
       <button type="button" class="kind-toggle" data-type="music" aria-pressed="true" title="音乐使用：使用曲目的世界作者 → 作曲作者"><span class="kind-square" aria-hidden="true"></span>音乐</button>
       <button type="button" class="kind-toggle" data-type="proxy" aria-pressed="true" title="代理实装：代理实装者 → 内容作者"><span class="kind-square" aria-hidden="true"></span>代理</button>
+      <button type="button" class="kind-toggle" data-type="interaction" aria-pressed="true" title="互动：日志记载的共作、受托、协商、许可或联络"><span class="kind-square" aria-hidden="true"></span>互动</button>
     </fieldset>
     </div>
     <div class="relationship-controls">
     <label>关系显示 <select id="edge-display"><option value="overview">主要关系</option><option value="all">完整关系</option></select></label>
+    <label>事件年份 <select id="event-year"><option value="all">全部年份</option><option value="known">年份已知</option></select></label>
     <button type="button" id="clear-focus">重置</button>
     <button type="button" id="fit-view">适应画布</button>
     </div>
   </div>
-  <p id="type-legend" class="visually-hidden">关系类型图例：黄色方块为音乐使用（使用曲目的世界作者 → 作曲作者），粉色方块为贡献（贡献者 → 被贡献世界的作者），蓝色方块为代理实装（代理实装者 → 内容作者）。箭头指向关系对象，线宽结合证据数与作者对的综合权重。</p>
+  <p id="type-legend" class="visually-hidden">图例：颜色区分关系类型，箭头指向关系对象。</p>
 </form>
 <div class="side-tabs" aria-label="侧边面板">
   <button type="button" id="toggle-authors" aria-controls="sidebar" aria-expanded="false">作者</button>
@@ -43,12 +45,19 @@
   </div>
   <div id="relation-panel">
     <div id="details"></div>
+    <details id="chronicle-panel">
+      <summary>年表</summary>
+      <label>年份 <select id="chronicle-year"></select></label>
+      <ul id="chronicle-events"></ul>
+      <details><summary>版本记录</summary><ul id="chronicle-releases"></ul></details>
+    </details>
     <ul id="relationships"></ul>
     <p id="status" role="status"></p>
   </div>
 </aside>
 <button type="button" id="toggle-options" class="settings-tab" aria-controls="view-options" aria-expanded="false" aria-label="图例与设置" title="图例与设置"><span class="menu-tab-arrow" aria-hidden="true"></span></button>
 <section id="view-options" class="view-options pixel-panel settings-panel" aria-label="图例与设置" hidden>
+  <div class="control"><label for="language">语言</label><select id="language"><option value="zh-Hans">中文（简体）</option><option value="zh-Hant">中文（繁體）</option><option value="ja">日本語</option><option value="en">English</option></select></div>
   <div class="control"><label for="ui-theme">菜单样式</label><select id="ui-theme" name="uiTheme"></select></div>
   <div class="control"><label for="font-style">字体样式</label><select id="font-style" name="fontStyle"><option value="0" selected>样式１</option><option value="1">样式２</option><option value="2">样式３</option><option value="3">样式４</option><option value="4">样式５</option><option value="5">样式６</option><option value="6">样式７</option></select></div>
   <div class="control"><label for="layout-mode">陈列方式</label><select id="layout-mode" name="layoutMode"><option value="free" selected>自由布局</option><option value="year">按加入年份</option></select></div>

@@ -2,8 +2,10 @@ import { worldVersionStatus } from './catalog.js';
 import ForceGraph from 'force-graph';
 import { initGraphTouch } from './graph-touch.js';
 import { drawExplorerCaption } from './explorer-ui.js';
-import { createCommunityLayout, layoutVelocityDecay, overviewEdgeStyles } from './community-layout.js';
+import { createCommunityLayout, layoutVelocityDecay, overviewEdgeStyles, relationshipCurvature } from './community-layout.js';
 import { createYearLayout } from './year-layout.js';
+import { buildChronicle, filterChronicleLinks } from './chronicle.js';
+import { translate, translateControls } from './language.js';
 import { defaultFontStyle, defaultMenuTheme, menuThemes } from './menu-themes.js';
 
 const MIN_TEXT_CONTRAST = 4;
@@ -53,6 +55,11 @@ function readableColor(preferred, background, minimum = MIN_TEXT_CONTRAST) {
 
 export function mountExplorer(root, data, { licenseUrl, note, menuImages }) {
   const byId = id => root.querySelector('#' + id);
+  const chronicle = buildChronicle(data);
+  const eventYear = byId('event-year');
+  const chronicleYear = byId('chronicle-year');
+  const language = byId('language');
+  const localize = text => translate(text, language.value);
   const catalog = data.catalog;
   const authors = new Map((catalog?.authors ?? []).map(author => [author.id, { ...author, aliases: [] }]));
   for (const author of data.nodes) authors.set(author.id, { ...authors.get(author.id), ...author });
@@ -67,7 +74,8 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages }) {
   const types = {
     music: { label: '音乐使用', color: '#e2cf8e', selectedColor: '#ffe9a8' },
     contribution: { label: '贡献', color: '#d5adb8', selectedColor: '#ffc7d8' },
-    proxy: { label: '代理实装', color: '#adcef6', selectedColor: '#c6e2ff' }
+    proxy: { label: '代理实装', color: '#adcef6', selectedColor: '#c6e2ff' },
+    interaction: { label: '互动', color: '#b5d9ac', selectedColor: '#d6f5ce' }
   };
   const subtypeNames = { connection: '连接', unspecified: '内容未注明' };
   const state = { author: null, edge: null, panel: null, hover: null };
@@ -80,6 +88,9 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages }) {
   const direction = byId('direction');
   const edgeDisplay = byId('edge-display');
   const kindButtons = [...root.querySelectorAll('.kind-toggle')];
+  const enabledTypes = () => new Set(kindButtons.filter(button => button.getAttribute('aria-pressed') === 'true')
+    .map(button => button.dataset.type));
+  let currentLinks = filterChronicleLinks(chronicle, enabledTypes(), eventYear.value);
   const search = byId('author-search');
   const surface = byId('graph');
   const sidebar = byId('sidebar');
@@ -114,6 +125,12 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages }) {
   const defaultFont = Number.isInteger(defaultFontStyle) && defaultFontStyle >= 0 && defaultFontStyle < 7
     ? defaultFontStyle : 0;
   const storedSettings = readStoredSettings();
+  if ([...language.options].some(option => option.value === storedSettings.language)) language.value = storedSettings.language;
+  const eventYears = [...new Set([...chronicle.yearsByEvidence.values()].flatMap(years => [...years]))].sort().reverse();
+  for (const year of eventYears) eventYear.append(new Option(year, year));
+  const updateLanguage = translateControls(root, language);
+  const years = [...new Set(chronicle.releases.map(release => release.date.slice(0, 4)))].sort().reverse();
+  chronicleYear.replaceChildren(...years.map(year => new Option(year, year)));
   let currentThemeId = typeof storedSettings.menuTheme === 'string' && themeById.has(storedSettings.menuTheme)
     ? storedSettings.menuTheme : defaultThemeId;
   let currentFontStyle = Number.isInteger(storedSettings.fontStyle) && storedSettings.fontStyle >= 0 &&
@@ -150,7 +167,7 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages }) {
   function storeSettings() {
     try {
       window.localStorage?.setItem(settingsStorageKey, JSON.stringify({
-        menuTheme: currentThemeId, fontStyle: currentFontStyle
+        menuTheme: currentThemeId, fontStyle: currentFontStyle, language: language.value
       }));
     } catch {
       // Storage is optional (private mode, file URLs, embedded previews).
@@ -213,25 +230,26 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages }) {
   }
 
   const graphNodes = data.nodes.map(author => ({ ...author, roles: authors.get(author.id)?.roles ?? author.roles ?? [] }));
-  const layout = createCommunityLayout(graphNodes, data.links, { nodeWidth, nodeHeight });
+  let layout = createCommunityLayout(graphNodes, currentLinks, { nodeWidth, nodeHeight });
   const nodesById = new Map(graphNodes.map(node => {
     const { x, y } = layout.authors.get(node.id);
     Object.assign(node, { x, y });
     return [node.id, node];
   }));
-  const priorityNodes = graphNodes.filter(node => layout.authors.get(node.id).priority)
+  const prioritized = () => graphNodes.filter(node => layout.authors.get(node.id).priority)
     .sort((a, b) => layout.authors.get(a.id).rank - layout.authors.get(b.id).rank);
+  let priorityNodes = prioritized();
   let sceneNodes = graphNodes;
   let isolatedAuthor = null;
-  const graphLinks = data.links.map(edge => {
+  const sceneLinks = () => currentLinks.map(edge => {
     const pair = layout.pairByLink.get(edge.id);
-    const curve = (pair.links.indexOf(edge) - (pair.links.length - 1) / 2) * 0.28;
     return {
       ...edge, source: nodesById.get(edge.from), target: nodesById.get(edge.to),
-      curve: edge.from === pair.source ? curve : -curve,
+      curve: relationshipCurvature(edge, pair),
       pairWeight: pair.normalized
     };
   });
+  let graphLinks = sceneLinks();
 
   let activeNodes = new Set();
   let visibleLinks = new Map();
@@ -296,12 +314,34 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages }) {
     .warmupTicks(55)
     .cooldownTicks(145);
 
-  graph.d3Force('link', null)
-    .d3Force('center', null)
-    .d3Force('author-pairs', layout.createSpringForce())
-    .d3Force('collide', layout.createCollisionForce())
-    .d3Force('placement', layout.createPlacementForce({ isYear: () => byYear, yearLayout }));
-  graph.d3Force('charge').strength(layout.charge).distanceMax(500);
+  graph.d3Force('link', null).d3Force('center', null);
+  function applyLayout() {
+    graph.d3Force('author-pairs', layout.createSpringForce())
+      .d3Force('collide', layout.createCollisionForce())
+      .d3Force('placement', layout.createPlacementForce({ isYear: () => byYear, yearLayout }));
+    graph.d3Force('charge').strength(layout.charge).distanceMax(500);
+  }
+  applyLayout();
+
+  function rebuildLayout() {
+    currentLinks = filterChronicleLinks(chronicle, enabledTypes(), eventYear.value);
+    layout = createCommunityLayout(graphNodes, currentLinks, { nodeWidth, nodeHeight });
+    for (const node of graphNodes) {
+      const { x, y } = layout.authors.get(node.id);
+      node.x = x;
+      node.y = byYear ? yearLayout.target(node) : y;
+      if (byYear) freePositions.set(node.id, { x, y });
+      node.vx = 0;
+      node.vy = 0;
+    }
+    graphLinks = sceneLinks();
+    priorityNodes = prioritized();
+    applyLayout();
+    graph.graphData({ nodes: sceneNodes, links: isolatedAuthor ? [] : graphLinks });
+    firstFit = true;
+    graph.d3ReheatSimulation();
+    render();
+  }
   layoutMode.addEventListener('change', () => {
     const nextByYear = layoutMode.value === 'year';
     if (nextByYear === byYear) return;
@@ -390,7 +430,7 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages }) {
 
   function element(tag, text, className) {
     const node = document.createElement(tag);
-    if (text) node.textContent = text;
+    if (text) node.textContent = localize(text);
     if (className) node.className = className;
     return node;
   }
@@ -647,6 +687,8 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages }) {
   function openEdge(id, moveFocus = true) {
     if (!visibleLinks.has(id)) return;
     state.edge = id;
+    const event = chronicle.evidence[visibleLinks.get(id)[0]]?.event;
+    if (event) chronicleYear.value = event.date.slice(0, 4);
     showPanel('relations');
     graph.linkVisibility(graph.linkVisibility());
     graph.linkWidth(graph.linkWidth());
@@ -668,16 +710,12 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages }) {
       }
       graph.graphData({ nodes: sceneNodes, links: isolated ? [] : graphLinks });
     }
-    const checked = new Set(kindButtons
-      .filter(button => button.getAttribute('aria-pressed') === 'true')
-      .map(button => button.dataset.type));
     const matches = new Set(matchingAuthors().map(author => author.id));
     const eligible = [];
     activeNodes = state.author ? new Set([state.author]) : new Set(matches);
     visibleLinks = new Map();
     direction.disabled = !state.author;
-    for (const link of data.links) {
-      if (!checked.has(link.type)) continue;
+    for (const link of currentLinks) {
       if (!state.author && !matches.has(link.from) && !matches.has(link.to)) continue;
       if (state.author) {
         const outgoing = link.from === state.author;
@@ -883,7 +921,7 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages }) {
       (scope === 'all' || world.inSnapshot === (scope === 'snapshot' ? 'present' : 'unknown')));
     const shown = matches.slice(0, worldLimit);
     byId('world-results').replaceChildren(...shown.map(world => worldItem(world)));
-    byId('world-count').textContent = '显示 ' + shown.length + ' / ' + matches.length + ' 个世界';
+    byId('world-count').textContent = localize('显示 ' + shown.length + ' / ' + matches.length + ' 个世界');
     byId('world-next').hidden = matches.length <= worldLimit;
   }
 
@@ -892,15 +930,21 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages }) {
   }
 
   function renderEvidence(link) {
-    const facts = visibleLinks.get(link.id).map(id => data.evidence[id]);
-    details.append(element('h3', edgeTitle(link)), element('p', `${types[link.type].label} · ${facts.length} 条证据`));
-    if (link.type === 'music') {
+    const facts = visibleLinks.get(link.id).map(id => chronicle.evidence[id]);
+    details.append(element('h3', edgeTitle(link)), element('p',
+      `${localize(types[link.type].label)} · ${localize(facts.length + ' 条证据')}`));
+    if (link.type === 'music' && !facts[0]?.event) {
       const worlds = new Set(facts.map(fact => fact.world.id)).size;
       const tracks = new Set(facts.map(fact => fact.track)).size;
       details.append(element('p', `${worlds} 个使用世界 · ${tracks} 首曲目`, 'muted'));
     }
     for (const fact of facts) {
       const item = element('article', '', 'evidence');
+      if (fact.event) {
+        appendEvent(item, fact.event);
+        details.append(item);
+        continue;
+      }
       const descriptor = [fact.world.name, fact.destination, fact.track].filter(Boolean).join(' · ');
       item.append(element('h3', descriptor));
       if (fact.subtype) item.append(element('p', subtypeNames[fact.subtype] ?? fact.subtype, 'muted'));
@@ -912,16 +956,47 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages }) {
     }
   }
 
+  function appendEvent(item, event) {
+    const categories = { permission: '个别许可', decision: '本人决定', consultation: '协商',
+      contact: '联络', request: '受托', joint: '共作' };
+    const category = categories[event.interaction] ?? types[event.kind]?.label ?? '日志记录';
+    item.append(element('h3', event.title), element('p',
+      `${event.date} · ${event.version} · ${localize(category)}`, 'muted'),
+    element('p', event.detail), sourceList(event.sources));
+  }
+
+  function renderChronicle() {
+    const year = chronicleYear.value;
+    const selected = currentLinks.find(link => link.id === state.edge);
+    const events = chronicle.events.filter(event => event.date.startsWith(year) &&
+      (!state.author || event.source === state.author || event.target === state.author) &&
+      (!selected || (event.source === selected.from && event.target === selected.to)));
+    byId('chronicle-events').replaceChildren(...(events.length ? events.map(event => {
+      const item = element('li');
+      item.append(element('p', `${authors.get(event.source).name} → ${authors.get(event.target).name}`));
+      appendEvent(item, event);
+      return item;
+    }) : [element('li', '该年份没有匹配的事件')]));
+    byId('chronicle-releases').replaceChildren(...chronicle.releases
+      .filter(release => release.date.startsWith(year)).map(release => {
+        const item = element('li', `${release.date} · ${release.v}`);
+        item.append(sourceList([{ title: 'G3 更新日志', locator: `G3 ${release.page}:${release.line}`,
+          url: `https://wikiwiki.jp/yumenikki-g3/changelog/${release.page}` }]));
+        return item;
+      }));
+  }
+
   function renderPanel() {
     details.replaceChildren();
     relationshipList.replaceChildren();
     const status = byId('status');
     status.textContent = '';
-    panelTitle.textContent = state.panel === 'authors' ? '作者' : state.panel === 'worlds' ? '世界目录' : '关系证据';
+    panelTitle.textContent = localize(state.panel === 'authors' ? '作者' : state.panel === 'worlds' ? '世界目录' : '关系证据');
     if (state.panel !== 'relations') return;
-    if (state.edge) renderEvidence(data.links.find(link => link.id === state.edge));
+    if (state.edge) renderEvidence(currentLinks.find(link => link.id === state.edge));
     else if (state.author) renderAuthor(state.author);
-    for (const link of data.links) {
+    if (byId('chronicle-panel').open) renderChronicle();
+    for (const link of currentLinks) {
       if (!visibleLinks.has(link.id)) continue;
       const item = element('li');
       const control = button('', () => openEdge(link.id));
@@ -933,10 +1008,10 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages }) {
       relationshipList.append(item);
     }
     if (!visibleLinks.size) {
-      const hasConnections = data.links.some(link => link.from === state.author || link.to === state.author);
-      status.textContent = state.author && !hasConnections
+      const hasConnections = chronicle.links.some(link => link.from === state.author || link.to === state.author);
+      status.textContent = localize(state.author && !hasConnections
         ? '这位作者已进入目录，关系快照暂未核验其跨作者关系。'
-        : '当前搜索或筛选没有显示关系。';
+        : '当前搜索或筛选没有显示关系。');
     }
   }
 
@@ -1026,14 +1101,30 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages }) {
     for (const button of kindButtons) button.setAttribute('aria-pressed', 'true');
     labelDisplay.value = 'priority';
     clearSelection();
-    render();
+    rebuildLayout();
     fitView();
+  });
+  eventYear.addEventListener('change', () => {
+    if (years.includes(eventYear.value)) chronicleYear.value = eventYear.value;
+    rebuildLayout();
+  });
+  chronicleYear.addEventListener('change', renderChronicle);
+  byId('chronicle-panel').addEventListener('toggle', event => {
+    if (event.currentTarget.open) renderChronicle();
+  });
+  language.addEventListener('change', () => {
+    updateLanguage();
+    byId('toggle-controls').setAttribute('aria-label', localize(root.dataset.controls === 'open' ? '收起筛选' : '展开筛选'));
+    renderSnapshotLabel();
+    storeSettings();
+    render();
+    if (state.panel === 'worlds') renderWorlds();
   });
   byId('toggle-controls').addEventListener('click', event => {
     const open = root.dataset.controls !== 'open';
     root.dataset.controls = open ? 'open' : 'closed';
     event.currentTarget.setAttribute('aria-expanded', String(open));
-    event.currentTarget.setAttribute('aria-label', open ? '收起筛选' : '展开筛选');
+    event.currentTarget.setAttribute('aria-label', localize(open ? '收起筛选' : '展开筛选'));
   });
   byId('toggle-authors').addEventListener('click', () => {
     showPanel(state.panel === 'authors' ? null : 'authors');
@@ -1091,7 +1182,7 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages }) {
     button.addEventListener('click', () => {
       const pressed = button.getAttribute('aria-pressed') === 'true';
       button.setAttribute('aria-pressed', String(!pressed));
-      render();
+      rebuildLayout();
     });
   }
   uiThemeSelect.addEventListener('change', () => {
@@ -1106,9 +1197,12 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages }) {
   });
   labelDisplay.addEventListener('change', () => graph.nodeCanvasObject(drawNode));
   byId('fit-view').addEventListener('click', () => fitView());
-  byId('version').textContent = 'Wiki 快照 ' + data.manifest.version;
-  byId('version').title = '快照批次 ' + data.manifest.id;
-  byId('data-date').textContent = '采集 ' + data.manifest.checked;
+  function renderSnapshotLabel() {
+    byId('version').textContent = localize('Wiki 快照') + ' ' + data.manifest.version;
+    byId('version').title = localize('快照批次') + ' ' + data.manifest.id;
+    byId('data-date').textContent = localize('采集') + ' ' + data.manifest.checked;
+  }
+  renderSnapshotLabel();
   byId('licenses').href = licenseUrl ?? new URL('third-party.txt', assets).href;
   if (note) {
     const banner = element('p', note, 'snapshot-message pixel-panel');

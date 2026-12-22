@@ -7,6 +7,8 @@ import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { worldVersionStatus } from '../src/catalog.js';
 import { encodeWikiGraph } from './wiki-wire.mjs';
+import { buildChronicle, filterChronicleLinks } from '../src/chronicle.js';
+import { aggregateAuthorPairs, overviewEdgeStyles } from '../src/community-layout.js';
 
 const dist = new URL('../dist/', import.meta.url);
 const fallback = JSON.parse(await readFile(new URL('graph.json', dist), 'utf8'));
@@ -71,7 +73,11 @@ const browser = spawn(binary, ['--headless=new', '--no-first-run', '--disable-gp
 let launchError;
 browser.on('error', error => { launchError = error; });
 let socket;
-const deadline = setTimeout(() => { browser.kill(); process.exit(1); }, 29000);
+const deadline = setTimeout(() => {
+  console.error('Browser preflight exceeded its 55-second deadline.');
+  browser.kill();
+  process.exit(1);
+}, 55000);
 
 try {
   let port;
@@ -175,12 +181,12 @@ try {
   await navigate('/');
   assert.equal(await evaluate("document.querySelector('#author-select').options.length"), (fallback.catalog?.authors.length ?? fallback.nodes.length) + 1);
   assert.deepEqual(await evaluate("[...document.querySelectorAll('.kind-toggle')].map(button => button.dataset.type)"),
-    ['contribution', 'music', 'proxy']);
+    ['contribution', 'music', 'proxy', 'interaction']);
   assert.equal(await evaluate("document.querySelectorAll('input[name=type]').length"), 0);
   assert.equal(await evaluate("document.querySelector('#contribution') === null"), true);
   assert.equal(await evaluate("document.querySelector('#coverage') === null"), true);
-  assert.equal(await evaluate("document.querySelectorAll('.kind-toggle[aria-pressed=true]').length"), 3);
-  assert.equal(await evaluate("document.querySelectorAll('.kind-toggle .kind-square').length"), 3);
+  assert.equal(await evaluate("document.querySelectorAll('.kind-toggle[aria-pressed=true]').length"), 4);
+  assert.equal(await evaluate("document.querySelectorAll('.kind-toggle .kind-square').length"), 4);
   assert.ok(await evaluate(`[...document.querySelectorAll('.kind-toggle')].every(button =>
     getComputedStyle(button).backgroundColor === getComputedStyle(document.querySelector('#edge-display')).backgroundColor &&
     getComputedStyle(button.querySelector('.kind-square')).backgroundColor !== 'rgba(0, 0, 0, 0)')`));
@@ -199,8 +205,8 @@ try {
     };
     ctx.fill = (...args) => {
       if (window.relationArrows) {
-        if (['#e2cf8e', '#d5adb8', '#adcef6'].includes(ctx.fillStyle)) window.relationArrows.strong++;
-        if (/^rgba\\((226, 207, 142|213, 173, 184|173, 206, 246),/.test(ctx.fillStyle)) window.relationArrows.weak++;
+        if (['#e2cf8e', '#d5adb8', '#adcef6', '#b5d9ac'].includes(ctx.fillStyle)) window.relationArrows.strong++;
+        if (/^rgba\\((226, 207, 142|213, 173, 184|173, 206, 246|181, 217, 172),/.test(ctx.fillStyle)) window.relationArrows.weak++;
       }
       return fill(...args);
     };
@@ -216,14 +222,18 @@ try {
     select.dispatchEvent(new Event('change', { bubbles: true }));
   })()`);
   await changeSelect('edge-display', 'all');
-  await waitFor(`window.relationArrows?.strong + window.relationArrows?.weak === ${fallback.links.length}`,
+  const catalogue = buildChronicle(fallback);
+  const snapshotLinks = catalogue.links;
+  const { pairByLink } = aggregateAuthorPairs(snapshotLinks);
+  assert.equal(overviewCount, overviewEdgeStyles(snapshotLinks, pairByLink).size);
+  await waitFor(`window.relationArrows?.strong + window.relationArrows?.weak === ${snapshotLinks.length}`,
     'Full view did not paint all relationship arrows');
   assert.equal(await evaluate('window.relationArrows.strong'), overviewCount);
   assert.ok(await evaluate('window.relationArrows.weak > 0'));
   await changeSelect('edge-display', 'overview');
   const focusAuthor = fallback.links[0].from;
   const focusName = fallback.nodes.find(node => node.id === focusAuthor).name;
-  const directCount = fallback.links.filter(link => link.from === focusAuthor || link.to === focusAuthor).length;
+  const directCount = snapshotLinks.filter(link => link.from === focusAuthor || link.to === focusAuthor).length;
   await evaluate(`(() => {
     const search = document.querySelector('#author-search');
     search.value = ${JSON.stringify(focusName)};
@@ -235,7 +245,7 @@ try {
   await waitFor(`window.relationArrows?.strong === ${directCount} && window.relationArrows?.weak === 0`,
     'Author focus did not paint all direct relationship arrows');
   assert.equal(await evaluate("document.querySelectorAll('#relationships button').length"), directCount);
-  const outgoingCount = fallback.links.filter(link => link.from === focusAuthor).length;
+  const outgoingCount = snapshotLinks.filter(link => link.from === focusAuthor).length;
   assert.equal(await evaluate("document.querySelector('#direction').closest('#view-options').id"), 'view-options');
   await evaluate("document.querySelector('#toggle-options').click()");
   assert.ok(await evaluate("document.querySelector('#direction').getBoundingClientRect().width > 0"));
@@ -256,8 +266,8 @@ try {
     ['priority', 'never', 'hover', 'select', 'always']);
   assert.equal(await evaluate("document.querySelector('#label-display').value"), 'priority');
   const settingsText = await evaluate("document.querySelector('#view-options').innerText");
-  for (const label of ['菜单样式', '字体样式', '陈列方式', '方向', '名称显示']) assert.ok(settingsText.includes(label), 'Missing setting: ' + label);
-  for (const excluded of ['语言', '渲染模式', '连线方式', '旧版本要素', '路径规划模式', '尺寸差值', '堆叠阈值', '快照与来源']) {
+  for (const label of ['语言', '菜单样式', '字体样式', '陈列方式', '方向', '名称显示']) assert.ok(settingsText.includes(label), 'Missing setting: ' + label);
+  for (const excluded of ['渲染模式', '连线方式', '旧版本要素', '路径规划模式', '尺寸差值', '堆叠阈值', '快照与来源']) {
     assert.ok(!settingsText.includes(excluded), 'Unexpected setting: ' + excluded);
   }
   assert.equal(await evaluate("document.querySelector('#coverage') === null"), true);
@@ -363,7 +373,37 @@ try {
   assert.equal(await evaluate('document.documentElement.scrollWidth'), 390);
   assert.equal(await evaluate("getComputedStyle(document.querySelector('#extra-controls')).display"), 'none');
   assert.deepEqual(errors, []);
-  console.log('Browser preflight passed: ordinary page, Wiki JSON and fallbacks, mobile standalone, overview/full/focused arrows, year layout, world/author thumbnails, relation toggles, and menu themes.');
+  await changeSelect('language', 'en');
+  assert.equal(await evaluate("document.querySelector('#clear-focus').textContent"), 'Reset');
+  assert.equal(await evaluate("document.querySelector('#language').previousElementSibling.textContent"), 'Language');
+  await changeSelect('language', 'ja');
+  assert.equal(await evaluate("document.querySelector('#clear-focus').textContent"), 'リセット');
+  await changeSelect('language', 'zh-Hant');
+  assert.equal(await evaluate("document.querySelector('#clear-focus').textContent"), '重設');
+  await changeSelect('language', 'zh-Hans');
+  await evaluate("document.querySelector('#clear-focus').click()");
+  assert.equal(await evaluate("document.querySelector('#graph-view') === null"), true);
+  await changeSelect('event-year', '2024');
+  await evaluate(`(() => {
+    if (document.querySelector('#relation-panel').hidden || document.querySelector('#sidebar').hidden)
+      document.querySelector('#toggle-evidence').click();
+    document.querySelector('#chronicle-panel').open = true;
+  })()`);
+  await changeSelect('chronicle-year', '2024');
+  assert.ok(await evaluate("document.querySelector('#chronicle-events a[href^=\"https://wikiwiki.jp/\"]') !== null"));
+  const interactionCount = filterChronicleLinks(catalogue, new Set(['interaction']), '2024').length;
+  assert.equal(await evaluate("document.querySelectorAll('#relationships small.interaction').length"), interactionCount);
+  await evaluate("document.querySelector('#relationships small.interaction').closest('button').click()");
+  assert.ok(await evaluate("document.querySelector('#details .evidence a[href^=\"https://wikiwiki.jp/\"]') !== null"));
+  await evaluate("document.querySelector('.kind-toggle[data-type=interaction]').click()");
+  assert.equal(await evaluate("document.querySelectorAll('#relationships small.interaction').length"), 0);
+  await evaluate("document.querySelector('.kind-toggle[data-type=interaction]').click()");
+  await changeSelect('event-year', 'known');
+  const knownInteractions = filterChronicleLinks(catalogue, new Set(['interaction']), 'known').length;
+  assert.equal(await evaluate("document.querySelectorAll('#relationships small.interaction').length"), knownInteractions);
+  assert.equal(await evaluate("document.querySelectorAll('#relationships small.contribution').length"), 0);
+  assert.deepEqual(errors, []);
+  console.log('Browser preflight passed: Wiki fallbacks, mobile, arrows, year layout, thumbnails, menu themes, chronicle, interaction evidence and language controls.');
 } finally {
   clearTimeout(deadline);
   socket?.close();

@@ -1,6 +1,6 @@
 import { forceCollide, forceLink } from 'd3-force-3d';
 
-const strongPairWeight = 0.4;
+const strongPairWeight = 0.5;
 const communityGap = 105;
 const goldenAngle = Math.PI * (3 - Math.sqrt(5));
 export const layoutVelocityDecay = 0.4;
@@ -21,6 +21,13 @@ export function aggregateAuthorPairs(links) {
   }
   for (const pair of pairs.values()) pair.normalized = Math.log1p(pair.weight) / Math.log1p(maxWeight);
   return { pairs: [...pairs.values()], pairByLink };
+}
+
+export function relationshipCurvature(link, pair) {
+  const middle = (pair.links.length - 1) / 2;
+  const spacing = middle ? Math.min(0.28, 0.7 / middle) : 0;
+  const curvature = (pair.links.indexOf(link) - middle) * spacing;
+  return link.from === pair.source ? curvature : -curvature;
 }
 
 function detectCommunities(ids, adjacency) {

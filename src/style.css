@@ -77,6 +77,10 @@
 .explorer .kind-toggle[data-type=music] { --kind-color: var(--music); }
 .explorer .kind-toggle[data-type=contribution] { --kind-color: var(--contribution); }
 .explorer .kind-toggle[data-type=proxy] { --kind-color: var(--proxy); }
+.explorer .kind-toggle[data-type=interaction] { --kind-color: #b5d9ac; }
+.explorer .interaction { color: #b5d9ac; }
+.explorer #chronicle-panel { margin-block: .6em; }
+.explorer #chronicle-events > li { padding-block: .5em; border-bottom: 1px solid var(--theme-alt-bg); }
 .explorer .kind-square {
   display: inline-block; flex: none; width: 12px; height: 12px;
   border: 2px solid var(--kind-color, currentColor); background-color: transparent;

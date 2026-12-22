@@ -1,0 +1,9217 @@
+{
+  "snapshot": "0.129h-patch-8-c831057292",
+  "events": [
+    {
+      "date": "2009-06-23",
+      "version": "0.070",
+      "kind": "music",
+      "source": "wiki-NDE4",
+      "target": "wiki-cXMwdXJkZmo",
+      "title": "森 · bgm060",
+      "detail": "418 的更新記錄採用此曲。2010-04-25，20 在 0.088c 補回遺失的檔案。後者是復原日期。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 01",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/01",
+          "locator": "G3 01:989"
+        }
+      ]
+    },
+    {
+      "date": "2010-04-25",
+      "version": "0.088c",
+      "kind": "music",
+      "source": "20",
+      "target": "wiki-cXMwdXJkZmo",
+      "title": "劇場 · bgm054",
+      "detail": "20 的紀錄是復原原本已存在的 BGM，不代表首次採用。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 01",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/01",
+          "locator": "G3 01:376"
+        }
+      ]
+    },
+    {
+      "date": "2012-06-24",
+      "version": "0.097f",
+      "kind": "music",
+      "source": "wiki-eXVraS1oaXRzdWpp",
+      "target": "wiki-Y2FtZWxsaWE",
+      "title": "素材上傳區的 BGM",
+      "detail": "ゆきひつじ 的更新致謝列出かめりあ。可確認素材來源，沒有逐曲對照。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 02",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/02",
+          "locator": "G3 02:270"
+        }
+      ]
+    },
+    {
+      "date": "2013-02-11",
+      "version": "0.099g",
+      "kind": "edit",
+      "source": "wiki-eXVraS1oaXRzdWpp",
+      "target": "dedp",
+      "title": "MAP0252、MAP0259",
+      "detail": "更新者说明应 dedp 的委托修改巨人和四角四角两张地图。",
+      "sources": [
+        {
+          "title": "G3 更新日志 03",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/03",
+          "locator": "G3 03:1176"
+        }
+      ],
+      "interaction": "request"
+    },
+    {
+      "date": "2013-05-23",
+      "version": "0.100a",
+      "kind": "music",
+      "source": "wiki-d2F0YXJ1",
+      "target": "wiki-bjM",
+      "title": "首批地圖及 n3 系列曲目",
+      "detail": "更新列出 n3-HRiS、n3-LaWoS、n3-RoW 等。這是素材加入紀錄，不能逐曲推定首播地圖。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 03",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/03",
+          "locator": "G3 03:983"
+        },
+        {
+          "title": "Yume Wiki · Abandoned Factory",
+          "url": "https://yume.wiki/2kki/Abandoned_Factory"
+        }
+      ]
+    },
+    {
+      "kind": "edit",
+      "date": "2014-06-05",
+      "version": "0.100h",
+      "source": "wiki-d2F0YXJ1",
+      "target": "wiki-NzEw",
+      "interaction": "permission",
+      "title": "MAP0094、MAP0203 · 增加连接",
+      "detail": "Wataru 记载，经 710 许可后，在其地图安置通往自己地图的事件。",
+      "sources": [
+        {
+          "title": "G3 更新日志 03",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/03",
+          "locator": "G3 03:603、625"
+        }
+      ]
+    },
+    {
+      "kind": "edit",
+      "date": "2015-02-28",
+      "version": "0.102f",
+      "source": "kuraud",
+      "target": "wiki-eWVyaXM",
+      "interaction": "contact",
+      "title": "壁纸取得判定 · 存档兼容",
+      "detail": "kuraud 收到 Yeris 关于过去版本重复使用壁纸开关和变量的消息，随后调整存档继承判定。",
+      "sources": [
+        {
+          "title": "G3 更新日志 03",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/03",
+          "locator": "G3 03:109、113–114"
+        }
+      ]
+    },
+    {
+      "kind": "edit",
+      "date": "2015-03-13",
+      "version": "0.102g",
+      "source": "wiki-NzEw",
+      "target": "20",
+      "interaction": "permission",
+      "title": "MAP0186 · 暂时关闭房间",
+      "detail": "710 记载，暂时关闭房间前已取得 20 本人的许可。",
+      "sources": [
+        {
+          "title": "G3 更新日志 03",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/03",
+          "locator": "G3 03:28、67"
+        }
+      ]
+    },
+    {
+      "kind": "edit",
+      "date": "2015-03-27",
+      "version": "0.103 p2",
+      "source": "kuraud",
+      "target": "wiki-eXVraS1oaXRzdWpp",
+      "interaction": "request",
+      "title": "MAP0411 · 受托编辑",
+      "detail": "kuraud 记载，应ゆきひつじ本人要求修改其地图，并清理可确认不再使用的开关、变量名称。",
+      "sources": [
+        {
+          "title": "G3 更新日志 04",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/04",
+          "locator": "G3 04:1158、1164–1165"
+        }
+      ]
+    },
+    {
+      "date": "2018-08-14",
+      "version": "0.107b",
+      "kind": "proxy",
+      "source": "wiki-c2hpZ3VyaW4",
+      "target": "wiki-bm9pbGRvb2Y",
+      "title": "Doll House 等初期地圖",
+      "detail": "Shigurin 明記 Noildoof 提供 MAP0832–0838 的素材與地圖，由 Shigurin 實裝。檔頭日寫 014，採版本史的 8 月 14 日。",
+      "sources": [
+        {
+          "title": "Yume Wiki · Version History/0110-0106",
+          "url": "https://yume.wiki/2kki/Version_History/0110-0106"
+        },
+        {
+          "title": "Yume Wiki · Doll House",
+          "url": "https://yume.wiki/2kki/Doll_House"
+        },
+        {
+          "title": "G3 代理擔當表",
+          "url": "https://wikiwiki.jp/yumenikki-g3/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85%E6%8B%85%E5%BD%93%E3%83%AA%E3%82%B9%E3%83%88",
+          "locator": "G3 05:824"
+        },
+        {
+          "title": "G3 更新日誌 05",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/05",
+          "locator": "G3 05:824"
+        }
+      ]
+    },
+    {
+      "date": "2019-12-18",
+      "version": "0.110f",
+      "kind": "edit",
+      "source": "spelude",
+      "target": "wiki-bWFwdHN1a2k",
+      "title": "MAP1069 → MAP0729",
+      "detail": "与 Maptsuki 商议并确认后改动连接，并按其要求调整到达率判定。",
+      "sources": [
+        {
+          "title": "G3 更新日志 06",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/06",
+          "locator": "G3 06:574、600"
+        }
+      ],
+      "interaction": "consultation"
+    },
+    {
+      "date": "2020-01-04",
+      "version": "0.110i",
+      "kind": "edit",
+      "source": "wiki-bWFwdHN1a2k",
+      "target": "spelude",
+      "title": "MAP0718、MAP0729",
+      "detail": "更新者事先与 spelude 商议、确认并获准后改动连接及相关事件。",
+      "sources": [
+        {
+          "title": "G3 更新日志 06",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/06",
+          "locator": "G3 06:407–417"
+        }
+      ],
+      "interaction": "consultation"
+    },
+    {
+      "date": "2020-03-17",
+      "version": "0.111d",
+      "kind": "proxy",
+      "source": "wiki-c2hpZ3VyaW4",
+      "target": "wiki-bm9pbGRvb2Y",
+      "title": "更新內明列代理實裝",
+      "detail": "本版有獨立的 Noildoof 代理段落，並非兩人全部世界的逐項證明。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 06",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/06",
+          "locator": "G3 06:135"
+        },
+        {
+          "title": "G3 代理擔當表",
+          "url": "https://wikiwiki.jp/yumenikki-g3/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85%E6%8B%85%E5%BD%93%E3%83%AA%E3%82%B9%E3%83%88",
+          "locator": "G3 06:135"
+        }
+      ]
+    },
+    {
+      "date": "2020-03-17",
+      "version": "0.111d p1",
+      "kind": "proxy",
+      "source": "2i9",
+      "target": "wiki-bnVsc2RvZGFnZQ",
+      "title": "代理更新",
+      "detail": "2i9 的補丁明列 Nulsdodage 委託。下一天 p3 也有代理段落。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 06",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/06",
+          "locator": "G3 06:127"
+        },
+        {
+          "title": "G3 代理擔當表",
+          "url": "https://wikiwiki.jp/yumenikki-g3/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85%E6%8B%85%E5%BD%93%E3%83%AA%E3%82%B9%E3%83%88",
+          "locator": "G3 06:127"
+        }
+      ]
+    },
+    {
+      "date": "2020-03-20",
+      "version": "0.111e p1",
+      "kind": "edit",
+      "source": "2i9",
+      "target": "wiki-cnVyaQ",
+      "title": "跨作者修正 · 已獲許可",
+      "detail": "2i9 在本次更新末尾逐名列出四名已同意的作者。這是該次更新的同意，無法延伸到其他改動。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 06",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/06",
+          "locator": "G3 06:31"
+        }
+      ],
+      "interaction": "permission"
+    },
+    {
+      "date": "2020-03-20",
+      "version": "0.111e p1",
+      "kind": "edit",
+      "source": "2i9",
+      "target": "wiki-bm9pbGRvb2Y",
+      "title": "跨作者修正 · 已獲許可",
+      "detail": "2i9 在本次更新末尾逐名列出四名已同意的作者。這是該次更新的同意，無法延伸到其他改動。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 06",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/06",
+          "locator": "G3 06:31"
+        }
+      ],
+      "interaction": "permission"
+    },
+    {
+      "date": "2020-03-20",
+      "version": "0.111e p1",
+      "kind": "edit",
+      "source": "2i9",
+      "target": "wiki-a2FwcGE",
+      "title": "跨作者修正 · 已獲許可",
+      "detail": "2i9 在本次更新末尾逐名列出四名已同意的作者。這是該次更新的同意，無法延伸到其他改動。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 06",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/06",
+          "locator": "G3 06:31"
+        }
+      ],
+      "interaction": "permission"
+    },
+    {
+      "date": "2020-03-20",
+      "version": "0.111e p1",
+      "kind": "edit",
+      "source": "2i9",
+      "target": "wiki-c2hpZ3VyaW4",
+      "title": "跨作者修正 · 已獲許可",
+      "detail": "2i9 在本次更新末尾逐名列出四名已同意的作者。這是該次更新的同意，無法延伸到其他改動。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 06",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/06",
+          "locator": "G3 06:31"
+        }
+      ],
+      "interaction": "permission"
+    },
+    {
+      "date": "2020-11-22",
+      "version": "0.114d",
+      "kind": "edit",
+      "source": "spelude",
+      "target": "wiki-YWVkaW9ydWdhcA",
+      "title": "MAP1272 ↔ MAP0698",
+      "detail": "更新日志注明在添加两处连接前已与 Aediorugap 商议。",
+      "sources": [
+        {
+          "title": "G3 更新日志 08",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/08",
+          "locator": "G3 08:416–417"
+        }
+      ],
+      "interaction": "consultation"
+    },
+    {
+      "date": "2021-05-16",
+      "version": "0.116a",
+      "kind": "edit",
+      "source": "wiki-a29udGVudHN1",
+      "target": "2i9",
+      "title": "MAP1182",
+      "detail": "Kontentsu 注明经 2i9 许可后移除往 MAP1149 的连接并接到 MAP1344。",
+      "sources": [
+        {
+          "title": "G3 更新日志 10",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/10",
+          "locator": "G3 10:1104–1108"
+        }
+      ],
+      "interaction": "permission"
+    },
+    {
+      "date": "2021-05-31",
+      "version": "0.116c",
+      "kind": "proxy",
+      "source": "octave",
+      "target": "towihanu",
+      "title": "Astral World",
+      "detail": "octave 註明 MAP1434 是 Towihanu 的世界，商量後由 octave 提前代為實裝。",
+      "sources": [
+        {
+          "title": "Yume Wiki · Astral World",
+          "url": "https://yume.wiki/2kki/Astral_World"
+        },
+        {
+          "title": "日文更新史 04",
+          "url": "https://wikiwiki.jp/yume2kki-t/%E3%82%86%E3%82%81%EF%BC%92%E3%81%A3%E3%81%8D%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4/%E9%81%8E%E5%8E%BB%E3%81%AE%E6%9B%B4%E6%96%B0%E5%86%85%E5%AE%B904",
+          "locator": "G3 10:950"
+        },
+        {
+          "title": "G3 更新日誌 10",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/10",
+          "locator": "G3 10:950"
+        }
+      ]
+    },
+    {
+      "date": "2021-09-06",
+      "version": "0.117b",
+      "kind": "edit",
+      "source": "spelude",
+      "target": "kuraud",
+      "title": "MAP1394 → MAP0617",
+      "detail": "日志注明与 kuraud 商议之后加接，并使用其提供的移动物件。",
+      "sources": [
+        {
+          "title": "G3 更新日志 10",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/10",
+          "locator": "G3 10:232–234"
+        }
+      ],
+      "interaction": "consultation"
+    },
+    {
+      "date": "2021-09-06",
+      "version": "0.117b",
+      "kind": "edit",
+      "source": "spelude",
+      "target": "wiki-YWVkaW9ydWdhcA",
+      "title": "MAP1385 ↔ MAP0699",
+      "detail": "与 Aediorugap 事先商议后连接天秤宫与星座。",
+      "sources": [
+        {
+          "title": "G3 更新日志 10",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/10",
+          "locator": "G3 10:232、236"
+        }
+      ],
+      "interaction": "consultation"
+    },
+    {
+      "date": "2022-02-26",
+      "version": "0.118c p5",
+      "kind": "edit",
+      "source": "wiki-cXh5",
+      "target": "wiki-c2hpZ3VyaW4",
+      "title": "临时代办 Río 的投稿",
+      "detail": "原代理 Shigurin 回复本次无法腾出时间，请 Qxy 协助处理这一次投稿。",
+      "sources": [
+        {
+          "title": "G3 更新日志 12",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/12",
+          "locator": "G3 12:1153、1258–1261"
+        }
+      ],
+      "interaction": "request"
+    },
+    {
+      "date": "2022-02-26",
+      "version": "0.118c p5",
+      "kind": "proxy",
+      "source": "wiki-cXh5",
+      "target": "wiki-csOtbw",
+      "title": "Río 的地图投稿",
+      "detail": "日志说明 Río 就地图投稿求助，Qxy 在与原代理 Shigurin 协商后代为实装及编辑。",
+      "sources": [
+        {
+          "title": "G3 更新日志 12",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/12",
+          "locator": "G3 12:1153、1258–1261"
+        }
+      ]
+    },
+    {
+      "date": "2022-10-24",
+      "version": "0.119d p1",
+      "kind": "edit",
+      "source": "wiki-cXh5",
+      "target": "wiki-d2F0YXJ1",
+      "title": "恢復 Wataru 的一批世界",
+      "detail": "依 Wataru 本人恢復決定，以 0.112h p2 為底適配當時系統。快照中這對只有 Complex 一筆一般貢獻。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 13",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/13",
+          "locator": "G3 13:420"
+        },
+        {
+          "title": "Yume Wiki · Abandoned Factory",
+          "url": "https://yume.wiki/2kki/Abandoned_Factory"
+        }
+      ],
+      "interaction": "decision"
+    },
+    {
+      "date": "2023-07-09",
+      "version": "0.120d p6",
+      "kind": "proxy",
+      "source": "wiki-eWFzYWtvdGVu",
+      "target": "bean",
+      "title": "早期 Bean 地圖",
+      "detail": "やさこてん 的版本內列出 Bean 的 MAP2262 等，名單亦列為前代理。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 15",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/15",
+          "locator": "G3 15:630"
+        },
+        {
+          "title": "G3 代理擔當表",
+          "url": "https://wikiwiki.jp/yumenikki-g3/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85%E6%8B%85%E5%BD%93%E3%83%AA%E3%82%B9%E3%83%88",
+          "locator": "G3 15:630"
+        }
+      ],
+      "timelineOnly": true
+    },
+    {
+      "date": "2023-09-14",
+      "version": "0.120h p1",
+      "kind": "proxy",
+      "source": "horatsuki",
+      "target": "spiritbackup",
+      "title": "Glacier Maze、White Black World",
+      "detail": "原快照的兩個世界合併成同一批次。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 16",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/16",
+          "locator": "G3 16:698"
+        },
+        {
+          "title": "G3 代理擔當表",
+          "url": "https://wikiwiki.jp/yumenikki-g3/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85%E6%8B%85%E5%BD%93%E3%83%AA%E3%82%B9%E3%83%88",
+          "locator": "G3 16:698"
+        },
+        {
+          "title": "Yume Wiki · Glacier Maze",
+          "url": "https://yume.wiki/2kki/Glacier_Maze"
+        }
+      ]
+    },
+    {
+      "date": "2023-11-16",
+      "version": "0.121d",
+      "kind": "proxy",
+      "source": "nabisae",
+      "target": "delta-judgment",
+      "title": "MAP2591–2593 · 三個世界",
+      "detail": "廢營地、Pale Plateau、Pointing Labyrinth 的初期代理。2026-11-27 的 0.129h p2 由 delta_judgment 單獨署名更新 MAP2593 等，切勿把這條線當成現任分工。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 17",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/17",
+          "locator": "G3 17:1043"
+        },
+        {
+          "title": "日文更新史 06",
+          "url": "https://wikiwiki.jp/yume2kki-t/%E3%82%86%E3%82%81%EF%BC%92%E3%81%A3%E3%81%8D%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4/%E9%81%8E%E5%8E%BB%E3%81%AE%E6%9B%B4%E6%96%B0%E5%86%85%E5%AE%B906",
+          "locator": "G3 17:1043"
+        },
+        {
+          "title": "G3 · 2026 年後續",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/33",
+          "locator": "G3 17:1043"
+        }
+      ]
+    },
+    {
+      "date": "2024-01-11",
+      "version": "0.122a p1",
+      "kind": "proxy",
+      "source": "wiki-eWFzYWtvdGVu",
+      "target": "wiki-YXJ2YQ",
+      "title": "MAP2404 · Stingray Skies",
+      "detail": "分配表、代理表與原快照相符。G3 當時以 Flying Manta 記載。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 17",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/17",
+          "locator": "G3 17:95"
+        },
+        {
+          "title": "Yume Wiki · Stingray Skies",
+          "url": "https://yume.wiki/2kki/Stingray_Skies"
+        },
+        {
+          "title": "G3 代理擔當表",
+          "url": "https://wikiwiki.jp/yumenikki-g3/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85%E6%8B%85%E5%BD%93%E3%83%AA%E3%82%B9%E3%83%88",
+          "locator": "G3 17:95"
+        }
+      ]
+    },
+    {
+      "date": "2024-01-27",
+      "version": "0.122c",
+      "kind": "proxy",
+      "source": "wiki-MjFrZWI",
+      "target": "wiki-bmFkZWtv",
+      "title": "初期更新",
+      "detail": "更新標頭與擔當表舊欄相合。後續另有 Nabisae 的代理紀錄，不把兩段混作同時。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 18",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/18",
+          "locator": "G3 18:1168"
+        },
+        {
+          "title": "日文更新史 06",
+          "url": "https://wikiwiki.jp/yume2kki-t/%E3%82%86%E3%82%81%EF%BC%92%E3%81%A3%E3%81%8D%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4/%E9%81%8E%E5%8E%BB%E3%81%AE%E6%9B%B4%E6%96%B0%E5%86%85%E5%AE%B906",
+          "locator": "G3 18:1168"
+        },
+        {
+          "title": "G3 代理擔當表",
+          "url": "https://wikiwiki.jp/yumenikki-g3/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85%E6%8B%85%E5%BD%93%E3%83%AA%E3%82%B9%E3%83%88",
+          "locator": "G3 18:1168"
+        }
+      ],
+      "timelineOnly": true
+    },
+    {
+      "date": "2024-01-27",
+      "version": "0.122c",
+      "kind": "music",
+      "source": "wiki-MjFrZWI",
+      "target": "y24u",
+      "title": "y24u_00019_fast、y24u_00003",
+      "detail": "同版音樂清單列出 Y24U，快照中 Indigo Pyramid Heaven 使用前一曲。這是本次檢索最早命中。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 18",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/18",
+          "locator": "G3 18:1168"
+        },
+        {
+          "title": "日文更新史 06",
+          "url": "https://wikiwiki.jp/yume2kki-t/%E3%82%86%E3%82%81%EF%BC%92%E3%81%A3%E3%81%8D%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4/%E9%81%8E%E5%8E%BB%E3%81%AE%E6%9B%B4%E6%96%B0%E5%86%85%E5%AE%B906",
+          "locator": "G3 18:1168"
+        },
+        {
+          "title": "Yume Wiki · Indigo Pyramid Heaven",
+          "url": "https://yume.wiki/2kki/Indigo_Pyramid_Heaven"
+        }
+      ]
+    },
+    {
+      "date": "2024-02-06",
+      "version": "0.122d p1",
+      "kind": "music",
+      "source": "wiki-eXVtZWJha28",
+      "target": "y24u",
+      "title": "供曲 · y24u_00023、y24u_00025",
+      "detail": "夢箱明記這兩首由 Y24U 提供。同月 24 日又有另一批供曲紀錄，兩次加入都早於地圖首作。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 18",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/18",
+          "locator": "G3 18:927"
+        }
+      ]
+    },
+    {
+      "date": "2024-02-19",
+      "version": "0.122f",
+      "kind": "proxy",
+      "source": "2i9",
+      "target": "bean",
+      "title": "Sands of Self · MAP2297 等",
+      "detail": "2i9 的版本下可見 Bean 內容及地圖編號。G3 名單列為舊代理。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 18",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/18",
+          "locator": "G3 18:534"
+        },
+        {
+          "title": "日文更新史 07",
+          "url": "https://wikiwiki.jp/yume2kki-t/%E3%82%86%E3%82%81%EF%BC%92%E3%81%A3%E3%81%8D%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4/%E9%81%8E%E5%8E%BB%E3%81%AE%E6%9B%B4%E6%96%B0%E5%86%85%E5%AE%B907",
+          "locator": "G3 18:534"
+        },
+        {
+          "title": "G3 代理擔當表",
+          "url": "https://wikiwiki.jp/yumenikki-g3/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85%E6%8B%85%E5%BD%93%E3%83%AA%E3%82%B9%E3%83%88",
+          "locator": "G3 18:534"
+        }
+      ],
+      "timelineOnly": true
+    },
+    {
+      "date": "2024-02-24",
+      "version": "0.122f p1",
+      "kind": "music",
+      "source": "nabisae",
+      "target": "y24u",
+      "title": "Teal District · y24u_00003",
+      "detail": "同一版新增古浅瀬 MAP2606 並列有該曲，世界頁也對應。可支持同版採用，沒有製作日期。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 18",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/18",
+          "locator": "G3 18:458"
+        },
+        {
+          "title": "Yume Wiki · Teal District",
+          "url": "https://yume.wiki/2kki/Teal_District"
+        }
+      ]
+    },
+    {
+      "date": "2024-02-24",
+      "version": "0.122f p2",
+      "kind": "music",
+      "source": "wiki-eXVtZWJha28",
+      "target": "y24u",
+      "title": "供曲 · y24u_00006A、y24u_00031",
+      "detail": "夢箱明記 Y24U 提供音樂。快照中對應 Pale Brick Basement 與 Burgundy Flats。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 18",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/18",
+          "locator": "G3 18:397"
+        },
+        {
+          "title": "日文更新史 07",
+          "url": "https://wikiwiki.jp/yume2kki-t/%E3%82%86%E3%82%81%EF%BC%92%E3%81%A3%E3%81%8D%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4/%E9%81%8E%E5%8E%BB%E3%81%AE%E6%9B%B4%E6%96%B0%E5%86%85%E5%AE%B907",
+          "locator": "G3 18:397"
+        }
+      ]
+    },
+    {
+      "date": "2024-05-26",
+      "version": "0.123e",
+      "kind": "edit",
+      "source": "wiki-b25laXJva2FtYXJh",
+      "target": "spelude",
+      "title": "MAP1392 · srom",
+      "detail": "經 spelude 個別許可後，新增往 MAP2461 的連接。MAP0699 與 MAP0730 的改動採用其他依據。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 20",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/20",
+          "locator": "G3 20:247–253"
+        }
+      ],
+      "interaction": "permission"
+    },
+    {
+      "date": "2024-05-26",
+      "version": "0.123e",
+      "kind": "edit",
+      "source": "wiki-b25laXJva2FtYXJh",
+      "target": "20",
+      "title": "MAP0189、0291、0311、0320",
+      "detail": "日誌列在半年規則之下。這不能證明有直接聯絡。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 20",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/20",
+          "locator": "G3 20:1"
+        }
+      ]
+    },
+    {
+      "date": "2024-05-26",
+      "version": "0.123e",
+      "kind": "edit",
+      "source": "wiki-b25laXJva2FtYXJh",
+      "target": "wiki-NzEw",
+      "title": "MAP0496、0631",
+      "detail": "列在已取得許可的段落，MAP0631 特別註明與 710 商量後處理。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 20",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/20",
+          "locator": "G3 20:247–251"
+        }
+      ],
+      "interaction": "consultation"
+    },
+    {
+      "date": "2024-05-26",
+      "version": "0.123e",
+      "kind": "edit",
+      "source": "wiki-b25laXJva2FtYXJh",
+      "target": "nabisae",
+      "title": "MAP2395、2602",
+      "detail": "Oneirokamara 在個別取得許可的段落列出這兩處連接。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 20",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/20",
+          "locator": "G3 20:1"
+        }
+      ],
+      "interaction": "permission"
+    },
+    {
+      "date": "2024-05-26",
+      "version": "0.123e",
+      "kind": "edit",
+      "source": "wiki-b25laXJva2FtYXJh",
+      "target": "octave",
+      "title": "MAP1423 · 五線譜",
+      "detail": "記載 2023 年 12 月已同意連接。後來無法聯絡時保留原圖、說明改動與可調整處。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 20",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/20",
+          "locator": "G3 20:1"
+        }
+      ],
+      "interaction": "permission"
+    },
+    {
+      "date": "2024-05-26",
+      "version": "0.123e",
+      "kind": "edit",
+      "source": "wiki-b25laXJva2FtYXJh",
+      "target": "colby",
+      "title": "MAP2283",
+      "detail": "已取得許可的跨作者連接。2024-06-05 的 0.123e p3 另有相關修正。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 20",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/20",
+          "locator": "G3 20:1"
+        }
+      ],
+      "interaction": "permission"
+    },
+    {
+      "date": "2024-05-26",
+      "version": "0.123e",
+      "kind": "edit",
+      "source": "wiki-b25laXJva2FtYXJh",
+      "target": "wiki-b3VyaQ",
+      "title": "MAP1978、2415、2420",
+      "detail": "此批三個連接列在逐一取得許可的段落。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 20",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/20",
+          "locator": "G3 20:1"
+        }
+      ],
+      "interaction": "permission"
+    },
+    {
+      "date": "2024-05-26",
+      "version": "0.123e",
+      "kind": "edit",
+      "source": "wiki-b25laXJva2FtYXJh",
+      "target": "wiki-YWVkaW9ydWdhcA",
+      "title": "MAP1803",
+      "detail": "已取得許可後增加通往 MAP2637 的連接。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 20",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/20",
+          "locator": "G3 20:1"
+        }
+      ],
+      "interaction": "permission"
+    },
+    {
+      "date": "2024-05-26",
+      "version": "0.123e",
+      "kind": "edit",
+      "source": "wiki-b25laXJva2FtYXJh",
+      "target": "kuraud",
+      "title": "MAP0371",
+      "detail": "已取得許可，在移動目的地加入 MAP2662。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 20",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/20",
+          "locator": "G3 20:1"
+        }
+      ],
+      "interaction": "permission"
+    },
+    {
+      "date": "2024-05-26",
+      "version": "0.123e",
+      "kind": "joint",
+      "source": "wiki-b25laXJva2FtYXJh",
+      "target": "bean",
+      "title": "MAP2274 · 共同更新",
+      "detail": "更新者明記與 Bean 共同處理，包括箱子、全景圖、通道及初始化。此例有共同作業證據。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 20",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/20",
+          "locator": "G3 20:1"
+        }
+      ],
+      "interaction": "joint"
+    },
+    {
+      "date": "2024-06-05",
+      "version": "0.123e p3",
+      "kind": "joint",
+      "source": "wiki-b25laXJva2FtYXJh",
+      "target": "kuraud",
+      "title": "MAP0004 · 木琴介面",
+      "detail": "日誌明記共同作業，包含文字、退出按鍵長按時間與顯示。箭頭表示紀錄所在段落，無上下級意義。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 21",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/21",
+          "locator": "G3 21:1073"
+        },
+        {
+          "title": "Yume Wiki · Version History/0125-0121",
+          "url": "https://yume.wiki/2kki/Version_History/0125-0121"
+        }
+      ],
+      "interaction": "joint"
+    },
+    {
+      "date": "2024-06-14",
+      "version": "0.123g p1",
+      "kind": "music",
+      "source": "wiki-bnVsc2RvZGFnZQ",
+      "target": "y24u",
+      "title": "SR 分室 No.594 · 換曲",
+      "detail": "演出與音樂由 r-1droneslow 改為 y24u_00002。這是音樂室的變更，不直接指定任何世界。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 21",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/21",
+          "locator": "G3 21:952"
+        }
+      ]
+    },
+    {
+      "date": "2024-06-17",
+      "version": "0.123g p4",
+      "kind": "proxy",
+      "source": "2i9",
+      "target": "bean",
+      "title": "再收錄未完整打包的更新",
+      "detail": "前一版未正確包含的 Bean 內容重新打包。日誌同時感謝 Nulsdodage 幫助。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 21",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/21",
+          "locator": "G3 21:880"
+        },
+        {
+          "title": "G3 代理擔當表",
+          "url": "https://wikiwiki.jp/yumenikki-g3/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85%E6%8B%85%E5%BD%93%E3%83%AA%E3%82%B9%E3%83%88",
+          "locator": "G3 21:880"
+        }
+      ],
+      "timelineOnly": true
+    },
+    {
+      "date": "2024-08-03",
+      "version": "0.124f p3",
+      "kind": "proxy",
+      "source": "wiki-bmFrYXRzdQ",
+      "target": "wiki-Y29uY2VydGFseWlz",
+      "title": "City of Revival · 編號有異",
+      "detail": "當次新增清單為 3261–3266，分配區及世界頁為 3321–3326。保留原資料差異，未推斷改號原因。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 22",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/22",
+          "locator": "G3 22:610"
+        },
+        {
+          "title": "Yume Wiki · City of Revival",
+          "url": "https://yume.wiki/2kki/City_of_Revival"
+        },
+        {
+          "title": "G3 代理擔當表",
+          "url": "https://wikiwiki.jp/yumenikki-g3/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85%E6%8B%85%E5%BD%93%E3%83%AA%E3%82%B9%E3%83%88",
+          "locator": "G3 22:610"
+        }
+      ]
+    },
+    {
+      "date": "2024-08-03",
+      "version": "0.124f p3",
+      "kind": "proxy",
+      "source": "wiki-bmFrYXRzdQ",
+      "target": "wiki-b3BlbmJyZWV6ZQ",
+      "title": "MAP2334、2335、2338、2340",
+      "detail": "原快照的四個世界合併成同一更新批次。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 22",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/22",
+          "locator": "G3 22:610"
+        },
+        {
+          "title": "G3 代理擔當表",
+          "url": "https://wikiwiki.jp/yumenikki-g3/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85%E6%8B%85%E5%BD%93%E3%83%AA%E3%82%B9%E3%83%88",
+          "locator": "G3 22:610"
+        }
+      ]
+    },
+    {
+      "date": "2024-09-06",
+      "version": "0.124i",
+      "kind": "proxy",
+      "source": "nabisae",
+      "target": "acceleratingwind",
+      "title": "Azure Arm Land",
+      "detail": "原快照案例。G3 新增 MAP3371、3376，名單列 Nabisae。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 22",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/22",
+          "locator": "G3 22:1"
+        },
+        {
+          "title": "G3 代理擔當表",
+          "url": "https://wikiwiki.jp/yumenikki-g3/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85%E6%8B%85%E5%BD%93%E3%83%AA%E3%82%B9%E3%83%88",
+          "locator": "G3 22:1"
+        }
+      ]
+    },
+    {
+      "date": "2024-09-06",
+      "version": "0.124i",
+      "kind": "edit",
+      "source": "acceleratingwind",
+      "target": "wiki-b25laXJva2FtYXJh",
+      "title": "MAP2897 → MAP3373",
+      "detail": "AcceleratingWind 的段落記載新連接。弓騎兵の世界在 0.123e 標明為連接房。2025-05-31 撤回連接房聲明，勿據此推定現在仍開放。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 22",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/22",
+          "locator": "G3 22:1"
+        },
+        {
+          "title": "Yume Wiki · Archery Cavalry World",
+          "url": "https://yume.wiki/2kki/Archery_Cavalry_World"
+        },
+        {
+          "title": "G3 · 2025 年撤回聲明",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/27",
+          "locator": "G3 22:1"
+        }
+      ]
+    },
+    {
+      "date": "2024-12-25",
+      "version": "0.126",
+      "kind": "edit",
+      "source": "wiki-NzEw",
+      "target": "vanegi",
+      "title": "MAP0822",
+      "detail": "710 在更動說明中註明已聯絡。紀錄支持本次工作有聯絡，但未提供完整往返內容。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 24",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/24",
+          "locator": "G3 24:271"
+        },
+        {
+          "title": "日文更新史 08",
+          "url": "https://wikiwiki.jp/yume2kki-t/%E3%82%86%E3%82%81%EF%BC%92%E3%81%A3%E3%81%8D%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4/%E9%81%8E%E5%8E%BB%E3%81%AE%E6%9B%B4%E6%96%B0%E5%86%85%E5%AE%B908",
+          "locator": "G3 24:271"
+        }
+      ],
+      "interaction": "contact"
+    },
+    {
+      "date": "2024-12-25",
+      "version": "0.126",
+      "kind": "edit",
+      "source": "wiki-NzEw",
+      "target": "wiki-c2hpZ3VyaW4",
+      "title": "MAP0871",
+      "detail": "710 在更動說明中註明已聯絡。紀錄支持本次工作有聯絡，但未提供完整往返內容。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 24",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/24",
+          "locator": "G3 24:271"
+        },
+        {
+          "title": "日文更新史 08",
+          "url": "https://wikiwiki.jp/yume2kki-t/%E3%82%86%E3%82%81%EF%BC%92%E3%81%A3%E3%81%8D%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4/%E9%81%8E%E5%8E%BB%E3%81%AE%E6%9B%B4%E6%96%B0%E5%86%85%E5%AE%B908",
+          "locator": "G3 24:271"
+        }
+      ],
+      "interaction": "contact"
+    },
+    {
+      "date": "2024-12-25",
+      "version": "0.126",
+      "kind": "edit",
+      "source": "wiki-NzEw",
+      "target": "wiki-YXV0dW1u",
+      "title": "MAP1734 · 更改移動事件目的地",
+      "detail": "710 在更動說明中註明已聯絡。紀錄支持本次工作有聯絡，但未提供完整往返內容。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 24",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/24",
+          "locator": "G3 24:271"
+        },
+        {
+          "title": "日文更新史 08",
+          "url": "https://wikiwiki.jp/yume2kki-t/%E3%82%86%E3%82%81%EF%BC%92%E3%81%A3%E3%81%8D%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4/%E9%81%8E%E5%8E%BB%E3%81%AE%E6%9B%B4%E6%96%B0%E5%86%85%E5%AE%B908",
+          "locator": "G3 24:271"
+        }
+      ],
+      "interaction": "contact"
+    },
+    {
+      "date": "2024-12-25",
+      "version": "0.126",
+      "kind": "edit",
+      "source": "wiki-NzEw",
+      "target": "wiki-ZnVtbw",
+      "title": "MAP1863 · 化赤砂漠",
+      "detail": "710 在更動說明中註明已聯絡。紀錄支持本次工作有聯絡，但未提供完整往返內容。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 24",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/24",
+          "locator": "G3 24:271"
+        },
+        {
+          "title": "日文更新史 08",
+          "url": "https://wikiwiki.jp/yume2kki-t/%E3%82%86%E3%82%81%EF%BC%92%E3%81%A3%E3%81%8D%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4/%E9%81%8E%E5%8E%BB%E3%81%AE%E6%9B%B4%E6%96%B0%E5%86%85%E5%AE%B908",
+          "locator": "G3 24:271"
+        },
+        {
+          "title": "Yume Wiki · Paleontology Dunes",
+          "url": "https://yume.wiki/2kki/Paleontology_Dunes"
+        }
+      ],
+      "interaction": "contact"
+    },
+    {
+      "date": "2024-12-25",
+      "version": "0.126",
+      "kind": "edit",
+      "source": "wiki-NzEw",
+      "target": "bean",
+      "title": "MAP2297 · 夢遊砂漠",
+      "detail": "710 在更動說明中註明已聯絡。紀錄支持本次工作有聯絡，但未提供完整往返內容。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 24",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/24",
+          "locator": "G3 24:271"
+        },
+        {
+          "title": "日文更新史 08",
+          "url": "https://wikiwiki.jp/yume2kki-t/%E3%82%86%E3%82%81%EF%BC%92%E3%81%A3%E3%81%8D%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4/%E9%81%8E%E5%8E%BB%E3%81%AE%E6%9B%B4%E6%96%B0%E5%86%85%E5%AE%B908",
+          "locator": "G3 24:271"
+        }
+      ],
+      "interaction": "contact"
+    },
+    {
+      "date": "2024-12-25",
+      "version": "0.126",
+      "kind": "edit",
+      "source": "wiki-NzEw",
+      "target": "wiki-eXVtZWJha28",
+      "title": "MAP2500",
+      "detail": "710 在更動說明中註明已聯絡。紀錄支持本次工作有聯絡，但未提供完整往返內容。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 24",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/24",
+          "locator": "G3 24:271"
+        },
+        {
+          "title": "日文更新史 08",
+          "url": "https://wikiwiki.jp/yume2kki-t/%E3%82%86%E3%82%81%EF%BC%92%E3%81%A3%E3%81%8D%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4/%E9%81%8E%E5%8E%BB%E3%81%AE%E6%9B%B4%E6%96%B0%E5%86%85%E5%AE%B908",
+          "locator": "G3 24:271"
+        }
+      ],
+      "interaction": "contact"
+    },
+    {
+      "date": "2024-12-25",
+      "version": "0.126",
+      "kind": "edit",
+      "source": "wiki-NzEw",
+      "target": "wiki-dGFraWtvbWk",
+      "title": "MAP2763",
+      "detail": "710 在更動說明中註明已聯絡。紀錄支持本次工作有聯絡，但未提供完整往返內容。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 24",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/24",
+          "locator": "G3 24:271"
+        },
+        {
+          "title": "日文更新史 08",
+          "url": "https://wikiwiki.jp/yume2kki-t/%E3%82%86%E3%82%81%EF%BC%92%E3%81%A3%E3%81%8D%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4/%E9%81%8E%E5%8E%BB%E3%81%AE%E6%9B%B4%E6%96%B0%E5%86%85%E5%AE%B908",
+          "locator": "G3 24:271"
+        }
+      ],
+      "interaction": "contact"
+    },
+    {
+      "date": "2024-12-25",
+      "version": "0.126",
+      "kind": "edit",
+      "source": "wiki-NzEw",
+      "target": "wiki-a29udGVudHN1",
+      "title": "MAP0887",
+      "detail": "710 在更動說明中註明已聯絡。紀錄支持本次工作有聯絡，但未提供完整往返內容。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 24",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/24",
+          "locator": "G3 24:271"
+        },
+        {
+          "title": "日文更新史 08",
+          "url": "https://wikiwiki.jp/yume2kki-t/%E3%82%86%E3%82%81%EF%BC%92%E3%81%A3%E3%81%8D%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4/%E9%81%8E%E5%8E%BB%E3%81%AE%E6%9B%B4%E6%96%B0%E5%86%85%E5%AE%B908",
+          "locator": "G3 24:271"
+        }
+      ],
+      "interaction": "contact"
+    },
+    {
+      "date": "2024-12-25",
+      "version": "0.126",
+      "kind": "edit",
+      "source": "wiki-NzEw",
+      "target": "wiki-dXdh",
+      "title": "MAP2880、3061",
+      "detail": "710 在更動說明中註明已聯絡。紀錄支持本次工作有聯絡，但未提供完整往返內容。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 24",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/24",
+          "locator": "G3 24:271"
+        },
+        {
+          "title": "日文更新史 08",
+          "url": "https://wikiwiki.jp/yume2kki-t/%E3%82%86%E3%82%81%EF%BC%92%E3%81%A3%E3%81%8D%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4/%E9%81%8E%E5%8E%BB%E3%81%AE%E6%9B%B4%E6%96%B0%E5%86%85%E5%AE%B908",
+          "locator": "G3 24:271"
+        }
+      ],
+      "interaction": "contact"
+    },
+    {
+      "date": "2024-12-25",
+      "version": "0.126",
+      "kind": "edit",
+      "source": "wiki-NzEw",
+      "target": "kuraud",
+      "title": "MAP0194 · 銭湯",
+      "detail": "710 在更動說明中註明已聯絡。紀錄支持本次工作有聯絡，但未提供完整往返內容。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 24",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/24",
+          "locator": "G3 24:271"
+        },
+        {
+          "title": "日文更新史 08",
+          "url": "https://wikiwiki.jp/yume2kki-t/%E3%82%86%E3%82%81%EF%BC%92%E3%81%A3%E3%81%8D%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4/%E9%81%8E%E5%8E%BB%E3%81%AE%E6%9B%B4%E6%96%B0%E5%86%85%E5%AE%B908",
+          "locator": "G3 24:271"
+        }
+      ],
+      "interaction": "contact"
+    },
+    {
+      "date": "2024-12-25",
+      "version": "0.126",
+      "kind": "edit",
+      "source": "wiki-NzEw",
+      "target": "2i9",
+      "title": "MAP0801、0806、0852",
+      "detail": "710 在更動說明中註明已聯絡。紀錄支持本次工作有聯絡，但未提供完整往返內容。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 24",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/24",
+          "locator": "G3 24:271"
+        },
+        {
+          "title": "日文更新史 08",
+          "url": "https://wikiwiki.jp/yume2kki-t/%E3%82%86%E3%82%81%EF%BC%92%E3%81%A3%E3%81%8D%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4/%E9%81%8E%E5%8E%BB%E3%81%AE%E6%9B%B4%E6%96%B0%E5%86%85%E5%AE%B908",
+          "locator": "G3 24:271"
+        }
+      ],
+      "interaction": "contact"
+    },
+    {
+      "date": "2024-12-25",
+      "version": "0.126",
+      "kind": "edit",
+      "source": "wiki-NzEw",
+      "target": "wiki-d2F0YXJ1",
+      "title": "MAP0523、0524",
+      "detail": "710 在更動說明中註明已聯絡。紀錄支持本次工作有聯絡，但未提供完整往返內容。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 24",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/24",
+          "locator": "G3 24:271"
+        },
+        {
+          "title": "日文更新史 08",
+          "url": "https://wikiwiki.jp/yume2kki-t/%E3%82%86%E3%82%81%EF%BC%92%E3%81%A3%E3%81%8D%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4/%E9%81%8E%E5%8E%BB%E3%81%AE%E6%9B%B4%E6%96%B0%E5%86%85%E5%AE%B908",
+          "locator": "G3 24:271"
+        }
+      ],
+      "interaction": "contact"
+    },
+    {
+      "date": "2024-12-25",
+      "version": "0.126",
+      "kind": "edit",
+      "source": "wiki-NzEw",
+      "target": "wiki-MjFrZWI",
+      "title": "MAP2114",
+      "detail": "710 在更動說明中註明已聯絡。紀錄支持本次工作有聯絡，但未提供完整往返內容。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 24",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/24",
+          "locator": "G3 24:271"
+        },
+        {
+          "title": "日文更新史 08",
+          "url": "https://wikiwiki.jp/yume2kki-t/%E3%82%86%E3%82%81%EF%BC%92%E3%81%A3%E3%81%8D%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4/%E9%81%8E%E5%8E%BB%E3%81%AE%E6%9B%B4%E6%96%B0%E5%86%85%E5%AE%B908",
+          "locator": "G3 24:271"
+        }
+      ],
+      "interaction": "contact"
+    },
+    {
+      "date": "2024-12-25",
+      "version": "0.126",
+      "kind": "edit",
+      "source": "wiki-NzEw",
+      "target": "delta-judgment",
+      "title": "MAP2591 · 扉部屋連接",
+      "detail": "日誌列為已確認。此處改了移動事件及部分圖塊，不應配到快照上另一個世界 Bikini Beach。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 24",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/24",
+          "locator": "G3 24:271"
+        }
+      ]
+    },
+    {
+      "date": "2024-12-25",
+      "version": "0.126",
+      "kind": "joint",
+      "source": "wiki-NzEw",
+      "target": "wiki-NjEwMjQ",
+      "title": "MAP2882 · 角色與施工看板",
+      "detail": "新增角色註明已聯絡，另依 61024 請託更換施工看板的顏色。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 24",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/24",
+          "locator": "G3 24:271"
+        },
+        {
+          "title": "Yume Wiki · Steam Engine",
+          "url": "https://yume.wiki/2kki/Steam_Engine"
+        }
+      ],
+      "interaction": "request"
+    },
+    {
+      "date": "2024-12-25",
+      "version": "0.126",
+      "kind": "joint",
+      "source": "wiki-NzEw",
+      "target": "825",
+      "title": "MAP3551–3618 區域 · 受託修正",
+      "detail": "825 請託處理若干地圖的碰撞與選單等問題。範圍指所屬區域，不表示逐張修改。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 24",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/24",
+          "locator": "G3 24:271"
+        }
+      ],
+      "interaction": "request"
+    },
+    {
+      "date": "2024-12-25",
+      "version": "0.126",
+      "kind": "music",
+      "source": "wiki-NzEw",
+      "target": "y24u",
+      "title": "moving、boiler、steam、unknown",
+      "detail": "四個 y24u 音樂檔見於 710 的素材清單。駐車場與銭湯本版也有改動。地圖首發、檔案加入、確切播放事件要分開看。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 24",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/24",
+          "locator": "G3 24:271"
+        },
+        {
+          "title": "日文更新史 08",
+          "url": "https://wikiwiki.jp/yume2kki-t/%E3%82%86%E3%82%81%EF%BC%92%E3%81%A3%E3%81%8D%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4/%E9%81%8E%E5%8E%BB%E3%81%AE%E6%9B%B4%E6%96%B0%E5%86%85%E5%AE%B908",
+          "locator": "G3 24:271"
+        },
+        {
+          "title": "Yume Wiki · Highway",
+          "url": "https://yume.wiki/2kki/Highway"
+        },
+        {
+          "title": "Yume Wiki · Bathhouse",
+          "url": "https://yume.wiki/2kki/Bathhouse"
+        }
+      ]
+    },
+    {
+      "date": "2025-05-31",
+      "version": "0.127g p3",
+      "kind": "joint",
+      "source": "wiki-b25laXJva2FtYXJh",
+      "target": "wiki-d2F0YXJ1",
+      "title": "受託編輯 · MAP0527、0528 等",
+      "detail": "由わたる委託調整到達判定，保留預期的初訪路徑。另修補面具與效果狀態。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 27",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/27",
+          "locator": "G3 27:707"
+        }
+      ],
+      "interaction": "request"
+    },
+    {
+      "date": "2025-05-31",
+      "version": "0.127g p3",
+      "kind": "proxy",
+      "source": "wiki-b25laXJva2FtYXJh",
+      "target": "wiki-Z2xvd3dvb21paQ",
+      "title": "五個新世界 · MAP3941 等",
+      "detail": "本版代理實裝五個世界。同版另行撤回 MAP2897 弓騎兵の世界的連接房聲明，別把這兩件事當成因果。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 27",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/27",
+          "locator": "G3 27:707"
+        }
+      ]
+    },
+    {
+      "date": "2025-05-31",
+      "version": "0.127g p3",
+      "kind": "joint",
+      "source": "wiki-b25laXJva2FtYXJh",
+      "target": "colby",
+      "title": "共同編輯 · MAP2484、2489",
+      "detail": "共同調整地圖名稱、追逐難度及可用效果。這是共同編輯的直接紀錄。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 27",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/27",
+          "locator": "G3 27:707"
+        }
+      ],
+      "interaction": "joint"
+    },
+    {
+      "date": "2025-05-31",
+      "version": "0.127g p3",
+      "kind": "joint",
+      "source": "wiki-b25laXJva2FtYXJh",
+      "target": "wiki-cGdyYXk",
+      "title": "受託打包與編輯 · MAP3105 等",
+      "detail": "日誌分列打包、修補及跨多張地圖的調整。代理表中 Horatsuki 與 PGray 的配對無法概括全部協作。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 27",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/27",
+          "locator": "G3 27:707"
+        }
+      ],
+      "interaction": "request"
+    },
+    {
+      "date": "2025-05-31",
+      "version": "0.127g p3",
+      "kind": "joint",
+      "source": "wiki-b25laXJva2FtYXJh",
+      "target": "wiki-dGFraWtvbWk",
+      "title": "受託合併檔案 · MAP2216、2538",
+      "detail": "日誌記載代為收錄修正，沒有因此把修正的設計歸給打包者。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 27",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/27",
+          "locator": "G3 27:707"
+        }
+      ],
+      "interaction": "request"
+    },
+    {
+      "date": "2025-05-31",
+      "version": "0.127g p3",
+      "kind": "edit",
+      "source": "wiki-b25laXJva2FtYXJh",
+      "target": "wiki-a29udGVudHN1",
+      "title": "MAP1343 · 預約左下門",
+      "detail": "日誌註明已聯絡。當天另撤回自己 MAP2897 的連接房聲明，兩個位置的處理方式不同。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 27",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/27",
+          "locator": "G3 27:707"
+        }
+      ],
+      "interaction": "contact"
+    },
+    {
+      "date": "2026-01-17",
+      "version": "0.128i p2",
+      "kind": "proxy",
+      "source": "wiki-b25laXJva2FtYXJh",
+      "target": "wiki-aW50ZWxsaWdlbmNlY2FzaW5v",
+      "title": "代理實裝段落",
+      "detail": "G3 的更新段落及代理名單相符。不能藉此解釋每一筆更早的世界署名。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 30",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/30",
+          "locator": "G3 30:975"
+        },
+        {
+          "title": "G3 代理擔當表",
+          "url": "https://wikiwiki.jp/yumenikki-g3/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85%E6%8B%85%E5%BD%93%E3%83%AA%E3%82%B9%E3%83%88",
+          "locator": "G3 30:975"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-24",
+      "version": "0.129b",
+      "kind": "edit",
+      "source": "wiki-b25laXJva2FtYXJh",
+      "target": "wiki-NzEw",
+      "title": "MAP0364 · 線画世界異境",
+      "detail": "Oneirokamara 在 MAP0364 加入通往 MAP2640E 的连接。日志同时列有 710 及其他地图署名。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 31",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/31",
+          "locator": "G3 31:920、976–977"
+        },
+        {
+          "title": "Yume Wiki · Yellow Geometries",
+          "url": "https://yume.wiki/2kki/Yellow_Geometries"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-24",
+      "version": "0.129b",
+      "kind": "proxy",
+      "source": "wiki-b25laXJva2FtYXJh",
+      "target": "y24u",
+      "title": "首批地圖 · Cloud Mirror 等",
+      "detail": "G3 明列代理實裝，涉及 MAP3539、3861–3870。擔當表列窯良，世界頁列貢獻。Y24U 至遲 2024 年已有供曲紀錄。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 31",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/31",
+          "locator": "G3 31:920"
+        },
+        {
+          "title": "G3 代理擔當表",
+          "url": "https://wikiwiki.jp/yumenikki-g3/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85%E6%8B%85%E5%BD%93%E3%83%AA%E3%82%B9%E3%83%88",
+          "locator": "G3 31:920"
+        },
+        {
+          "title": "日文更新史 10",
+          "url": "https://wikiwiki.jp/yume2kki-t/%E3%82%86%E3%82%81%EF%BC%92%E3%81%A3%E3%81%8D%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4/%E9%81%8E%E5%8E%BB%E3%81%AE%E6%9B%B4%E6%96%B0%E5%86%85%E5%AE%B910",
+          "locator": "G3 31:920"
+        },
+        {
+          "title": "Yume Wiki · Cloud Mirror",
+          "url": "https://yume.wiki/2kki/Cloud_Mirror"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "version": "0.129h p3",
+      "kind": "proxy",
+      "source": "wiki-b25laXJva2FtYXJh",
+      "target": "bean",
+      "title": "Bean 地圖追加及修改",
+      "detail": "G3 代理表的備註與 0.129h p3 的具體修改相合。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 33",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/33",
+          "locator": "G3 33:161"
+        },
+        {
+          "title": "G3 代理擔當表",
+          "url": "https://wikiwiki.jp/yumenikki-g3/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85/%E4%BB%A3%E7%90%86%E5%AE%9F%E8%A3%85%E6%8B%85%E5%BD%93%E3%83%AA%E3%82%B9%E3%83%88",
+          "locator": "G3 33:161"
+        }
+      ],
+      "timelineOnly": true
+    },
+    {
+      "date": "2026-11-30",
+      "version": "0.129h p4",
+      "kind": "joint",
+      "source": "wiki-dGFraWtvbWk",
+      "target": "spelude",
+      "title": "受託追加 MAP0171 ↔ MAP0716",
+      "detail": "たきこみ 記錄這次連接來自 spelude 的請託。箭頭從執行者指向委託者。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 33",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/33",
+          "locator": "G3 33:132"
+        }
+      ],
+      "interaction": "request"
+    },
+    {
+      "date": "2026-11-30",
+      "version": "0.129h p4",
+      "kind": "joint",
+      "source": "wiki-dGFraWtvbWk",
+      "target": "wiki-b25laXJva2FtYXJh",
+      "title": "受託修正 SR No.1515",
+      "detail": "窯良請託修正音樂室的解鎖條件。與同版另一筆地圖委託分開。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 33",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/33",
+          "locator": "G3 33:132"
+        }
+      ],
+      "interaction": "request"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "0.129h p8",
+      "kind": "proxy",
+      "source": "wiki-b25laXJva2FtYXJh",
+      "target": "bean",
+      "title": "MAP2295 · 修正穿牆",
+      "detail": "快照版號當次日誌明記代理實裝，修補 p3 所增區域。",
+      "sources": [
+        {
+          "title": "G3 更新日誌 33",
+          "url": "https://wikiwiki.jp/yumenikki-g3/changelog/33",
+          "locator": "G3 33:1"
+        }
+      ]
+    }
+  ],
+  "releases": [
+    {
+      "page": "01",
+      "line": 1523,
+      "v": "(仮)",
+      "date": "2007-05-26"
+    },
+    {
+      "page": "01",
+      "line": 1520,
+      "v": "(仮)",
+      "date": "2007-05-27"
+    },
+    {
+      "page": "01",
+      "line": 1514,
+      "v": "0.03",
+      "date": "2007-05-29"
+    },
+    {
+      "page": "01",
+      "line": 1507,
+      "v": "0.031",
+      "date": "2007-05-29"
+    },
+    {
+      "page": "01",
+      "line": 1502,
+      "v": "0.032",
+      "date": "2007"
+    },
+    {
+      "page": "01",
+      "line": 1495,
+      "v": "0.033",
+      "date": "2007"
+    },
+    {
+      "page": "01",
+      "line": 1487,
+      "v": "0.034",
+      "date": "2007-06-01"
+    },
+    {
+      "page": "01",
+      "line": 1480,
+      "v": "0.035",
+      "date": "2007-06-06"
+    },
+    {
+      "page": "01",
+      "line": 1455,
+      "v": "0.035b",
+      "date": "2007-06-13"
+    },
+    {
+      "page": "01",
+      "line": 1439,
+      "v": "0.036",
+      "date": "2007-07-08"
+    },
+    {
+      "page": "01",
+      "line": 1434,
+      "v": "0.036",
+      "date": "2007-07-08"
+    },
+    {
+      "page": "01",
+      "line": 1430,
+      "v": "0.038",
+      "date": "2007-07-16"
+    },
+    {
+      "page": "01",
+      "line": 1425,
+      "v": "0.039",
+      "date": "2007-07-18"
+    },
+    {
+      "page": "01",
+      "line": 1417,
+      "v": "0.040",
+      "date": "2007-07-18"
+    },
+    {
+      "page": "01",
+      "line": 1408,
+      "v": "0.041",
+      "date": "2007-07-25"
+    },
+    {
+      "page": "01",
+      "line": 1404,
+      "v": "0.042",
+      "date": "2007-08-08"
+    },
+    {
+      "page": "01",
+      "line": 1392,
+      "v": "0.043",
+      "date": "2008-12-22"
+    },
+    {
+      "page": "01",
+      "line": 1380,
+      "v": "0.044",
+      "date": "2008-12-27"
+    },
+    {
+      "page": "01",
+      "line": 1368,
+      "v": "0.045",
+      "date": "2009-01-11"
+    },
+    {
+      "page": "01",
+      "line": 1361,
+      "v": "0.046",
+      "date": "2009-01-12"
+    },
+    {
+      "page": "01",
+      "line": 1358,
+      "v": "0.046b",
+      "date": "2009-01-12"
+    },
+    {
+      "page": "01",
+      "line": 1349,
+      "v": "0.047",
+      "date": "2009-01-19"
+    },
+    {
+      "page": "01",
+      "line": 1295,
+      "v": "0.048",
+      "date": "2009-01-26"
+    },
+    {
+      "page": "01",
+      "line": 1287,
+      "v": "0.049b",
+      "date": "2009-01-27"
+    },
+    {
+      "page": "01",
+      "line": 1259,
+      "v": "0.051",
+      "date": "2009-02-03"
+    },
+    {
+      "page": "01",
+      "line": 1251,
+      "v": "0.052",
+      "date": "2009-02-04"
+    },
+    {
+      "page": "01",
+      "line": 1239,
+      "v": "0.053",
+      "date": "2009-02-14"
+    },
+    {
+      "page": "01",
+      "line": 1218,
+      "v": "0.054",
+      "date": "2009-02-25"
+    },
+    {
+      "page": "01",
+      "line": 1215,
+      "v": "0.055",
+      "date": "2009-02-28"
+    },
+    {
+      "page": "01",
+      "line": 1151,
+      "v": "0.056",
+      "date": "2009-03-04"
+    },
+    {
+      "page": "01",
+      "line": 1143,
+      "v": "0.057",
+      "date": "2009-03-15"
+    },
+    {
+      "page": "01",
+      "line": 1127,
+      "v": "0.057b",
+      "date": "2009-03-15"
+    },
+    {
+      "page": "01",
+      "line": 1119,
+      "v": "0.058",
+      "date": "2009-03-17"
+    },
+    {
+      "page": "01",
+      "line": 1113,
+      "v": "0.059",
+      "date": "2009-03-18"
+    },
+    {
+      "page": "01",
+      "line": 1107,
+      "v": "0.060",
+      "date": "2009-03-21"
+    },
+    {
+      "page": "01",
+      "line": 1102,
+      "v": "0.061",
+      "date": "2009-03-23"
+    },
+    {
+      "page": "01",
+      "line": 1089,
+      "v": "0.062",
+      "date": "2009-03-27"
+    },
+    {
+      "page": "01",
+      "line": 1083,
+      "v": "0.063",
+      "date": "2009-03-30"
+    },
+    {
+      "page": "01",
+      "line": 1044,
+      "v": "0.064",
+      "date": "2009-03-31"
+    },
+    {
+      "page": "01",
+      "line": 1038,
+      "v": "0.065",
+      "date": "2009-03-31"
+    },
+    {
+      "page": "01",
+      "line": 1029,
+      "v": "0.066",
+      "date": "2009-04-03"
+    },
+    {
+      "page": "01",
+      "line": 1019,
+      "v": "0.067",
+      "date": "2009-05-30"
+    },
+    {
+      "page": "01",
+      "line": 1011,
+      "v": "0.068",
+      "date": "2009-06-15"
+    },
+    {
+      "page": "01",
+      "line": 1000,
+      "v": "0.069",
+      "date": "2009-06-16"
+    },
+    {
+      "page": "01",
+      "line": 989,
+      "v": "0.070",
+      "date": "2009-06-23"
+    },
+    {
+      "page": "01",
+      "line": 985,
+      "v": "0.071",
+      "date": "2009-06-30"
+    },
+    {
+      "page": "01",
+      "line": 973,
+      "v": "0.072",
+      "date": "2009-07-16"
+    },
+    {
+      "page": "01",
+      "line": 968,
+      "v": "0.073",
+      "date": "2009-07-20"
+    },
+    {
+      "page": "01",
+      "line": 966,
+      "v": "0.073a",
+      "date": "2009-08-06"
+    },
+    {
+      "page": "01",
+      "line": 964,
+      "v": "0.073b",
+      "date": "2009-08-06"
+    },
+    {
+      "page": "01",
+      "line": 957,
+      "v": "0.073c",
+      "date": "2009-08-06"
+    },
+    {
+      "page": "01",
+      "line": 934,
+      "v": "0.074",
+      "date": "2009-08-09"
+    },
+    {
+      "page": "01",
+      "line": 928,
+      "v": "0.075",
+      "date": "2009-08-10"
+    },
+    {
+      "page": "01",
+      "line": 917,
+      "v": "0.076",
+      "date": "2009-08-11"
+    },
+    {
+      "page": "01",
+      "line": 911,
+      "v": "0.077",
+      "date": "2009-08-11"
+    },
+    {
+      "page": "01",
+      "line": 903,
+      "v": "0.078",
+      "date": "2009-08-12"
+    },
+    {
+      "page": "01",
+      "line": 897,
+      "v": "0.078+",
+      "date": "2009-08-13"
+    },
+    {
+      "page": "01",
+      "line": 882,
+      "v": "0.079",
+      "date": "2009-08-19"
+    },
+    {
+      "page": "01",
+      "line": 866,
+      "v": "0.080",
+      "date": "2009-08-21"
+    },
+    {
+      "page": "01",
+      "line": 861,
+      "v": "0.081",
+      "date": "2009-08-25"
+    },
+    {
+      "page": "01",
+      "line": 841,
+      "v": "0.082",
+      "date": "2009-08-30"
+    },
+    {
+      "page": "01",
+      "line": 831,
+      "v": "0.082b",
+      "date": "2009-08-30"
+    },
+    {
+      "page": "01",
+      "line": 790,
+      "v": "0.082c",
+      "date": "2009-09-04"
+    },
+    {
+      "page": "01",
+      "line": 779,
+      "v": "0.082d",
+      "date": "2009-09-04"
+    },
+    {
+      "page": "01",
+      "line": 772,
+      "v": "0.083",
+      "date": "2009-09-06"
+    },
+    {
+      "page": "01",
+      "line": 768,
+      "v": "0.083b",
+      "date": "2009-09-07"
+    },
+    {
+      "page": "01",
+      "line": 764,
+      "v": "0.083c",
+      "date": "2009-09-13"
+    },
+    {
+      "page": "01",
+      "line": 745,
+      "v": "0.083d",
+      "date": "2009-09-21"
+    },
+    {
+      "page": "01",
+      "line": 727,
+      "v": "0.084",
+      "date": "2009-10-25"
+    },
+    {
+      "page": "01",
+      "line": 716,
+      "v": "0.085",
+      "date": "2009-11-15"
+    },
+    {
+      "page": "01",
+      "line": 700,
+      "v": "0.086",
+      "date": "2009-11-16"
+    },
+    {
+      "page": "01",
+      "line": 696,
+      "v": "0.085c",
+      "date": "2009-11-16"
+    },
+    {
+      "page": "01",
+      "line": 684,
+      "v": "0.085d",
+      "date": "2009-12-25"
+    },
+    {
+      "page": "01",
+      "line": 621,
+      "v": "0.0851",
+      "date": "2009-12-30"
+    },
+    {
+      "page": "01",
+      "line": 596,
+      "v": "0.086a",
+      "date": "2010-01-09"
+    },
+    {
+      "page": "01",
+      "line": 585,
+      "v": "0.086b",
+      "date": "2010-01-09"
+    },
+    {
+      "page": "01",
+      "line": 580,
+      "v": "0.086c",
+      "date": "2010-01-24"
+    },
+    {
+      "page": "01",
+      "line": 569,
+      "v": "0.086d",
+      "date": "2010-01-25"
+    },
+    {
+      "page": "01",
+      "line": 524,
+      "v": "0.086e",
+      "date": "2010-02-01"
+    },
+    {
+      "page": "01",
+      "line": 515,
+      "v": "0.086f",
+      "date": "2010-03-08"
+    },
+    {
+      "page": "01",
+      "line": 508,
+      "v": "0.087",
+      "date": "2010-03-10"
+    },
+    {
+      "page": "01",
+      "line": 489,
+      "v": "0.087b",
+      "date": "2010-03-08"
+    },
+    {
+      "page": "01",
+      "line": 474,
+      "v": "0.087c",
+      "date": "2010-03-27"
+    },
+    {
+      "page": "01",
+      "line": 452,
+      "v": "0.087d",
+      "date": "2010-03-31"
+    },
+    {
+      "page": "01",
+      "line": 436,
+      "v": "0.087d",
+      "date": "2010-04-06"
+    },
+    {
+      "page": "01",
+      "line": 430,
+      "v": "0.087d",
+      "date": "2010-04-13"
+    },
+    {
+      "page": "01",
+      "line": 423,
+      "v": "0.088",
+      "date": "2010-04-16"
+    },
+    {
+      "page": "01",
+      "line": 407,
+      "v": "0.088b",
+      "date": "2010-04-18"
+    },
+    {
+      "page": "01",
+      "line": 376,
+      "v": "0.088c",
+      "date": "2010-04-25"
+    },
+    {
+      "page": "01",
+      "line": 358,
+      "v": "0.089",
+      "date": "2010-05-01"
+    },
+    {
+      "page": "01",
+      "line": 351,
+      "v": "0.089b",
+      "date": "2010-05-04"
+    },
+    {
+      "page": "01",
+      "line": 324,
+      "v": "0.089c",
+      "date": "2010-05-11"
+    },
+    {
+      "page": "01",
+      "line": 309,
+      "v": "0.090",
+      "date": "2010-05-17"
+    },
+    {
+      "page": "01",
+      "line": 287,
+      "v": "0.090b",
+      "date": "2010-05-20"
+    },
+    {
+      "page": "01",
+      "line": 284,
+      "v": "0.090c",
+      "date": "2010"
+    },
+    {
+      "page": "01",
+      "line": 266,
+      "v": "0.090d",
+      "date": "2010-05"
+    },
+    {
+      "page": "01",
+      "line": 257,
+      "v": "0.090e",
+      "date": "2010-05-26"
+    },
+    {
+      "page": "01",
+      "line": 234,
+      "v": "0.090f",
+      "date": "2010-05-29"
+    },
+    {
+      "page": "01",
+      "line": 231,
+      "v": "0.090g",
+      "date": "2010"
+    },
+    {
+      "page": "01",
+      "line": 208,
+      "v": "0.090h",
+      "date": "2010-06-06"
+    },
+    {
+      "page": "01",
+      "line": 194,
+      "v": "0.090i",
+      "date": "2010-06-08"
+    },
+    {
+      "page": "01",
+      "line": 177,
+      "v": "0.091",
+      "date": "2010-06-11"
+    },
+    {
+      "page": "01",
+      "line": 153,
+      "v": "0.091a",
+      "date": "2010-06-20"
+    },
+    {
+      "page": "01",
+      "line": 124,
+      "v": "0.091b",
+      "date": "2010-06-22"
+    },
+    {
+      "page": "01",
+      "line": 110,
+      "v": "0.091c",
+      "date": "2010-06-25"
+    },
+    {
+      "page": "01",
+      "line": 97,
+      "v": "0.091d",
+      "date": "2010-07-08"
+    },
+    {
+      "page": "01",
+      "line": 84,
+      "v": "0.091e",
+      "date": "2010-07-09"
+    },
+    {
+      "page": "01",
+      "line": 68,
+      "v": "0.091f",
+      "date": "2010-07-17"
+    },
+    {
+      "page": "01",
+      "line": 26,
+      "v": "0.091g",
+      "date": "2010-07-23"
+    },
+    {
+      "page": "01",
+      "line": 16,
+      "v": "0.091h",
+      "date": "2010-07-23"
+    },
+    {
+      "page": "01",
+      "line": 1,
+      "v": "0.091i",
+      "date": "2010-07-30"
+    },
+    {
+      "page": "02",
+      "line": 1178,
+      "v": "0.092",
+      "date": "2010-08-07"
+    },
+    {
+      "page": "02",
+      "line": 1158,
+      "v": "0.092a",
+      "date": "2010-08-12"
+    },
+    {
+      "page": "02",
+      "line": 1137,
+      "v": "0.092b",
+      "date": "2010-08-18"
+    },
+    {
+      "page": "02",
+      "line": 1118,
+      "v": "0.092c",
+      "date": "2010-08-23"
+    },
+    {
+      "page": "02",
+      "line": 1107,
+      "v": "0.092d",
+      "date": "2010-08-29"
+    },
+    {
+      "page": "02",
+      "line": 1100,
+      "v": "0.092e",
+      "date": "2010-08-31"
+    },
+    {
+      "page": "02",
+      "line": 1075,
+      "v": "0.092f",
+      "date": "2010-09-09"
+    },
+    {
+      "page": "02",
+      "line": 1051,
+      "v": "0.092g",
+      "date": "2010-09-15"
+    },
+    {
+      "page": "02",
+      "line": 1048,
+      "v": "0.092g2",
+      "date": "2010-09-16"
+    },
+    {
+      "page": "02",
+      "line": 1035,
+      "v": "0.092h",
+      "date": "2010-09-25"
+    },
+    {
+      "page": "02",
+      "line": 1017,
+      "v": "0.092i",
+      "date": "2010-10-02"
+    },
+    {
+      "page": "02",
+      "line": 998,
+      "v": "0.093",
+      "date": "2010-10-03"
+    },
+    {
+      "page": "02",
+      "line": 982,
+      "v": "0.093b",
+      "date": "2010-10-30"
+    },
+    {
+      "page": "02",
+      "line": 973,
+      "v": "0.093c",
+      "date": "2010-11-22"
+    },
+    {
+      "page": "02",
+      "line": 945,
+      "v": "0.093d",
+      "date": "2010-11-24"
+    },
+    {
+      "page": "02",
+      "line": 931,
+      "v": "0.093e",
+      "date": "2010-12"
+    },
+    {
+      "page": "02",
+      "line": 924,
+      "v": "0.093f",
+      "date": "2010-12-20"
+    },
+    {
+      "page": "02",
+      "line": 912,
+      "v": "0.093g",
+      "date": "2010-12-31"
+    },
+    {
+      "page": "02",
+      "line": 888,
+      "v": "0.093h",
+      "date": "2011-01-25"
+    },
+    {
+      "page": "02",
+      "line": 861,
+      "v": "0.093i",
+      "date": "2011-01-31"
+    },
+    {
+      "page": "02",
+      "line": 840,
+      "v": "0.094",
+      "date": "2011-03-25"
+    },
+    {
+      "page": "02",
+      "line": 817,
+      "v": "0.094a",
+      "date": "2011-05-04"
+    },
+    {
+      "page": "02",
+      "line": 808,
+      "v": "0.094b",
+      "date": "2011-05-07"
+    },
+    {
+      "page": "02",
+      "line": 790,
+      "v": "0.094c",
+      "date": "2011-06-05"
+    },
+    {
+      "page": "02",
+      "line": 768,
+      "v": "0.094d",
+      "date": "2011-06-13"
+    },
+    {
+      "page": "02",
+      "line": 755,
+      "v": "0.094e",
+      "date": "2011-06-19"
+    },
+    {
+      "page": "02",
+      "line": 723,
+      "v": "0.094f",
+      "date": "2011-06-26"
+    },
+    {
+      "page": "02",
+      "line": 716,
+      "v": "0.094f2",
+      "date": "2011-06-28"
+    },
+    {
+      "page": "02",
+      "line": 693,
+      "v": "0.094g",
+      "date": "2011-06-28"
+    },
+    {
+      "page": "02",
+      "line": 679,
+      "v": "0.094i",
+      "date": "2011-07-26"
+    },
+    {
+      "page": "02",
+      "line": 653,
+      "v": "0.095",
+      "date": "2011-07-27"
+    },
+    {
+      "page": "02",
+      "line": 648,
+      "v": "0.095a",
+      "date": "2011-08-05"
+    },
+    {
+      "page": "02",
+      "line": 629,
+      "v": "0.095b",
+      "date": "2011-08-09"
+    },
+    {
+      "page": "02",
+      "line": 591,
+      "v": "0.095c",
+      "date": "2011-08-11"
+    },
+    {
+      "page": "02",
+      "line": 576,
+      "v": "0.095d",
+      "date": "2011-08-15"
+    },
+    {
+      "page": "02",
+      "line": 564,
+      "v": "0.095d",
+      "date": "2011-09-04"
+    },
+    {
+      "page": "02",
+      "line": 555,
+      "v": "0.095f",
+      "date": "2011-10-22"
+    },
+    {
+      "page": "02",
+      "line": 542,
+      "v": "0.095g",
+      "date": "2011-10-25"
+    },
+    {
+      "page": "02",
+      "line": 530,
+      "v": "0.095h",
+      "date": "2011-11-01"
+    },
+    {
+      "page": "02",
+      "line": 525,
+      "v": "0.095i",
+      "date": "2011-11-01"
+    },
+    {
+      "page": "02",
+      "line": 512,
+      "v": "0.096",
+      "date": "2011-12-08"
+    },
+    {
+      "page": "02",
+      "line": 501,
+      "v": "0.096a",
+      "date": "2011-12-15"
+    },
+    {
+      "page": "02",
+      "line": 481,
+      "v": "0.096b",
+      "date": "2012-01-05"
+    },
+    {
+      "page": "02",
+      "line": 475,
+      "v": "0.096b p",
+      "date": "2012-01-11"
+    },
+    {
+      "page": "02",
+      "line": 442,
+      "v": "0.096c",
+      "date": "2012-02-09"
+    },
+    {
+      "page": "02",
+      "line": 437,
+      "v": "0.096d",
+      "date": "2012-03-18"
+    },
+    {
+      "page": "02",
+      "line": 417,
+      "v": "0.096e",
+      "date": "2012-03-22"
+    },
+    {
+      "page": "02",
+      "line": 412,
+      "v": "0.096f",
+      "date": "2012-03-28"
+    },
+    {
+      "page": "02",
+      "line": 405,
+      "v": "0.096g",
+      "date": "2012-04-03"
+    },
+    {
+      "page": "02",
+      "line": 398,
+      "v": "0.096h p",
+      "date": "2012"
+    },
+    {
+      "page": "02",
+      "line": 377,
+      "v": "0.096h",
+      "date": "2012-04-08"
+    },
+    {
+      "page": "02",
+      "line": 363,
+      "v": "0.096i",
+      "date": "2012-04-29"
+    },
+    {
+      "page": "02",
+      "line": 351,
+      "v": "0.097",
+      "date": "2012-05-03"
+    },
+    {
+      "page": "02",
+      "line": 344,
+      "v": "0.097a",
+      "date": "2012-05-06"
+    },
+    {
+      "page": "02",
+      "line": 317,
+      "v": "0.097b",
+      "date": "2012-05-18"
+    },
+    {
+      "page": "02",
+      "line": 311,
+      "v": "0.097c",
+      "date": "2012-05-20"
+    },
+    {
+      "page": "02",
+      "line": 300,
+      "v": "0.097d",
+      "date": "2012-06-08"
+    },
+    {
+      "page": "02",
+      "line": 292,
+      "v": "0.097e",
+      "date": "2012-06-16"
+    },
+    {
+      "page": "02",
+      "line": 270,
+      "v": "0.097f",
+      "date": "2012-06-24"
+    },
+    {
+      "page": "02",
+      "line": 256,
+      "v": "0.097g",
+      "date": "2012-07-02"
+    },
+    {
+      "page": "02",
+      "line": 234,
+      "v": "0.097g p",
+      "date": "2012-07-07"
+    },
+    {
+      "page": "02",
+      "line": 211,
+      "v": "0.097h",
+      "date": "2012-08-03"
+    },
+    {
+      "page": "02",
+      "line": 206,
+      "v": "0.097i",
+      "date": "2012-08-03"
+    },
+    {
+      "page": "02",
+      "line": 181,
+      "v": "0.098",
+      "date": "2012-08-12"
+    },
+    {
+      "page": "02",
+      "line": 163,
+      "v": "0.098a",
+      "date": "2012-08-13"
+    },
+    {
+      "page": "02",
+      "line": 131,
+      "v": "0.098b",
+      "date": "2012-08-30"
+    },
+    {
+      "page": "02",
+      "line": 119,
+      "v": "0.098c",
+      "date": "2012-09-17"
+    },
+    {
+      "page": "02",
+      "line": 111,
+      "v": "0.098d",
+      "date": "2012-09-20"
+    },
+    {
+      "page": "02",
+      "line": 83,
+      "v": "0.098e",
+      "date": "2012-10-06"
+    },
+    {
+      "page": "02",
+      "line": 68,
+      "v": "0.098f",
+      "date": "2012-10-17"
+    },
+    {
+      "page": "02",
+      "line": 45,
+      "v": "0.098g",
+      "date": "2012-10-29"
+    },
+    {
+      "page": "02",
+      "line": 38,
+      "v": "0.098h",
+      "date": "2012-11-10"
+    },
+    {
+      "page": "02",
+      "line": 1,
+      "v": "0.098i",
+      "date": "2012-11-18"
+    },
+    {
+      "page": "03",
+      "line": 1341,
+      "v": "0.099",
+      "date": "2012-11-23"
+    },
+    {
+      "page": "03",
+      "line": 1312,
+      "v": "0.099a",
+      "date": "2012-11-24"
+    },
+    {
+      "page": "03",
+      "line": 1291,
+      "v": "0.099b",
+      "date": "2012-12-05"
+    },
+    {
+      "page": "03",
+      "line": 1264,
+      "v": "0.099c",
+      "date": "2012-12-10"
+    },
+    {
+      "page": "03",
+      "line": 1270,
+      "v": "0.099c p",
+      "date": "2012-12-12"
+    },
+    {
+      "page": "03",
+      "line": 1241,
+      "v": "0.099d",
+      "date": "2012-12-25"
+    },
+    {
+      "page": "03",
+      "line": 1221,
+      "v": "0.099e",
+      "date": "2012-12-26"
+    },
+    {
+      "page": "03",
+      "line": 1233,
+      "v": "0.099e p",
+      "date": "2012-12-27"
+    },
+    {
+      "page": "03",
+      "line": 1209,
+      "v": "0.099f",
+      "date": "2013-01-01"
+    },
+    {
+      "page": "03",
+      "line": 1202,
+      "v": "0.099f p",
+      "date": "2013-01-04"
+    },
+    {
+      "page": "03",
+      "line": 1192,
+      "v": "0.099f p2",
+      "date": "2013-01-25"
+    },
+    {
+      "page": "03",
+      "line": 1168,
+      "v": "0.099g",
+      "date": "2013-02-11"
+    },
+    {
+      "page": "03",
+      "line": 1094,
+      "v": "0.099h",
+      "date": "2013-02-18"
+    },
+    {
+      "page": "03",
+      "line": 1084,
+      "v": "0.099i",
+      "date": "2013-03-16"
+    },
+    {
+      "page": "03",
+      "line": 1062,
+      "v": "0.099i p",
+      "date": "2013-04-02"
+    },
+    {
+      "page": "03",
+      "line": 1028,
+      "v": "0.100",
+      "date": "2013-04-10"
+    },
+    {
+      "page": "03",
+      "line": 1016,
+      "v": "0.100 p",
+      "date": "2013-04-17"
+    },
+    {
+      "page": "03",
+      "line": 983,
+      "v": "0.100a",
+      "date": "2013-05-23"
+    },
+    {
+      "page": "03",
+      "line": 968,
+      "v": "0.100a p",
+      "date": "2013-05-24"
+    },
+    {
+      "page": "03",
+      "line": 964,
+      "v": "0.100a p",
+      "date": "2013-05-29"
+    },
+    {
+      "page": "03",
+      "line": 956,
+      "v": "0.100a p",
+      "date": "2013-06-25"
+    },
+    {
+      "page": "03",
+      "line": 943,
+      "v": "0.100b",
+      "date": "2013-08-23"
+    },
+    {
+      "page": "03",
+      "line": 934,
+      "v": "0.100b p1",
+      "date": "2013-08-25"
+    },
+    {
+      "page": "03",
+      "line": 923,
+      "v": "0.100b p2",
+      "date": "2013-08-29"
+    },
+    {
+      "page": "03",
+      "line": 878,
+      "v": "0.100c",
+      "date": "2013-09-24"
+    },
+    {
+      "page": "03",
+      "line": 866,
+      "v": "0.100c p",
+      "date": "2013-09-29"
+    },
+    {
+      "page": "03",
+      "line": 809,
+      "v": "0.100d",
+      "date": "2013-10-12"
+    },
+    {
+      "page": "03",
+      "line": 801,
+      "v": "0.100d p",
+      "date": "2013-10-23"
+    },
+    {
+      "page": "03",
+      "line": 776,
+      "v": "0.100d p",
+      "date": "2013-10-26"
+    },
+    {
+      "page": "03",
+      "line": 759,
+      "v": "0.100e",
+      "date": "2014-02-14"
+    },
+    {
+      "page": "03",
+      "line": 745,
+      "v": "0.100e p",
+      "date": "2014"
+    },
+    {
+      "page": "03",
+      "line": 705,
+      "v": "0.100f",
+      "date": "2014-02-28"
+    },
+    {
+      "page": "03",
+      "line": 674,
+      "v": "0.100g",
+      "date": "2014-05-22"
+    },
+    {
+      "page": "03",
+      "line": 603,
+      "v": "0.100h",
+      "date": "2014-06-05"
+    },
+    {
+      "page": "03",
+      "line": 639,
+      "v": "0.100h p",
+      "date": "2014-06-06"
+    },
+    {
+      "page": "03",
+      "line": 648,
+      "v": "0.100h 追記",
+      "date": "2014-06-15"
+    },
+    {
+      "page": "03",
+      "line": 651,
+      "v": "0.100h 追記",
+      "date": "2014-07-07"
+    },
+    {
+      "page": "03",
+      "line": 670,
+      "v": "0.100h 追記",
+      "date": "2014-07-08"
+    },
+    {
+      "page": "03",
+      "line": 593,
+      "v": "0.100i",
+      "date": "2014-07-15"
+    },
+    {
+      "page": "03",
+      "line": 583,
+      "v": "0.101",
+      "date": "2014-10-05"
+    },
+    {
+      "page": "03",
+      "line": 568,
+      "v": "0.101a",
+      "date": "2014-10-13"
+    },
+    {
+      "page": "03",
+      "line": 533,
+      "v": "0.101b",
+      "date": "2014-10-19"
+    },
+    {
+      "page": "03",
+      "line": 522,
+      "v": "0.101c",
+      "date": "2014-10-27"
+    },
+    {
+      "page": "03",
+      "line": 507,
+      "v": "0.101d",
+      "date": "2014-10-31"
+    },
+    {
+      "page": "03",
+      "line": 488,
+      "v": "0.101e",
+      "date": "2014-11-05"
+    },
+    {
+      "page": "03",
+      "line": 476,
+      "v": "0.101f",
+      "date": "2014-11-05"
+    },
+    {
+      "page": "03",
+      "line": 469,
+      "v": "0.101g",
+      "date": "2014-11-15"
+    },
+    {
+      "page": "03",
+      "line": 457,
+      "v": "0.101g p1",
+      "date": "2014"
+    },
+    {
+      "page": "03",
+      "line": 449,
+      "v": "0.101g p2",
+      "date": "2014"
+    },
+    {
+      "page": "03",
+      "line": 396,
+      "v": "0.101h",
+      "date": "2014-12-04"
+    },
+    {
+      "page": "03",
+      "line": 390,
+      "v": "0.101h p1",
+      "date": "2014"
+    },
+    {
+      "page": "03",
+      "line": 387,
+      "v": "0.101h p2",
+      "date": "2014"
+    },
+    {
+      "page": "03",
+      "line": 383,
+      "v": "0.101h p3",
+      "date": "2014"
+    },
+    {
+      "page": "03",
+      "line": 365,
+      "v": "0.101i",
+      "date": "2014-12-22"
+    },
+    {
+      "page": "03",
+      "line": 352,
+      "v": "0.101i p",
+      "date": "2014"
+    },
+    {
+      "page": "03",
+      "line": 330,
+      "v": "0.101i p2",
+      "date": "2014"
+    },
+    {
+      "page": "03",
+      "line": 326,
+      "v": "0.101i p3",
+      "date": "2014"
+    },
+    {
+      "page": "03",
+      "line": 322,
+      "v": "0.101i p4",
+      "date": "2014"
+    },
+    {
+      "page": "03",
+      "line": 312,
+      "v": "0.102",
+      "date": "2014-12-31"
+    },
+    {
+      "page": "03",
+      "line": 309,
+      "v": "0.102 p",
+      "date": "2015"
+    },
+    {
+      "page": "03",
+      "line": 300,
+      "v": "0.102a",
+      "date": "2015-01-05"
+    },
+    {
+      "page": "03",
+      "line": 297,
+      "v": "0.102a p1",
+      "date": "2015"
+    },
+    {
+      "page": "03",
+      "line": 256,
+      "v": "0.102b",
+      "date": "2015-01-06"
+    },
+    {
+      "page": "03",
+      "line": 232,
+      "v": "0.102c",
+      "date": "2015-01-08"
+    },
+    {
+      "page": "03",
+      "line": 228,
+      "v": "0.102c p1",
+      "date": "2015"
+    },
+    {
+      "page": "03",
+      "line": 219,
+      "v": "0.102c p2",
+      "date": "2015"
+    },
+    {
+      "page": "03",
+      "line": 178,
+      "v": "0.102d",
+      "date": "2015-02-14"
+    },
+    {
+      "page": "03",
+      "line": 160,
+      "v": "0.102e",
+      "date": "2015-02-14"
+    },
+    {
+      "page": "03",
+      "line": 153,
+      "v": "0.102e p",
+      "date": "2015"
+    },
+    {
+      "page": "03",
+      "line": 109,
+      "v": "0.102f",
+      "date": "2015-02-28"
+    },
+    {
+      "page": "03",
+      "line": 97,
+      "v": "0.102f p",
+      "date": "2015"
+    },
+    {
+      "page": "03",
+      "line": 28,
+      "v": "0.102g",
+      "date": "2015-03-13"
+    },
+    {
+      "page": "03",
+      "line": 14,
+      "v": "0.102h",
+      "date": "2015-03-14"
+    },
+    {
+      "page": "03",
+      "line": 1,
+      "v": "0.102i",
+      "date": "2015-03-14"
+    },
+    {
+      "page": "04",
+      "line": 1182,
+      "v": "0.103",
+      "date": "2015-03-26"
+    },
+    {
+      "page": "04",
+      "line": 1173,
+      "v": "0.103 p1",
+      "date": "2015-03-27"
+    },
+    {
+      "page": "04",
+      "line": 1158,
+      "v": "0.103 p2",
+      "date": "2015-03-27"
+    },
+    {
+      "page": "04",
+      "line": 1100,
+      "v": "0.103 p3",
+      "date": "2015-03-29"
+    },
+    {
+      "page": "04",
+      "line": 1080,
+      "v": "0.103a",
+      "date": "2015-04-01"
+    },
+    {
+      "page": "04",
+      "line": 1076,
+      "v": "0.103a p1",
+      "date": "2015-04-01"
+    },
+    {
+      "page": "04",
+      "line": 1039,
+      "v": "0.103a p2",
+      "date": "2015-04-11"
+    },
+    {
+      "page": "04",
+      "line": 1034,
+      "v": "0.103a p3",
+      "date": "2015-04-16"
+    },
+    {
+      "page": "04",
+      "line": 926,
+      "v": "0.103b",
+      "date": "2015-05-23"
+    },
+    {
+      "page": "04",
+      "line": 917,
+      "v": "0.103c",
+      "date": "2015-05-27"
+    },
+    {
+      "page": "04",
+      "line": 897,
+      "v": "0.103c p1",
+      "date": "2015-05-27"
+    },
+    {
+      "page": "04",
+      "line": 889,
+      "v": "0.103c p2",
+      "date": "2015-06-07"
+    },
+    {
+      "page": "04",
+      "line": 876,
+      "v": "0.103d",
+      "date": "2015-06-14"
+    },
+    {
+      "page": "04",
+      "line": 868,
+      "v": "0.103d p1",
+      "date": "2015-06-15"
+    },
+    {
+      "page": "04",
+      "line": 848,
+      "v": "0.103d p2",
+      "date": "2015-06-18"
+    },
+    {
+      "page": "04",
+      "line": 727,
+      "v": "0.103e",
+      "date": "2015-07-20"
+    },
+    {
+      "page": "04",
+      "line": 716,
+      "v": "0.103f",
+      "date": "2015-07-25"
+    },
+    {
+      "page": "04",
+      "line": 710,
+      "v": "0.103f p1",
+      "date": "2015-07-25"
+    },
+    {
+      "page": "04",
+      "line": 675,
+      "v": "0.103f p2",
+      "date": "2015-07-25"
+    },
+    {
+      "page": "04",
+      "line": 663,
+      "v": "0.103g",
+      "date": "2015-08-03"
+    },
+    {
+      "page": "04",
+      "line": 654,
+      "v": "0.103h",
+      "date": "2015-08-15"
+    },
+    {
+      "page": "04",
+      "line": 555,
+      "v": "0.103h p1",
+      "date": "2015-08-22"
+    },
+    {
+      "page": "04",
+      "line": 532,
+      "v": "0.103h p2",
+      "date": "2015-08-27"
+    },
+    {
+      "page": "04",
+      "line": 511,
+      "v": "0.103i",
+      "date": "2015-09-03"
+    },
+    {
+      "page": "04",
+      "line": 483,
+      "v": "0.103i p1",
+      "date": "2015-09-06"
+    },
+    {
+      "page": "04",
+      "line": 468,
+      "v": "0.104",
+      "date": "2015-09-11"
+    },
+    {
+      "page": "04",
+      "line": 458,
+      "v": "0.104 p1",
+      "date": "2015-09-14"
+    },
+    {
+      "page": "04",
+      "line": 453,
+      "v": "0.104 p2",
+      "date": "2015-09-16"
+    },
+    {
+      "page": "04",
+      "line": 418,
+      "v": "0.104 p3",
+      "date": "2015-10-11"
+    },
+    {
+      "page": "04",
+      "line": 392,
+      "v": "0.104 p4",
+      "date": "2015-11-07"
+    },
+    {
+      "page": "04",
+      "line": 378,
+      "v": "0.104 p5",
+      "date": "2015-11-17"
+    },
+    {
+      "page": "04",
+      "line": 348,
+      "v": "0.104a",
+      "date": "2015-11-22"
+    },
+    {
+      "page": "04",
+      "line": 318,
+      "v": "0.104b",
+      "date": "2015-11-30"
+    },
+    {
+      "page": "04",
+      "line": 308,
+      "v": "0.104b p1",
+      "date": "2015-12-01"
+    },
+    {
+      "page": "04",
+      "line": 302,
+      "v": "0.104b p2",
+      "date": "2015-12-06"
+    },
+    {
+      "page": "04",
+      "line": 295,
+      "v": "0.104b p3",
+      "date": "2015-12-20"
+    },
+    {
+      "page": "04",
+      "line": 270,
+      "v": "0.104b p4",
+      "date": "2016-01-13"
+    },
+    {
+      "page": "04",
+      "line": 265,
+      "v": "0.104c",
+      "date": "2016-01-31"
+    },
+    {
+      "page": "04",
+      "line": 261,
+      "v": "0.104c p",
+      "date": "2016-02-02"
+    },
+    {
+      "page": "04",
+      "line": 246,
+      "v": "0.104d",
+      "date": "2016-02-14"
+    },
+    {
+      "page": "04",
+      "line": 242,
+      "v": "0.104d p1",
+      "date": "2016-02-17"
+    },
+    {
+      "page": "04",
+      "line": 236,
+      "v": "0.104d p2",
+      "date": "2016-02-20"
+    },
+    {
+      "page": "04",
+      "line": 209,
+      "v": "0.104e",
+      "date": "2016-03-18"
+    },
+    {
+      "page": "04",
+      "line": 204,
+      "v": "0.104e p1",
+      "date": "2016-03-22"
+    },
+    {
+      "page": "04",
+      "line": 187,
+      "v": "0.104f",
+      "date": "2016-05-15"
+    },
+    {
+      "page": "04",
+      "line": 183,
+      "v": "0.104f p1",
+      "date": "2016-05-29"
+    },
+    {
+      "page": "04",
+      "line": 156,
+      "v": "0.104f p2",
+      "date": "2016-05-29"
+    },
+    {
+      "page": "04",
+      "line": 145,
+      "v": "0.104f p3",
+      "date": "2016-05-31"
+    },
+    {
+      "page": "04",
+      "line": 138,
+      "v": "0.104g",
+      "date": "2016-06-05"
+    },
+    {
+      "page": "04",
+      "line": 131,
+      "v": "0.104g p1",
+      "date": "2016-06-13"
+    },
+    {
+      "page": "04",
+      "line": 126,
+      "v": "0.104g p2",
+      "date": "2016-07-28"
+    },
+    {
+      "page": "04",
+      "line": 108,
+      "v": "0.104g p3",
+      "date": "2016-08-31"
+    },
+    {
+      "page": "04",
+      "line": 89,
+      "v": "0.104h",
+      "date": "2016-09-11"
+    },
+    {
+      "page": "04",
+      "line": 84,
+      "v": "0.104h p1",
+      "date": "2016-09-12"
+    },
+    {
+      "page": "04",
+      "line": 64,
+      "v": "0.104i",
+      "date": "2016-09-20"
+    },
+    {
+      "page": "04",
+      "line": 22,
+      "v": "0.104i p1",
+      "date": "2016-09-25"
+    },
+    {
+      "page": "04",
+      "line": 1,
+      "v": "0.104i p2",
+      "date": "2016-09-29"
+    },
+    {
+      "page": "04-extra",
+      "line": 25,
+      "v": "0.105",
+      "date": "2016-10-11"
+    },
+    {
+      "page": "04-extra",
+      "line": 13,
+      "v": "0.105 SRa p",
+      "date": "2016-10-30"
+    },
+    {
+      "page": "04-extra",
+      "line": 7,
+      "v": "0.105 SRa p2",
+      "date": "2016-11-06"
+    },
+    {
+      "page": "04-extra",
+      "line": 1,
+      "v": "0.105 p1",
+      "date": "2016-11-12"
+    },
+    {
+      "page": "05",
+      "line": 1441,
+      "v": "0.105a",
+      "date": "2016-12-04"
+    },
+    {
+      "page": "05",
+      "line": 1417,
+      "v": "0.105b",
+      "date": "2016-12-24"
+    },
+    {
+      "page": "05",
+      "line": 1390,
+      "v": "0.105c",
+      "date": "2017-01-25"
+    },
+    {
+      "page": "05",
+      "line": 1378,
+      "v": "0.105c p1",
+      "date": "2017-02-07"
+    },
+    {
+      "page": "05",
+      "line": 1371,
+      "v": "0.105c p2",
+      "date": "2017-02-11"
+    },
+    {
+      "page": "05",
+      "line": 1364,
+      "v": "0.105d",
+      "date": "2017-02-24"
+    },
+    {
+      "page": "05",
+      "line": 1354,
+      "v": "0.105d p",
+      "date": "2017-02-25"
+    },
+    {
+      "page": "05",
+      "line": 1343,
+      "v": "0.105e",
+      "date": "2017-03-15"
+    },
+    {
+      "page": "05",
+      "line": 1291,
+      "v": "0.105f",
+      "date": "2017-03-18"
+    },
+    {
+      "page": "05",
+      "line": 1285,
+      "v": "0.105f p",
+      "date": "2017-04-20"
+    },
+    {
+      "page": "05",
+      "line": 1268,
+      "v": "0.105f",
+      "date": "2017-04-26"
+    },
+    {
+      "page": "05",
+      "line": 1252,
+      "v": "0.105g",
+      "date": "2017-05-14"
+    },
+    {
+      "page": "05",
+      "line": 1244,
+      "v": "0.105g p1",
+      "date": "2017-06-24"
+    },
+    {
+      "page": "05",
+      "line": 1237,
+      "v": "0.105g p2",
+      "date": "2017-03-15"
+    },
+    {
+      "page": "05",
+      "line": 1231,
+      "v": "0.105h",
+      "date": "2017-08-05"
+    },
+    {
+      "page": "05",
+      "line": 1228,
+      "v": "0.105h p2",
+      "date": "2017-09"
+    },
+    {
+      "page": "05",
+      "line": 1222,
+      "v": "0.105i",
+      "date": "2017-09-21"
+    },
+    {
+      "page": "05",
+      "line": 1216,
+      "v": "0.105i p1",
+      "date": "2017-09-21"
+    },
+    {
+      "page": "05",
+      "line": 1213,
+      "v": "0.105i p2",
+      "date": "2017-09-21"
+    },
+    {
+      "page": "05",
+      "line": 1208,
+      "v": "0.105i p3",
+      "date": "2017-10-01"
+    },
+    {
+      "page": "05",
+      "line": 1203,
+      "v": "0.105i p4",
+      "date": "2017-10-15"
+    },
+    {
+      "page": "05",
+      "line": 1172,
+      "v": "0.106",
+      "date": "2017-11-05"
+    },
+    {
+      "page": "05",
+      "line": 1169,
+      "v": "0.106 p1",
+      "date": "2017-11-07"
+    },
+    {
+      "page": "05",
+      "line": 1157,
+      "v": "0.106 p2",
+      "date": "2017-11-19"
+    },
+    {
+      "page": "05",
+      "line": 1152,
+      "v": "0.106 p3",
+      "date": "2017-12-02"
+    },
+    {
+      "page": "05",
+      "line": 1146,
+      "v": "0.106 p4",
+      "date": "2017-12-03"
+    },
+    {
+      "page": "05",
+      "line": 1103,
+      "v": "0.106a",
+      "date": "2018-01-09"
+    },
+    {
+      "page": "05",
+      "line": 1090,
+      "v": "0.106a p1",
+      "date": "2018-01-24"
+    },
+    {
+      "page": "05",
+      "line": 1085,
+      "v": "0.106a p2",
+      "date": "2018-01-31"
+    },
+    {
+      "page": "05",
+      "line": 1074,
+      "v": "0.106b",
+      "date": "2018-03-22"
+    },
+    {
+      "page": "05",
+      "line": 1062,
+      "v": "0.106b p1",
+      "date": "2018-04-01"
+    },
+    {
+      "page": "05",
+      "line": 1058,
+      "v": "0.106b p2",
+      "date": "2018-04-11"
+    },
+    {
+      "page": "05",
+      "line": 1040,
+      "v": "0.106c",
+      "date": "2018-04-13"
+    },
+    {
+      "page": "05",
+      "line": 1031,
+      "v": "0.106c p1",
+      "date": "2018-04-20"
+    },
+    {
+      "page": "05",
+      "line": 1028,
+      "v": "0.106c p2",
+      "date": "2018-04-21"
+    },
+    {
+      "page": "05",
+      "line": 1014,
+      "v": "0.106d",
+      "date": "2018-05-08"
+    },
+    {
+      "page": "05",
+      "line": 1010,
+      "v": "0.106d p1",
+      "date": "2018-05-09"
+    },
+    {
+      "page": "05",
+      "line": 1002,
+      "v": "0.106e",
+      "date": "2018-06-08"
+    },
+    {
+      "page": "05",
+      "line": 995,
+      "v": "0.106f",
+      "date": "2018-06-24"
+    },
+    {
+      "page": "05",
+      "line": 987,
+      "v": "0.106f p1",
+      "date": "2018-06-27"
+    },
+    {
+      "page": "05",
+      "line": 976,
+      "v": "0.106f p2",
+      "date": "2018-07-01"
+    },
+    {
+      "page": "05",
+      "line": 969,
+      "v": "0.106g",
+      "date": "2018-07-02"
+    },
+    {
+      "page": "05",
+      "line": 962,
+      "v": "0.106g p1",
+      "date": "2018-07-03"
+    },
+    {
+      "page": "05",
+      "line": 952,
+      "v": "0.106g p2",
+      "date": "2018-07-04"
+    },
+    {
+      "page": "05",
+      "line": 948,
+      "v": "0.106g p3",
+      "date": "2018-07-05"
+    },
+    {
+      "page": "05",
+      "line": 945,
+      "v": "0.106g p4",
+      "date": "2018-07-10"
+    },
+    {
+      "page": "05",
+      "line": 932,
+      "v": "0.106h",
+      "date": "2018-07-14"
+    },
+    {
+      "page": "05",
+      "line": 918,
+      "v": "0.106h p1",
+      "date": "2018-07-15"
+    },
+    {
+      "page": "05",
+      "line": 909,
+      "v": "0.106h p1",
+      "date": "2018-07-19"
+    },
+    {
+      "page": "05",
+      "line": 899,
+      "v": "0.106i",
+      "date": "2018-07-24"
+    },
+    {
+      "page": "05",
+      "line": 889,
+      "v": "0.106i p1",
+      "date": "2018-07-25"
+    },
+    {
+      "page": "05",
+      "line": 872,
+      "v": "0.107",
+      "date": "2018-08-05"
+    },
+    {
+      "page": "05",
+      "line": 867,
+      "v": "0.107 p1",
+      "date": "2018-08-05"
+    },
+    {
+      "page": "05",
+      "line": 842,
+      "v": "0.107a",
+      "date": "2018-08-11"
+    },
+    {
+      "page": "05",
+      "line": 824,
+      "v": "0.107b",
+      "date": "2018-08-14"
+    },
+    {
+      "page": "05",
+      "line": 817,
+      "v": "0.107b p1",
+      "date": "2018-08-15"
+    },
+    {
+      "page": "05",
+      "line": 804,
+      "v": "0.107b p2",
+      "date": "2018-08-15"
+    },
+    {
+      "page": "05",
+      "line": 791,
+      "v": "0.107c",
+      "date": "2018-09-02"
+    },
+    {
+      "page": "05",
+      "line": 763,
+      "v": "0.107d",
+      "date": "2018-09-05"
+    },
+    {
+      "page": "05",
+      "line": 760,
+      "v": "0.107d p1",
+      "date": "2018-09-05"
+    },
+    {
+      "page": "05",
+      "line": 757,
+      "v": "0.107d p2",
+      "date": "2018-09-05"
+    },
+    {
+      "page": "05",
+      "line": 750,
+      "v": "0.107e",
+      "date": "2018-09-06"
+    },
+    {
+      "page": "05",
+      "line": 745,
+      "v": "0.107e p1",
+      "date": "2018-09-06"
+    },
+    {
+      "page": "05",
+      "line": 742,
+      "v": "0.107e p2",
+      "date": "2018-09-06"
+    },
+    {
+      "page": "05",
+      "line": 732,
+      "v": "0.107e p3",
+      "date": "2018-09-07"
+    },
+    {
+      "page": "05",
+      "line": 722,
+      "v": "0.107e p4",
+      "date": "2018-09-09"
+    },
+    {
+      "page": "05",
+      "line": 714,
+      "v": "0.107f",
+      "date": "2018-09-15"
+    },
+    {
+      "page": "05",
+      "line": 707,
+      "v": "0.107f p1",
+      "date": "2018-09-17"
+    },
+    {
+      "page": "05",
+      "line": 702,
+      "v": "0.107f p2",
+      "date": "2018-09-18"
+    },
+    {
+      "page": "05",
+      "line": 680,
+      "v": "0.107g",
+      "date": "2018-09-30"
+    },
+    {
+      "page": "05",
+      "line": 677,
+      "v": "0.107g p1",
+      "date": "2018-09-30"
+    },
+    {
+      "page": "05",
+      "line": 656,
+      "v": "0.107h",
+      "date": "2018-10-08"
+    },
+    {
+      "page": "05",
+      "line": 632,
+      "v": "0.107h p1",
+      "date": "2018-10-12"
+    },
+    {
+      "page": "05",
+      "line": 622,
+      "v": "0.107h p2",
+      "date": "2018-10-12"
+    },
+    {
+      "page": "05",
+      "line": 611,
+      "v": "0.107h p3",
+      "date": "2018-10-17"
+    },
+    {
+      "page": "05",
+      "line": 594,
+      "v": "0.107i",
+      "date": "2018-11-01"
+    },
+    {
+      "page": "05",
+      "line": 590,
+      "v": "0.107i p1",
+      "date": "2018-11-01"
+    },
+    {
+      "page": "05",
+      "line": 563,
+      "v": "0.108",
+      "date": "2018-11-07"
+    },
+    {
+      "page": "05",
+      "line": 559,
+      "v": "0.108 p1",
+      "date": "2018-11-07"
+    },
+    {
+      "page": "05",
+      "line": 546,
+      "v": "0.108 p2",
+      "date": "2018-11-08"
+    },
+    {
+      "page": "05",
+      "line": 538,
+      "v": "0.108 p3",
+      "date": "2018-11-07"
+    },
+    {
+      "page": "05",
+      "line": 526,
+      "v": "0.108 p4",
+      "date": "2018-11-19"
+    },
+    {
+      "page": "05",
+      "line": 496,
+      "v": "0.108a",
+      "date": "2018-11-24"
+    },
+    {
+      "page": "05",
+      "line": 491,
+      "v": "0.108a p1",
+      "date": "2018-11-25"
+    },
+    {
+      "page": "05",
+      "line": 476,
+      "v": "0.108a p2",
+      "date": "2018-11-24"
+    },
+    {
+      "page": "05",
+      "line": 453,
+      "v": "0.108a p3",
+      "date": "2018-11-30"
+    },
+    {
+      "page": "05",
+      "line": 441,
+      "v": "0.108a p4",
+      "date": "2018-12-02"
+    },
+    {
+      "page": "05",
+      "line": 435,
+      "v": "0.108b",
+      "date": "2018-12-20"
+    },
+    {
+      "page": "05",
+      "line": 431,
+      "v": "0.108b p1",
+      "date": "2018-12-21"
+    },
+    {
+      "page": "05",
+      "line": 428,
+      "v": "0.108b p2",
+      "date": "2018-12-22"
+    },
+    {
+      "page": "05",
+      "line": 414,
+      "v": "0.108b p3",
+      "date": "2018-12-25"
+    },
+    {
+      "page": "05",
+      "line": 394,
+      "v": "0.108c",
+      "date": "2018-12-29"
+    },
+    {
+      "page": "05",
+      "line": 389,
+      "v": "0.108c p1",
+      "date": "2019-01-01"
+    },
+    {
+      "page": "05",
+      "line": 356,
+      "v": "0.108c p2",
+      "date": "2019-01-28"
+    },
+    {
+      "page": "05",
+      "line": 345,
+      "v": "0.108c p3",
+      "date": "2019-01-29"
+    },
+    {
+      "page": "05",
+      "line": 328,
+      "v": "0.108d",
+      "date": "2019-03-11"
+    },
+    {
+      "page": "05",
+      "line": 276,
+      "v": "0.108e",
+      "date": "2019-03-19"
+    },
+    {
+      "page": "05",
+      "line": 233,
+      "v": "0.108f",
+      "date": "2019-03-23"
+    },
+    {
+      "page": "05",
+      "line": 224,
+      "v": "0.108f p1",
+      "date": "2019-03-23"
+    },
+    {
+      "page": "05",
+      "line": 164,
+      "v": "0.108g",
+      "date": "2019-03-24"
+    },
+    {
+      "page": "05",
+      "line": 150,
+      "v": "0.108g p1",
+      "date": "2019-03-25"
+    },
+    {
+      "page": "05",
+      "line": 144,
+      "v": "0.108g p2",
+      "date": "2019-03-26"
+    },
+    {
+      "page": "05",
+      "line": 103,
+      "v": "0.108g p3",
+      "date": "2019-03-29"
+    },
+    {
+      "page": "05",
+      "line": 68,
+      "v": "0.108g p4",
+      "date": "2019-03-30"
+    },
+    {
+      "page": "05",
+      "line": 61,
+      "v": "0.108h",
+      "date": "2019-04-06"
+    },
+    {
+      "page": "05",
+      "line": 56,
+      "v": "0.108h p1",
+      "date": "2019-04-06"
+    },
+    {
+      "page": "05",
+      "line": 53,
+      "v": "0.108h p2",
+      "date": "2019-04-06"
+    },
+    {
+      "page": "05",
+      "line": 43,
+      "v": "0.108i",
+      "date": "2019-04-15"
+    },
+    {
+      "page": "05",
+      "line": 29,
+      "v": "0.108i p1",
+      "date": "2019-04-27"
+    },
+    {
+      "page": "05",
+      "line": 26,
+      "v": "0.108i p2",
+      "date": "2019-04-28"
+    },
+    {
+      "page": "05",
+      "line": 22,
+      "v": "0.108i p3",
+      "date": "2019-04-29"
+    },
+    {
+      "page": "05",
+      "line": 1,
+      "v": "0.108i p4",
+      "date": "2019-04-29"
+    },
+    {
+      "page": "06",
+      "line": 1480,
+      "v": "0.109",
+      "date": "2019-05-01"
+    },
+    {
+      "page": "06",
+      "line": 1467,
+      "v": "0.109a",
+      "date": "2019-05-02"
+    },
+    {
+      "page": "06",
+      "line": 1444,
+      "v": "0.109a p1",
+      "date": "2019-05-04"
+    },
+    {
+      "page": "06",
+      "line": 1436,
+      "v": "0.109b",
+      "date": "2019-05-08"
+    },
+    {
+      "page": "06",
+      "line": 1426,
+      "v": "0.109b p1",
+      "date": "2019-05-09"
+    },
+    {
+      "page": "06",
+      "line": 1399,
+      "v": "0.109c",
+      "date": "2019-05-10"
+    },
+    {
+      "page": "06",
+      "line": 1389,
+      "v": "0.109c p1",
+      "date": "2019-05-11"
+    },
+    {
+      "page": "06",
+      "line": 1331,
+      "v": "0.109c p2",
+      "date": "2019-05-15"
+    },
+    {
+      "page": "06",
+      "line": 1318,
+      "v": "0.109c p3",
+      "date": "2019-05-21"
+    },
+    {
+      "page": "06",
+      "line": 1315,
+      "v": "別記",
+      "date": "2019-05-12"
+    },
+    {
+      "page": "06",
+      "line": 1301,
+      "v": "0.109c p4",
+      "date": "2019-05-24"
+    },
+    {
+      "page": "06",
+      "line": 1298,
+      "v": "0.109c p5",
+      "date": "2019-05-28"
+    },
+    {
+      "page": "06",
+      "line": 1287,
+      "v": "0.109d",
+      "date": "2019-06-05"
+    },
+    {
+      "page": "06",
+      "line": 1254,
+      "v": "0.109d p1",
+      "date": "2019-06-15"
+    },
+    {
+      "page": "06",
+      "line": 1240,
+      "v": "0.109d p2",
+      "date": "2019-06-16"
+    },
+    {
+      "page": "06",
+      "line": 1229,
+      "v": "0.109d p3",
+      "date": "2019-06-17"
+    },
+    {
+      "page": "06",
+      "line": 1225,
+      "v": "0.109d p4",
+      "date": "2019-06-18"
+    },
+    {
+      "page": "06",
+      "line": 1218,
+      "v": "0.109d p5",
+      "date": "2019-06-19"
+    },
+    {
+      "page": "06",
+      "line": 1185,
+      "v": "0.109e",
+      "date": "2019-07-17"
+    },
+    {
+      "page": "06",
+      "line": 1167,
+      "v": "0.109e p1",
+      "date": "2019-07-18"
+    },
+    {
+      "page": "06",
+      "line": 1137,
+      "v": "0.109e p2",
+      "date": "2019-07-19"
+    },
+    {
+      "page": "06",
+      "line": 1125,
+      "v": "0.109e p3",
+      "date": "2019-07-20"
+    },
+    {
+      "page": "06",
+      "line": 1111,
+      "v": "0.109e p4",
+      "date": "2019-07-21"
+    },
+    {
+      "page": "06",
+      "line": 1102,
+      "v": "0.109f",
+      "date": "2019-07-25"
+    },
+    {
+      "page": "06",
+      "line": 1083,
+      "v": "0.109f p1",
+      "date": "2019-08-05"
+    },
+    {
+      "page": "06",
+      "line": 1044,
+      "v": "0.109g",
+      "date": "2019-08-09"
+    },
+    {
+      "page": "06",
+      "line": 1034,
+      "v": "0.109g p1",
+      "date": "2019-08-11"
+    },
+    {
+      "page": "06",
+      "line": 1028,
+      "v": "0.109g p2",
+      "date": "2019-08-11"
+    },
+    {
+      "page": "06",
+      "line": 1024,
+      "v": "0.109g p3",
+      "date": "2019-08-17"
+    },
+    {
+      "page": "06",
+      "line": 983,
+      "v": "0.109h",
+      "date": "2019-08-22"
+    },
+    {
+      "page": "06",
+      "line": 975,
+      "v": "0.109h p1",
+      "date": "2019-08-24"
+    },
+    {
+      "page": "06",
+      "line": 971,
+      "v": "0.109h p2",
+      "date": "2019-08-25"
+    },
+    {
+      "page": "06",
+      "line": 959,
+      "v": "0.109h p3",
+      "date": "2019-08-31"
+    },
+    {
+      "page": "06",
+      "line": 946,
+      "v": "0.109h p4",
+      "date": "2019-09-03"
+    },
+    {
+      "page": "06",
+      "line": 935,
+      "v": "0.109h p5",
+      "date": "2019-09-04"
+    },
+    {
+      "page": "06",
+      "line": 914,
+      "v": "0.109h p6",
+      "date": "2019-09-05"
+    },
+    {
+      "page": "06",
+      "line": 900,
+      "v": "0.109i",
+      "date": "2019-09-15"
+    },
+    {
+      "page": "06",
+      "line": 894,
+      "v": "0.109i p1",
+      "date": "2019-09-16"
+    },
+    {
+      "page": "06",
+      "line": 883,
+      "v": "0.109i p2",
+      "date": "2019-09-19"
+    },
+    {
+      "page": "06",
+      "line": 863,
+      "v": "0.109i p3",
+      "date": "2019-09-21"
+    },
+    {
+      "page": "06",
+      "line": 851,
+      "v": "0.109i p4",
+      "date": "2019-09-23"
+    },
+    {
+      "page": "06",
+      "line": 808,
+      "v": "0.110",
+      "date": "2019-10-14"
+    },
+    {
+      "page": "06",
+      "line": 759,
+      "v": "0.110a",
+      "date": "2019-11-02"
+    },
+    {
+      "page": "06",
+      "line": 742,
+      "v": "0.110a p1",
+      "date": "2019-11-03"
+    },
+    {
+      "page": "06",
+      "line": 732,
+      "v": "0.110a p2",
+      "date": "2019-11-05"
+    },
+    {
+      "page": "06",
+      "line": 727,
+      "v": "0.110a p3",
+      "date": "2019-11-17"
+    },
+    {
+      "page": "06",
+      "line": 711,
+      "v": "0.110a p4",
+      "date": "2019-11-19"
+    },
+    {
+      "page": "06",
+      "line": 685,
+      "v": "0.110b",
+      "date": "2019-12-05"
+    },
+    {
+      "page": "06",
+      "line": 673,
+      "v": "0.110b p1",
+      "date": "2019-12-07"
+    },
+    {
+      "page": "06",
+      "line": 631,
+      "v": "0.110b p2",
+      "date": "2019-12-09"
+    },
+    {
+      "page": "06",
+      "line": 619,
+      "v": "0.110d",
+      "date": "2019-12-10"
+    },
+    {
+      "page": "06",
+      "line": 611,
+      "v": "0.110d p1",
+      "date": "2019-12-12"
+    },
+    {
+      "page": "06",
+      "line": 603,
+      "v": "0.110e",
+      "date": "2019-12-15"
+    },
+    {
+      "page": "06",
+      "line": 574,
+      "v": "0.110f",
+      "date": "2019-12-18"
+    },
+    {
+      "page": "06",
+      "line": 542,
+      "v": "0.110f p1",
+      "date": "2019-12-20"
+    },
+    {
+      "page": "06",
+      "line": 530,
+      "v": "0.110f p2",
+      "date": "2019-12-22"
+    },
+    {
+      "page": "06",
+      "line": 522,
+      "v": "0.110f p3",
+      "date": "2019-12-22"
+    },
+    {
+      "page": "06",
+      "line": 488,
+      "v": "0.110g",
+      "date": "2019-12-25"
+    },
+    {
+      "page": "06",
+      "line": 476,
+      "v": "0.110g p1",
+      "date": "2019-12-29"
+    },
+    {
+      "page": "06",
+      "line": 457,
+      "v": "0.110g p2",
+      "date": "2020-01-01"
+    },
+    {
+      "page": "06",
+      "line": 452,
+      "v": "0.110g p3",
+      "date": "2020-01-01"
+    },
+    {
+      "page": "06",
+      "line": 424,
+      "v": "0.110h",
+      "date": "2020-01-02"
+    },
+    {
+      "page": "06",
+      "line": 407,
+      "v": "0.110i",
+      "date": "2020-01-04"
+    },
+    {
+      "page": "06",
+      "line": 395,
+      "v": "0.110i p1",
+      "date": "2020-01-05"
+    },
+    {
+      "page": "06",
+      "line": 389,
+      "v": "0.110i p2",
+      "date": "2020-01-05"
+    },
+    {
+      "page": "06",
+      "line": 379,
+      "v": "0.111",
+      "date": "2020-01-09"
+    },
+    {
+      "page": "06",
+      "line": 375,
+      "v": "0.111 p1",
+      "date": "2020-01-09"
+    },
+    {
+      "page": "06",
+      "line": 366,
+      "v": "0.111a",
+      "date": "2020-02-14"
+    },
+    {
+      "page": "06",
+      "line": 363,
+      "v": "0.111a p1",
+      "date": "2020-02-14"
+    },
+    {
+      "page": "06",
+      "line": 322,
+      "v": "0.111a p2",
+      "date": "2020-02-15"
+    },
+    {
+      "page": "06",
+      "line": 287,
+      "v": "0.111a p3",
+      "date": "2020-02-16"
+    },
+    {
+      "page": "06",
+      "line": 271,
+      "v": "0.111a p4",
+      "date": "2020-02-18"
+    },
+    {
+      "page": "06",
+      "line": 254,
+      "v": "0.111b",
+      "date": "2020-02-29"
+    },
+    {
+      "page": "06",
+      "line": 240,
+      "v": "0.111c",
+      "date": "2020-03-03"
+    },
+    {
+      "page": "06",
+      "line": 222,
+      "v": "0.111c p1",
+      "date": "2020-03-05"
+    },
+    {
+      "page": "06",
+      "line": 197,
+      "v": "0.111c p2",
+      "date": "2020-03-06"
+    },
+    {
+      "page": "06",
+      "line": 135,
+      "v": "0.111d",
+      "date": "2020-03-17"
+    },
+    {
+      "page": "06",
+      "line": 127,
+      "v": "0.111d p1",
+      "date": "2020-03-17"
+    },
+    {
+      "page": "06",
+      "line": 123,
+      "v": "0.111d p2",
+      "date": "2020-03-17"
+    },
+    {
+      "page": "06",
+      "line": 90,
+      "v": "0.111d p3",
+      "date": "2020-03-18"
+    },
+    {
+      "page": "06",
+      "line": 70,
+      "v": "0.111e",
+      "date": "2020-03-20"
+    },
+    {
+      "page": "06",
+      "line": 31,
+      "v": "0.111e p1",
+      "date": "2020-03-20"
+    },
+    {
+      "page": "06",
+      "line": 26,
+      "v": "0.111e p2",
+      "date": "2020-03-21"
+    },
+    {
+      "page": "06",
+      "line": 20,
+      "v": "0.111e p3",
+      "date": "2020-03-21"
+    },
+    {
+      "page": "06",
+      "line": 15,
+      "v": "0.111e p4",
+      "date": "2020-03-22"
+    },
+    {
+      "page": "06",
+      "line": 11,
+      "v": "0.111e p5",
+      "date": "2020-03-28"
+    },
+    {
+      "page": "06",
+      "line": 1,
+      "v": "0.111f",
+      "date": "2020-03-28"
+    },
+    {
+      "page": "07",
+      "line": 1459,
+      "v": "0.111g",
+      "date": "2020-04-01"
+    },
+    {
+      "page": "07",
+      "line": 1290,
+      "v": "0.111h",
+      "date": "2020-04-21"
+    },
+    {
+      "page": "07",
+      "line": 1236,
+      "v": "0.111h p1",
+      "date": "2020-04-22"
+    },
+    {
+      "page": "07",
+      "line": 1222,
+      "v": "0.111h p2",
+      "date": "2020-04-23"
+    },
+    {
+      "page": "07",
+      "line": 1177,
+      "v": "0.111h p3",
+      "date": "2020-04-25"
+    },
+    {
+      "page": "07",
+      "line": 1164,
+      "v": "0.111h p4",
+      "date": "2020-04-25"
+    },
+    {
+      "page": "07",
+      "line": 1133,
+      "v": "0.111i",
+      "date": "2020-04-28"
+    },
+    {
+      "page": "07",
+      "line": 1113,
+      "v": "0.112",
+      "date": "2020-05-01"
+    },
+    {
+      "page": "07",
+      "line": 1073,
+      "v": "0.112 p1",
+      "date": "2020-05-05"
+    },
+    {
+      "page": "07",
+      "line": 1028,
+      "v": "0.112 p2",
+      "date": "2020-05-07"
+    },
+    {
+      "page": "07",
+      "line": 1003,
+      "v": "0.112 p3",
+      "date": "2020-05-08"
+    },
+    {
+      "page": "07",
+      "line": 981,
+      "v": "0.112a",
+      "date": "2020-05-10"
+    },
+    {
+      "page": "07",
+      "line": 963,
+      "v": "0.112a p1",
+      "date": "2020-05-19"
+    },
+    {
+      "page": "07",
+      "line": 949,
+      "v": "0.112a p2",
+      "date": "2020-05-19"
+    },
+    {
+      "page": "07",
+      "line": 935,
+      "v": "0.112b",
+      "date": "2020-05-24"
+    },
+    {
+      "page": "07",
+      "line": 920,
+      "v": "0.112b p1",
+      "date": "2020-05-26"
+    },
+    {
+      "page": "07",
+      "line": 911,
+      "v": "0.112b p2",
+      "date": "2020-05-30"
+    },
+    {
+      "page": "07",
+      "line": 848,
+      "v": "0.112b p3",
+      "date": "2020-06-05"
+    },
+    {
+      "page": "07",
+      "line": 803,
+      "v": "0.112b p4",
+      "date": "2020-06-06"
+    },
+    {
+      "page": "07",
+      "line": 787,
+      "v": "0.112b p5",
+      "date": "2020-06-06"
+    },
+    {
+      "page": "07",
+      "line": 776,
+      "v": "0.112c",
+      "date": "2020-06-23"
+    },
+    {
+      "page": "07",
+      "line": 771,
+      "v": "0.112c p1",
+      "date": "2020-06-23"
+    },
+    {
+      "page": "07",
+      "line": 758,
+      "v": "0.112d",
+      "date": "2020-06-28"
+    },
+    {
+      "page": "07",
+      "line": 723,
+      "v": "0.112e",
+      "date": "2020-07-01"
+    },
+    {
+      "page": "07",
+      "line": 716,
+      "v": "0.112e p1",
+      "date": "2020-07-06"
+    },
+    {
+      "page": "07",
+      "line": 688,
+      "v": "0.112e p2",
+      "date": "2020-07-06"
+    },
+    {
+      "page": "07",
+      "line": 650,
+      "v": "0.112f",
+      "date": "2020-07-12"
+    },
+    {
+      "page": "07",
+      "line": 609,
+      "v": "0.112f p1",
+      "date": "2020-07-12"
+    },
+    {
+      "page": "07",
+      "line": 589,
+      "v": "0.112f p2",
+      "date": "2020-07-12"
+    },
+    {
+      "page": "07",
+      "line": 510,
+      "v": "0.112f p3",
+      "date": "2020-07-16"
+    },
+    {
+      "page": "07",
+      "line": 476,
+      "v": "0.112f p4",
+      "date": "2020-07-20"
+    },
+    {
+      "page": "07",
+      "line": 449,
+      "v": "0.112g",
+      "date": "2020-07-21"
+    },
+    {
+      "page": "07",
+      "line": 443,
+      "v": "0.112h",
+      "date": "2020-07-26"
+    },
+    {
+      "page": "07",
+      "line": 324,
+      "v": "0.112h",
+      "date": "2020-07-30"
+    },
+    {
+      "page": "07",
+      "line": 295,
+      "v": "0.112h p1",
+      "date": "2020-08-06"
+    },
+    {
+      "page": "07",
+      "line": 260,
+      "v": "0.112h p2",
+      "date": "2020-08-08"
+    },
+    {
+      "page": "07",
+      "line": 199,
+      "v": "0.113",
+      "date": "2020"
+    },
+    {
+      "page": "07",
+      "line": 159,
+      "v": "未升版",
+      "date": "2020-08-15"
+    },
+    {
+      "page": "07",
+      "line": 129,
+      "v": "0.113 p1",
+      "date": "2020-08-15"
+    },
+    {
+      "page": "07",
+      "line": 1,
+      "v": "0.113a",
+      "date": "2020-08-18"
+    },
+    {
+      "page": "08",
+      "line": 1413,
+      "v": "0.113a p1",
+      "date": "2020-08-18"
+    },
+    {
+      "page": "08",
+      "line": 1374,
+      "v": "0.113b",
+      "date": "2020-08-29"
+    },
+    {
+      "page": "08",
+      "line": 1309,
+      "v": "0.113b p1",
+      "date": "2020-08-30"
+    },
+    {
+      "page": "08",
+      "line": 1298,
+      "v": "0.113b p2",
+      "date": "2020-09-03"
+    },
+    {
+      "page": "08",
+      "line": 1283,
+      "v": "0.113c",
+      "date": "2020-09-03"
+    },
+    {
+      "page": "08",
+      "line": 1261,
+      "v": "0.113d",
+      "date": "2020-09-06"
+    },
+    {
+      "page": "08",
+      "line": 1232,
+      "v": "0.113e",
+      "date": "2020-09-07"
+    },
+    {
+      "page": "08",
+      "line": 1192,
+      "v": "0.113e p1",
+      "date": "2020-09-13"
+    },
+    {
+      "page": "08",
+      "line": 1172,
+      "v": "0.113e p2",
+      "date": "2020-09-13"
+    },
+    {
+      "page": "08",
+      "line": 1165,
+      "v": "0.113e p3",
+      "date": "2020-09-14"
+    },
+    {
+      "page": "08",
+      "line": 1125,
+      "v": "0.113e p4",
+      "date": "2020-09-15"
+    },
+    {
+      "page": "08",
+      "line": 1105,
+      "v": "0.113f",
+      "date": "2020-09-16"
+    },
+    {
+      "page": "08",
+      "line": 1052,
+      "v": "0.113g",
+      "date": "2020-09-21"
+    },
+    {
+      "page": "08",
+      "line": 1017,
+      "v": "0.113g p1",
+      "date": "2020-09-22"
+    },
+    {
+      "page": "08",
+      "line": 946,
+      "v": "0.113g p2",
+      "date": "2020-09-24"
+    },
+    {
+      "page": "08",
+      "line": 900,
+      "v": "0.113h",
+      "date": "2020-09-24"
+    },
+    {
+      "page": "08",
+      "line": 869,
+      "v": "0.113i",
+      "date": "2020-09-27"
+    },
+    {
+      "page": "08",
+      "line": 854,
+      "v": "0.114",
+      "date": "2020-09-28"
+    },
+    {
+      "page": "08",
+      "line": 827,
+      "v": "0.114 p1",
+      "date": "2020-09-28"
+    },
+    {
+      "page": "08",
+      "line": 817,
+      "v": "0.114 p2",
+      "date": "2020-10-03"
+    },
+    {
+      "page": "08",
+      "line": 801,
+      "v": "0.114 p4",
+      "date": "2020-10-13"
+    },
+    {
+      "page": "08",
+      "line": 786,
+      "v": "0.114a",
+      "date": "2020-10-17"
+    },
+    {
+      "page": "08",
+      "line": 773,
+      "v": "0.114a p1",
+      "date": "2020-10-19"
+    },
+    {
+      "page": "08",
+      "line": 760,
+      "v": "0.114a p2",
+      "date": "2020-10-20"
+    },
+    {
+      "page": "08",
+      "line": 733,
+      "v": "0.114b",
+      "date": "2020-10-25"
+    },
+    {
+      "page": "08",
+      "line": 678,
+      "v": "0.114b p1",
+      "date": "2020-10-26"
+    },
+    {
+      "page": "08",
+      "line": 665,
+      "v": "0.114b p2",
+      "date": "2020-10-27"
+    },
+    {
+      "page": "08",
+      "line": 661,
+      "v": "0.114b p3",
+      "date": "2020-10-31"
+    },
+    {
+      "page": "08",
+      "line": 654,
+      "v": "0.114b p4",
+      "date": "2020-11-01"
+    },
+    {
+      "page": "08",
+      "line": 648,
+      "v": "0.114b p5",
+      "date": "2020-11-02"
+    },
+    {
+      "page": "08",
+      "line": 626,
+      "v": "0.114c",
+      "date": "2020-11-12"
+    },
+    {
+      "page": "08",
+      "line": 614,
+      "v": "0.114c p1",
+      "date": "2020-11-13"
+    },
+    {
+      "page": "08",
+      "line": 539,
+      "v": "0.114c p2",
+      "date": "2020-11-14"
+    },
+    {
+      "page": "08",
+      "line": 446,
+      "v": "0.114c p3",
+      "date": "2020-11-16"
+    },
+    {
+      "page": "08",
+      "line": 422,
+      "v": "0.114c p4",
+      "date": "2020-11-18"
+    },
+    {
+      "page": "08",
+      "line": 416,
+      "v": "0.114d",
+      "date": "2020-11-22"
+    },
+    {
+      "page": "08",
+      "line": 367,
+      "v": "0.114d p2",
+      "date": "2020-11-24"
+    },
+    {
+      "page": "08",
+      "line": 327,
+      "v": "0.114d p3",
+      "date": "2020-12-03"
+    },
+    {
+      "page": "08",
+      "line": 274,
+      "v": "0.114d p4",
+      "date": "2020-12-06"
+    },
+    {
+      "page": "08",
+      "line": 222,
+      "v": "0.114d p5",
+      "date": "2020-12-10"
+    },
+    {
+      "page": "08",
+      "line": 206,
+      "v": "0.114d p6",
+      "date": "2020-12-13"
+    },
+    {
+      "page": "08",
+      "line": 199,
+      "v": "0.114d p7",
+      "date": "2020-12-16"
+    },
+    {
+      "page": "08",
+      "line": 176,
+      "v": "0.114e",
+      "date": "2020-12-21"
+    },
+    {
+      "page": "08",
+      "line": 165,
+      "v": "0.114e p1",
+      "date": "2020-12-22"
+    },
+    {
+      "page": "08",
+      "line": 144,
+      "v": "0.114e p2",
+      "date": "2020-12-24"
+    },
+    {
+      "page": "08",
+      "line": 135,
+      "v": "0.114f",
+      "date": "2020-12-26"
+    },
+    {
+      "page": "08",
+      "line": 128,
+      "v": "0.114f p1",
+      "date": "2020-12-28"
+    },
+    {
+      "page": "08",
+      "line": 93,
+      "v": "0.114g",
+      "date": "2020-12-30"
+    },
+    {
+      "page": "08",
+      "line": 85,
+      "v": "0.114g p2",
+      "date": "2021-01-02"
+    },
+    {
+      "page": "08",
+      "line": 27,
+      "v": "0.114g p3",
+      "date": "2021-01-08"
+    },
+    {
+      "page": "08",
+      "line": 8,
+      "v": "0.114g p4",
+      "date": "2021-01-09"
+    },
+    {
+      "page": "08",
+      "line": 1,
+      "v": "0.114g p5",
+      "date": "2021-01-10"
+    },
+    {
+      "page": "09",
+      "line": 1432,
+      "v": "0.114h",
+      "date": "2021-01-12"
+    },
+    {
+      "page": "09",
+      "line": 1402,
+      "v": "0.114h p1",
+      "date": "2021-01-12"
+    },
+    {
+      "page": "09",
+      "line": 1397,
+      "v": "0.114h p2",
+      "date": "2021-01-12"
+    },
+    {
+      "page": "09",
+      "line": 1385,
+      "v": "0.114h p3",
+      "date": "2021-01-12"
+    },
+    {
+      "page": "09",
+      "line": 1341,
+      "v": "0.114h p4",
+      "date": "2021-01-15"
+    },
+    {
+      "page": "09",
+      "line": 1327,
+      "v": "0.114i",
+      "date": "2021-01-17"
+    },
+    {
+      "page": "09",
+      "line": 1283,
+      "v": "0.114i p1",
+      "date": "2021-01-19"
+    },
+    {
+      "page": "09",
+      "line": 1267,
+      "v": "0.115",
+      "date": "2021-01-20"
+    },
+    {
+      "page": "09",
+      "line": 1254,
+      "v": "0.115 p1",
+      "date": "2021-01-20"
+    },
+    {
+      "page": "09",
+      "line": 1244,
+      "v": "0.115 p2",
+      "date": "2021-01-22"
+    },
+    {
+      "page": "09",
+      "line": 1237,
+      "v": "0.115 p3",
+      "date": "2021-01-23"
+    },
+    {
+      "page": "09",
+      "line": 1173,
+      "v": "0.115 p4",
+      "date": "2021-01-28"
+    },
+    {
+      "page": "09",
+      "line": 1143,
+      "v": "0.115 p5",
+      "date": "2021-01-29"
+    },
+    {
+      "page": "09",
+      "line": 1099,
+      "v": "0.115a",
+      "date": "2021-02-03"
+    },
+    {
+      "page": "09",
+      "line": 1095,
+      "v": "0.115a p1",
+      "date": "2021-02-04"
+    },
+    {
+      "page": "09",
+      "line": 1078,
+      "v": "0.115a p2",
+      "date": "2021-02-05"
+    },
+    {
+      "page": "09",
+      "line": 976,
+      "v": "0.115b",
+      "date": "2021-02-07"
+    },
+    {
+      "page": "09",
+      "line": 951,
+      "v": "0.115b p1",
+      "date": "2021-02-07"
+    },
+    {
+      "page": "09",
+      "line": 945,
+      "v": "0.115b p2",
+      "date": "2021-02-09"
+    },
+    {
+      "page": "09",
+      "line": 919,
+      "v": "0.115b p3",
+      "date": "2021-02-10"
+    },
+    {
+      "page": "09",
+      "line": 858,
+      "v": "0.115b p4",
+      "date": "2021-02-11"
+    },
+    {
+      "page": "09",
+      "line": 690,
+      "v": "0.115c",
+      "date": "2021-02-14"
+    },
+    {
+      "page": "09",
+      "line": 685,
+      "v": "0.115c p1",
+      "date": "2021-02-16"
+    },
+    {
+      "page": "09",
+      "line": 631,
+      "v": "0.115c p2",
+      "date": "2021-02-18"
+    },
+    {
+      "page": "09",
+      "line": 604,
+      "v": "0.115d",
+      "date": "2021-02-20"
+    },
+    {
+      "page": "09",
+      "line": 595,
+      "v": "0.115d p1",
+      "date": "2021-02-20"
+    },
+    {
+      "page": "09",
+      "line": 543,
+      "v": "0.115e",
+      "date": "2021-02-21"
+    },
+    {
+      "page": "09",
+      "line": 492,
+      "v": "0.115e p1",
+      "date": "2021-02-21"
+    },
+    {
+      "page": "09",
+      "line": 402,
+      "v": "0.115f",
+      "date": "2021-03-12"
+    },
+    {
+      "page": "09",
+      "line": 215,
+      "v": "0.115g",
+      "date": "2021-03-21"
+    },
+    {
+      "page": "09",
+      "line": 135,
+      "v": "0.115g p1",
+      "date": "2021-03-23"
+    },
+    {
+      "page": "09",
+      "line": 30,
+      "v": "0.115h",
+      "date": "2021-03-26"
+    },
+    {
+      "page": "09",
+      "line": 24,
+      "v": "0.115h p1",
+      "date": "2021-03-26"
+    },
+    {
+      "page": "09",
+      "line": 1,
+      "v": "0.115h p2",
+      "date": "2021-03-30"
+    },
+    {
+      "page": "10",
+      "line": 1304,
+      "v": "0.115i",
+      "date": "2021-03-30"
+    },
+    {
+      "page": "10",
+      "line": 1297,
+      "v": "0.115i p1",
+      "date": "2021-03-30"
+    },
+    {
+      "page": "10",
+      "line": 1262,
+      "v": "0.115i p2",
+      "date": "2021-04-10"
+    },
+    {
+      "page": "10",
+      "line": 1225,
+      "v": "0.115i p3",
+      "date": "2021-04-24"
+    },
+    {
+      "page": "10",
+      "line": 1211,
+      "v": "0.115i p4",
+      "date": "2021-04-27"
+    },
+    {
+      "page": "10",
+      "line": 1199,
+      "v": "0.115i p5",
+      "date": "2021-04-28"
+    },
+    {
+      "page": "10",
+      "line": 1190,
+      "v": "0.116",
+      "date": "2021-05-01"
+    },
+    {
+      "page": "10",
+      "line": 1147,
+      "v": "0.116 p1",
+      "date": "2021-05-07"
+    },
+    {
+      "page": "10",
+      "line": 1131,
+      "v": "0.116 p2",
+      "date": "2021-05-15"
+    },
+    {
+      "page": "10",
+      "line": 1104,
+      "v": "0.116a",
+      "date": "2021-05-16"
+    },
+    {
+      "page": "10",
+      "line": 1038,
+      "v": "0.116b",
+      "date": "2021-05-21"
+    },
+    {
+      "page": "10",
+      "line": 1008,
+      "v": "0.116b p1",
+      "date": "2021-05-25"
+    },
+    {
+      "page": "10",
+      "line": 950,
+      "v": "0.116c",
+      "date": "2021-05-31"
+    },
+    {
+      "page": "10",
+      "line": 864,
+      "v": "0.116c p1",
+      "date": "2021-06-02"
+    },
+    {
+      "page": "10",
+      "line": 845,
+      "v": "0.116c p2",
+      "date": "2021-06-06"
+    },
+    {
+      "page": "10",
+      "line": 819,
+      "v": "0.116d",
+      "date": "2021-06-06"
+    },
+    {
+      "page": "10",
+      "line": 812,
+      "v": "0.116d p1",
+      "date": "2021-06-09"
+    },
+    {
+      "page": "10",
+      "line": 800,
+      "v": "0.116d p2",
+      "date": "2021-06-15"
+    },
+    {
+      "page": "10",
+      "line": 787,
+      "v": "0.116e",
+      "date": "2021-06-20"
+    },
+    {
+      "page": "10",
+      "line": 727,
+      "v": "0.116f",
+      "date": "2021-06-24"
+    },
+    {
+      "page": "10",
+      "line": 693,
+      "v": "0.116f p1",
+      "date": "2021-06-25"
+    },
+    {
+      "page": "10",
+      "line": 686,
+      "v": "0.116f p2",
+      "date": "2021-06-25"
+    },
+    {
+      "page": "10",
+      "line": 617,
+      "v": "0.116f p3",
+      "date": "2021-06-28"
+    },
+    {
+      "page": "10",
+      "line": 593,
+      "v": "0.116g",
+      "date": "2021-06-28"
+    },
+    {
+      "page": "10",
+      "line": 579,
+      "v": "0.116g p1",
+      "date": "2021-07-02"
+    },
+    {
+      "page": "10",
+      "line": 565,
+      "v": "0.116g p2",
+      "date": "2021-07-04"
+    },
+    {
+      "page": "10",
+      "line": 552,
+      "v": "0.116g p3",
+      "date": "2021-07-04"
+    },
+    {
+      "page": "10",
+      "line": 544,
+      "v": "0.116g p4",
+      "date": "2021-07-05"
+    },
+    {
+      "page": "10",
+      "line": 538,
+      "v": "0.116h",
+      "date": "2021-07-14"
+    },
+    {
+      "page": "10",
+      "line": 533,
+      "v": "0.116h p1",
+      "date": "2021-07-14"
+    },
+    {
+      "page": "10",
+      "line": 522,
+      "v": "0.116h p2",
+      "date": "2021-07-17"
+    },
+    {
+      "page": "10",
+      "line": 473,
+      "v": "0.116i",
+      "date": "2021-07-22"
+    },
+    {
+      "page": "10",
+      "line": 444,
+      "v": "0.116i p1",
+      "date": "2021-07-23"
+    },
+    {
+      "page": "10",
+      "line": 429,
+      "v": "0.116i p2",
+      "date": "2021-07-24"
+    },
+    {
+      "page": "10",
+      "line": 405,
+      "v": "0.116i p3",
+      "date": "2021-07-30"
+    },
+    {
+      "page": "10",
+      "line": 363,
+      "v": "0.116i p4",
+      "date": "2021-08-01"
+    },
+    {
+      "page": "10",
+      "line": 342,
+      "v": "0.116i p5",
+      "date": "2021-08-06"
+    },
+    {
+      "page": "10",
+      "line": 336,
+      "v": "0.116i p6",
+      "date": "2021-08-07"
+    },
+    {
+      "page": "10",
+      "line": 330,
+      "v": "0.116i p7",
+      "date": "2021-08-09"
+    },
+    {
+      "page": "10",
+      "line": 322,
+      "v": "0.117",
+      "date": "2021-08-15"
+    },
+    {
+      "page": "10",
+      "line": 317,
+      "v": "0.117 p1",
+      "date": "2021-08-16"
+    },
+    {
+      "page": "10",
+      "line": 312,
+      "v": "0.117 p2",
+      "date": "2021-08-17"
+    },
+    {
+      "page": "10",
+      "line": 304,
+      "v": "0.117 p3",
+      "date": "2021-08-22"
+    },
+    {
+      "page": "10",
+      "line": 294,
+      "v": "0.117 p4",
+      "date": "2021-08-22"
+    },
+    {
+      "page": "10",
+      "line": 274,
+      "v": "0.117a",
+      "date": "2021-08-25"
+    },
+    {
+      "page": "10",
+      "line": 265,
+      "v": "0.117a p1",
+      "date": "2021-08-29"
+    },
+    {
+      "page": "10",
+      "line": 247,
+      "v": "0.117a p2",
+      "date": "2021-08-30"
+    },
+    {
+      "page": "10",
+      "line": 241,
+      "v": "0.117a p3",
+      "date": "2021-08-30"
+    },
+    {
+      "page": "10",
+      "line": 232,
+      "v": "0.117b",
+      "date": "2021-09-06"
+    },
+    {
+      "page": "10",
+      "line": 227,
+      "v": "0.117b p1",
+      "date": "2021-09-09"
+    },
+    {
+      "page": "10",
+      "line": 208,
+      "v": "0.117b p2",
+      "date": "2021-09-10"
+    },
+    {
+      "page": "10",
+      "line": 204,
+      "v": "0.117b p3",
+      "date": "2021-09-12"
+    },
+    {
+      "page": "10",
+      "line": 148,
+      "v": "0.117b p4",
+      "date": "2021-09-20"
+    },
+    {
+      "page": "10",
+      "line": 49,
+      "v": "0.117b p5",
+      "date": "2021-09-27"
+    },
+    {
+      "page": "10",
+      "line": 31,
+      "v": "0.117c",
+      "date": "2021-09-28"
+    },
+    {
+      "page": "10",
+      "line": 27,
+      "v": "0.117c p1",
+      "date": "2021-09-28"
+    },
+    {
+      "page": "10",
+      "line": 1,
+      "v": "0.117d",
+      "date": "2021-10-05"
+    },
+    {
+      "page": "11",
+      "line": 1117,
+      "v": "0.117e",
+      "date": "2021-10-08"
+    },
+    {
+      "page": "11",
+      "line": 1106,
+      "v": "0.117e p1",
+      "date": "2021-10-08"
+    },
+    {
+      "page": "11",
+      "line": 1089,
+      "v": "0.117f",
+      "date": "2021-10-20"
+    },
+    {
+      "page": "11",
+      "line": 1050,
+      "v": "0.117f p1",
+      "date": "2021-10-22"
+    },
+    {
+      "page": "11",
+      "line": 1019,
+      "v": "0.117f p2",
+      "date": "2021-10-25"
+    },
+    {
+      "page": "11",
+      "line": 979,
+      "v": "0.117f p3",
+      "date": "2021-10-29"
+    },
+    {
+      "page": "11",
+      "line": 900,
+      "v": "0.117g",
+      "date": "2021-11-17"
+    },
+    {
+      "page": "11",
+      "line": 882,
+      "v": "0.117g p1",
+      "date": "2021-11-20"
+    },
+    {
+      "page": "11",
+      "line": 853,
+      "v": "0.117g p2",
+      "date": "2021-11-23"
+    },
+    {
+      "page": "11",
+      "line": 833,
+      "v": "0.117g p3",
+      "date": "2021-11-24"
+    },
+    {
+      "page": "11",
+      "line": 821,
+      "v": "0.117g p4",
+      "date": "2021-11-27"
+    },
+    {
+      "page": "11",
+      "line": 803,
+      "v": "0.117g p5",
+      "date": "2021-12-02"
+    },
+    {
+      "page": "11",
+      "line": 796,
+      "v": "0.117h",
+      "date": "2021-12-07"
+    },
+    {
+      "page": "11",
+      "line": 767,
+      "v": "0.117h p1",
+      "date": "2021-12-11"
+    },
+    {
+      "page": "11",
+      "line": 755,
+      "v": "0.117h p2",
+      "date": "2021-12-12"
+    },
+    {
+      "page": "11",
+      "line": 742,
+      "v": "0.117i",
+      "date": "2021-12-18"
+    },
+    {
+      "page": "11",
+      "line": 737,
+      "v": "0.117i p1",
+      "date": "2021-12-21"
+    },
+    {
+      "page": "11",
+      "line": 730,
+      "v": "0.117i p2",
+      "date": "2021-12-22"
+    },
+    {
+      "page": "11",
+      "line": 726,
+      "v": "0.117i p3",
+      "date": "2021-12-25"
+    },
+    {
+      "page": "11",
+      "line": 700,
+      "v": "0.117i p4",
+      "date": "2021-12-31"
+    },
+    {
+      "page": "11",
+      "line": 671,
+      "v": "0.117i p5",
+      "date": "2021-12-31"
+    },
+    {
+      "page": "11",
+      "line": 664,
+      "v": "0.117i p6",
+      "date": "2022-01-01"
+    },
+    {
+      "page": "11",
+      "line": 401,
+      "v": "0.118",
+      "date": "2022-01-06"
+    },
+    {
+      "page": "11",
+      "line": 337,
+      "v": "0.118 p1",
+      "date": "2022-01-06"
+    },
+    {
+      "page": "11",
+      "line": 256,
+      "v": "0.118 p2",
+      "date": "2022-01-16"
+    },
+    {
+      "page": "11",
+      "line": 224,
+      "v": "0.118 p3",
+      "date": "2022-01-17"
+    },
+    {
+      "page": "11",
+      "line": 177,
+      "v": "0.118 p4",
+      "date": "2022-01-19"
+    },
+    {
+      "page": "11",
+      "line": 146,
+      "v": "0.118 p5",
+      "date": "2022-01-21"
+    },
+    {
+      "page": "11",
+      "line": 130,
+      "v": "0.118 p6",
+      "date": "2022-01-27"
+    },
+    {
+      "page": "11",
+      "line": 115,
+      "v": "0.118a",
+      "date": "2022-01-30"
+    },
+    {
+      "page": "11",
+      "line": 81,
+      "v": "0.118b",
+      "date": "2022-02-01"
+    },
+    {
+      "page": "11",
+      "line": 74,
+      "v": "0.118b p1",
+      "date": "2022-02-03"
+    },
+    {
+      "page": "11",
+      "line": 1,
+      "v": "0.118b p2",
+      "date": "2022-02-06"
+    },
+    {
+      "page": "12",
+      "line": 1350,
+      "v": "0.118c",
+      "date": "2022-02-12"
+    },
+    {
+      "page": "12",
+      "line": 1341,
+      "v": "0.118c p1",
+      "date": "2022-02-12"
+    },
+    {
+      "page": "12",
+      "line": 1322,
+      "v": "0.118c p2",
+      "date": "2022-02-13"
+    },
+    {
+      "page": "12",
+      "line": 1285,
+      "v": "0.118c p3",
+      "date": "2022-02-18"
+    },
+    {
+      "page": "12",
+      "line": 1265,
+      "v": "0.118c p4",
+      "date": "2022-02-21"
+    },
+    {
+      "page": "12",
+      "line": 1153,
+      "v": "0.118c p5",
+      "date": "2022-02-26"
+    },
+    {
+      "page": "12",
+      "line": 1112,
+      "v": "0.118c p6",
+      "date": "2022-02-27"
+    },
+    {
+      "page": "12",
+      "line": 1102,
+      "v": "0.118c p7",
+      "date": "2022-03-03"
+    },
+    {
+      "page": "12",
+      "line": 1086,
+      "v": "0.118c p8",
+      "date": "2022-03-11"
+    },
+    {
+      "page": "12",
+      "line": 963,
+      "v": "0.118c p9",
+      "date": "2022-03-17"
+    },
+    {
+      "page": "12",
+      "line": 948,
+      "v": "0.118c p10",
+      "date": "2022-03-20"
+    },
+    {
+      "page": "12",
+      "line": 780,
+      "v": "0.118c p11",
+      "date": "2022-03-27"
+    },
+    {
+      "page": "12",
+      "line": 681,
+      "v": "0.118d",
+      "date": "2022-04-02"
+    },
+    {
+      "page": "12",
+      "line": 662,
+      "v": "0.118d p1",
+      "date": "2022-04-02"
+    },
+    {
+      "page": "12",
+      "line": 585,
+      "v": "0.118d p2",
+      "date": "2022-04-04"
+    },
+    {
+      "page": "12",
+      "line": 577,
+      "v": "0.118d p3",
+      "date": "2022-04-04"
+    },
+    {
+      "page": "12",
+      "line": 533,
+      "v": "0.118d p4",
+      "date": "2022-04-07"
+    },
+    {
+      "page": "12",
+      "line": 468,
+      "v": "0.118d p5",
+      "date": "2022-04-15"
+    },
+    {
+      "page": "12",
+      "line": 434,
+      "v": "0.118e",
+      "date": "2022-05-02"
+    },
+    {
+      "page": "12",
+      "line": 350,
+      "v": "0.118f",
+      "date": "2022-05-08"
+    },
+    {
+      "page": "12",
+      "line": 323,
+      "v": "0.118g",
+      "date": "2022-05-15"
+    },
+    {
+      "page": "12",
+      "line": 319,
+      "v": "0.118g p1",
+      "date": "2022"
+    },
+    {
+      "page": "12",
+      "line": 294,
+      "v": "0.118g p2",
+      "date": "2022-05-16"
+    },
+    {
+      "page": "12",
+      "line": 290,
+      "v": "0.118g p3",
+      "date": "2022-05-18"
+    },
+    {
+      "page": "12",
+      "line": 245,
+      "v": "0.118h",
+      "date": "2022-06-02"
+    },
+    {
+      "page": "12",
+      "line": 236,
+      "v": "0.118h p1",
+      "date": "2022-06-03"
+    },
+    {
+      "page": "12",
+      "line": 232,
+      "v": "0.118h p2",
+      "date": "2022-06-03"
+    },
+    {
+      "page": "12",
+      "line": 222,
+      "v": "0.118i",
+      "date": "2022-06-07"
+    },
+    {
+      "page": "12",
+      "line": 205,
+      "v": "0.118i p1",
+      "date": "2022-06-10"
+    },
+    {
+      "page": "12",
+      "line": 78,
+      "v": "0.119",
+      "date": "2022-06-21"
+    },
+    {
+      "page": "12",
+      "line": 61,
+      "v": "0.119a",
+      "date": "2022-06-27"
+    },
+    {
+      "page": "12",
+      "line": 18,
+      "v": "0.119a p1",
+      "date": "2022-06-28"
+    },
+    {
+      "page": "12",
+      "line": 1,
+      "v": "0.119a p2",
+      "date": "2022-06-28"
+    },
+    {
+      "page": "13",
+      "line": 1320,
+      "v": "0.119b",
+      "date": "2022-07-09"
+    },
+    {
+      "page": "13",
+      "line": 1299,
+      "v": "0.119b p1",
+      "date": "2022-07-10"
+    },
+    {
+      "page": "13",
+      "line": 1275,
+      "v": "0.119b p2",
+      "date": "2022-07-13"
+    },
+    {
+      "page": "13",
+      "line": 1268,
+      "v": "0.119b p3",
+      "date": "2022-07-13"
+    },
+    {
+      "page": "13",
+      "line": 1217,
+      "v": "0.119b p4",
+      "date": "2022-07-28"
+    },
+    {
+      "page": "13",
+      "line": 1091,
+      "v": "0.119b p5",
+      "date": "2022-07-30"
+    },
+    {
+      "page": "13",
+      "line": 1078,
+      "v": "0.119b p6",
+      "date": "2022-07-31"
+    },
+    {
+      "page": "13",
+      "line": 1059,
+      "v": "0.119b p7",
+      "date": "2022-08-12"
+    },
+    {
+      "page": "13",
+      "line": 1054,
+      "v": "0.119b p8",
+      "date": "2022-08-15"
+    },
+    {
+      "page": "13",
+      "line": 1045,
+      "v": "0.119b p9",
+      "date": "2022-09-13"
+    },
+    {
+      "page": "13",
+      "line": 982,
+      "v": "0.119b p10",
+      "date": "2022-09-17"
+    },
+    {
+      "page": "13",
+      "line": 951,
+      "v": "0.119b p11",
+      "date": "2022-09-18"
+    },
+    {
+      "page": "13",
+      "line": 794,
+      "v": "0.119b p12",
+      "date": "2022-09-23"
+    },
+    {
+      "page": "13",
+      "line": 771,
+      "v": "0.119b p13",
+      "date": "2022-09-25"
+    },
+    {
+      "page": "13",
+      "line": 740,
+      "v": "0.119c",
+      "date": "2022-10-06"
+    },
+    {
+      "page": "13",
+      "line": 726,
+      "v": "0.119c p1",
+      "date": "2022-10-06"
+    },
+    {
+      "page": "13",
+      "line": 685,
+      "v": "0.119c p2",
+      "date": "2022-10-06"
+    },
+    {
+      "page": "13",
+      "line": 673,
+      "v": "0.119c p3",
+      "date": "2022-10-16"
+    },
+    {
+      "page": "13",
+      "line": 660,
+      "v": "0.119d",
+      "date": "2022-10-23"
+    },
+    {
+      "page": "13",
+      "line": 420,
+      "v": "0.119d p1",
+      "date": "2022-10-24"
+    },
+    {
+      "page": "13",
+      "line": 399,
+      "v": "0.119e",
+      "date": "2022-10-28"
+    },
+    {
+      "page": "13",
+      "line": 393,
+      "v": "0.119e p1",
+      "date": "2022-10-28"
+    },
+    {
+      "page": "13",
+      "line": 388,
+      "v": "0.119e p2",
+      "date": "2022-10-28"
+    },
+    {
+      "page": "13",
+      "line": 382,
+      "v": "0.119d p3",
+      "date": "2022-10-30"
+    },
+    {
+      "page": "13",
+      "line": 368,
+      "v": "0.119d p4",
+      "date": "2022-11-02"
+    },
+    {
+      "page": "13",
+      "line": 269,
+      "v": "0.119d p5",
+      "date": "2022-11-08"
+    },
+    {
+      "page": "13",
+      "line": 225,
+      "v": "0.119f",
+      "date": "2022-11-11"
+    },
+    {
+      "page": "13",
+      "line": 214,
+      "v": "0.119f p1",
+      "date": "2022-11-12"
+    },
+    {
+      "page": "13",
+      "line": 169,
+      "v": "0.119f p2",
+      "date": "2022-11-13"
+    },
+    {
+      "page": "13",
+      "line": 149,
+      "v": "0.119g",
+      "date": "2022-11-19"
+    },
+    {
+      "page": "13",
+      "line": 61,
+      "v": "0.119g p1",
+      "date": "2022-11-23"
+    },
+    {
+      "page": "13",
+      "line": 50,
+      "v": "0.119g p2",
+      "date": "2022-11-24"
+    },
+    {
+      "page": "13",
+      "line": 42,
+      "v": "0.119g p3",
+      "date": "2022-11-25"
+    },
+    {
+      "page": "13",
+      "line": 36,
+      "v": "0.119g p4",
+      "date": "2022-11-26"
+    },
+    {
+      "page": "13",
+      "line": 15,
+      "v": "0.119g p5",
+      "date": "2022-12-07"
+    },
+    {
+      "page": "13",
+      "line": 1,
+      "v": "0.119g p6",
+      "date": "2022-12-08"
+    },
+    {
+      "page": "14",
+      "line": 1248,
+      "v": "0.119h",
+      "date": "2022-12-10"
+    },
+    {
+      "page": "14",
+      "line": 1220,
+      "v": "0.119h p1",
+      "date": "2022-12-11"
+    },
+    {
+      "page": "14",
+      "line": 1210,
+      "v": "0.119h p2",
+      "date": "2022-12-12"
+    },
+    {
+      "page": "14",
+      "line": 1204,
+      "v": "0.119h p3",
+      "date": "2022-12-12"
+    },
+    {
+      "page": "14",
+      "line": 1199,
+      "v": "0.119h p4",
+      "date": "2022-12-12"
+    },
+    {
+      "page": "14",
+      "line": 1154,
+      "v": "0.119h p5",
+      "date": "2022-12-22"
+    },
+    {
+      "page": "14",
+      "line": 1136,
+      "v": "0.119h p6",
+      "date": "2022-12-23"
+    },
+    {
+      "page": "14",
+      "line": 1131,
+      "v": "0.119h p7",
+      "date": "2022-12-25"
+    },
+    {
+      "page": "14",
+      "line": 1084,
+      "v": "0.119h p8",
+      "date": "2023-01-06"
+    },
+    {
+      "page": "14",
+      "line": 1068,
+      "v": "0.119h p9",
+      "date": "2023-01-08"
+    },
+    {
+      "page": "14",
+      "line": 906,
+      "v": "0.119i",
+      "date": "2023-01-11"
+    },
+    {
+      "page": "14",
+      "line": 883,
+      "v": "0.119i p1",
+      "date": "2023-01-13"
+    },
+    {
+      "page": "14",
+      "line": 866,
+      "v": "0.119i p2",
+      "date": "2023-01-14"
+    },
+    {
+      "page": "14",
+      "line": 840,
+      "v": "0.119i p3",
+      "date": "2023-01-14"
+    },
+    {
+      "page": "14",
+      "line": 827,
+      "v": "0.119i p4",
+      "date": "2023-01-16"
+    },
+    {
+      "page": "14",
+      "line": 734,
+      "v": "0.119i p5",
+      "date": "2023-01-20"
+    },
+    {
+      "page": "14",
+      "line": 706,
+      "v": "0.119i p6",
+      "date": "2023-02-06"
+    },
+    {
+      "page": "14",
+      "line": 698,
+      "v": "0.119i p7",
+      "date": "2023-02-10"
+    },
+    {
+      "page": "14",
+      "line": 678,
+      "v": "0.119i p8",
+      "date": "2023-02-19"
+    },
+    {
+      "page": "14",
+      "line": 660,
+      "v": "0.119i p9",
+      "date": "2023-02-20"
+    },
+    {
+      "page": "14",
+      "line": 524,
+      "v": "0.120",
+      "date": "2023-02-24"
+    },
+    {
+      "page": "14",
+      "line": 496,
+      "v": "0.120 p1",
+      "date": "2023-03-08"
+    },
+    {
+      "page": "14",
+      "line": 461,
+      "v": "0.120 p2",
+      "date": "2023-03-12"
+    },
+    {
+      "page": "14",
+      "line": 449,
+      "v": "0.120 p3",
+      "date": "2023-03-13"
+    },
+    {
+      "page": "14",
+      "line": 406,
+      "v": "0.120 p4",
+      "date": "2023-03-15"
+    },
+    {
+      "page": "14",
+      "line": 355,
+      "v": "0.120 p5",
+      "date": "2023-03-23"
+    },
+    {
+      "page": "14",
+      "line": 345,
+      "v": "0.120 p6",
+      "date": "2023-03-25"
+    },
+    {
+      "page": "14",
+      "line": 282,
+      "v": "0.120 p7",
+      "date": "2023-03-31"
+    },
+    {
+      "page": "14",
+      "line": 234,
+      "v": "0.120 p8",
+      "date": "2023-04-04"
+    },
+    {
+      "page": "14",
+      "line": 111,
+      "v": "0.120 p9",
+      "date": "2023-04-07"
+    },
+    {
+      "page": "14",
+      "line": 94,
+      "v": "0.120 p10",
+      "date": "2023-04-08"
+    },
+    {
+      "page": "14",
+      "line": 1,
+      "v": "0.120 p11",
+      "date": "2023-04-11"
+    },
+    {
+      "page": "15",
+      "line": 1530,
+      "v": "0.120a",
+      "date": "2023-04-25"
+    },
+    {
+      "page": "15",
+      "line": 1447,
+      "v": "0.120a p1",
+      "date": "2023-04-29"
+    },
+    {
+      "page": "15",
+      "line": 1376,
+      "v": "0.120a p2",
+      "date": "2023-05-04"
+    },
+    {
+      "page": "15",
+      "line": 1331,
+      "v": "0.120b",
+      "date": "2023-05-07"
+    },
+    {
+      "page": "15",
+      "line": 1313,
+      "v": "0.120b p1",
+      "date": "2023-05-07"
+    },
+    {
+      "page": "15",
+      "line": 1308,
+      "v": "0.120b p2",
+      "date": "2023-05-07"
+    },
+    {
+      "page": "15",
+      "line": 1290,
+      "v": "0.120b p3",
+      "date": "2023-05-08"
+    },
+    {
+      "page": "15",
+      "line": 1168,
+      "v": "0.120b p4",
+      "date": "2023-05-14"
+    },
+    {
+      "page": "15",
+      "line": 1130,
+      "v": "0.120b p5",
+      "date": "2023-05-18"
+    },
+    {
+      "page": "15",
+      "line": 1045,
+      "v": "0.120c",
+      "date": "2023-05-19"
+    },
+    {
+      "page": "15",
+      "line": 1003,
+      "v": "0.120c p1",
+      "date": "2023-05-20"
+    },
+    {
+      "page": "15",
+      "line": 959,
+      "v": "0.120c p2",
+      "date": "2023-05-22"
+    },
+    {
+      "page": "15",
+      "line": 955,
+      "v": "0.120c p3",
+      "date": "2023-05-23"
+    },
+    {
+      "page": "15",
+      "line": 938,
+      "v": "0.120c p4",
+      "date": "2023-05-23"
+    },
+    {
+      "page": "15",
+      "line": 927,
+      "v": "0.120c p5",
+      "date": "2023-05-28"
+    },
+    {
+      "page": "15",
+      "line": 921,
+      "v": "0.120c p6",
+      "date": "2023-06-01"
+    },
+    {
+      "page": "15",
+      "line": 845,
+      "v": "0.120d",
+      "date": "2023-06-11"
+    },
+    {
+      "page": "15",
+      "line": 836,
+      "v": "0.120d p1",
+      "date": "2023-06-18"
+    },
+    {
+      "page": "15",
+      "line": 746,
+      "v": "0.120d p2",
+      "date": "2023-06-19"
+    },
+    {
+      "page": "15",
+      "line": 729,
+      "v": "0.120d p3",
+      "date": "2023-06-20"
+    },
+    {
+      "page": "15",
+      "line": 676,
+      "v": "0.120d p4",
+      "date": "2023-06-22"
+    },
+    {
+      "page": "15",
+      "line": 667,
+      "v": "0.120d p5",
+      "date": "2023-06-24"
+    },
+    {
+      "page": "15",
+      "line": 630,
+      "v": "0.120d p6",
+      "date": "2023-07-09"
+    },
+    {
+      "page": "15",
+      "line": 551,
+      "v": "0.120d p7",
+      "date": "2023-07-14"
+    },
+    {
+      "page": "15",
+      "line": 510,
+      "v": "0.120d p8",
+      "date": "2023-07-15"
+    },
+    {
+      "page": "15",
+      "line": 495,
+      "v": "0.120d p9",
+      "date": "2023-07-22"
+    },
+    {
+      "page": "15",
+      "line": 346,
+      "v": "0.120d p10",
+      "date": "2023-07-24"
+    },
+    {
+      "page": "15",
+      "line": 309,
+      "v": "0.120d p11",
+      "date": "2023-07-26"
+    },
+    {
+      "page": "15",
+      "line": 291,
+      "v": "0.120d p12",
+      "date": "2023-07-28"
+    },
+    {
+      "page": "15",
+      "line": 236,
+      "v": "0.120d p13",
+      "date": "2023-07-29"
+    },
+    {
+      "page": "15",
+      "line": 224,
+      "v": "0.120d p14",
+      "date": "2023-07-29"
+    },
+    {
+      "page": "15",
+      "line": 210,
+      "v": "0.120d p15",
+      "date": "2023-07-30"
+    },
+    {
+      "page": "15",
+      "line": 182,
+      "v": "0.120d p16",
+      "date": "2023-07-31"
+    },
+    {
+      "page": "15",
+      "line": 168,
+      "v": "0.120d p17",
+      "date": "2023-07-31"
+    },
+    {
+      "page": "15",
+      "line": 159,
+      "v": "0.120d p18",
+      "date": "2023-08-01"
+    },
+    {
+      "page": "15",
+      "line": 145,
+      "v": "0.120d p19",
+      "date": "2023-08-02"
+    },
+    {
+      "page": "15",
+      "line": 105,
+      "v": "0.120d p20",
+      "date": "2023-08-04"
+    },
+    {
+      "page": "15",
+      "line": 85,
+      "v": "0.120d p21",
+      "date": "2023-08-06"
+    },
+    {
+      "page": "15",
+      "line": 54,
+      "v": "0.120e",
+      "date": "2023-08-06"
+    },
+    {
+      "page": "15",
+      "line": 1,
+      "v": "0.120e p1",
+      "date": "2023-08-08"
+    },
+    {
+      "page": "16",
+      "line": 1255,
+      "v": "0.120f",
+      "date": "2023-08-13"
+    },
+    {
+      "page": "16",
+      "line": 1192,
+      "v": "0.120f p1",
+      "date": "2023-08-14"
+    },
+    {
+      "page": "16",
+      "line": 1168,
+      "v": "0.120f p2",
+      "date": "2023-08-14"
+    },
+    {
+      "page": "16",
+      "line": 1135,
+      "v": "0.120f p3",
+      "date": "2023-08-14"
+    },
+    {
+      "page": "16",
+      "line": 1101,
+      "v": "0.120f p4",
+      "date": "2023-08-19"
+    },
+    {
+      "page": "16",
+      "line": 1091,
+      "v": "0.120f p5",
+      "date": "2023-08-21"
+    },
+    {
+      "page": "16",
+      "line": 1066,
+      "v": "0.120f p6",
+      "date": "2023-08-23"
+    },
+    {
+      "page": "16",
+      "line": 972,
+      "v": "0.120g",
+      "date": "2023-08-25"
+    },
+    {
+      "page": "16",
+      "line": 948,
+      "v": "0.120g p1",
+      "date": "2023-08-26"
+    },
+    {
+      "page": "16",
+      "line": 925,
+      "v": "0.120g p2",
+      "date": "2023-08-27"
+    },
+    {
+      "page": "16",
+      "line": 869,
+      "v": "0.120g p3",
+      "date": "2023-08-27"
+    },
+    {
+      "page": "16",
+      "line": 835,
+      "v": "0.120g p4",
+      "date": "2023-09-02"
+    },
+    {
+      "page": "16",
+      "line": 726,
+      "v": "0.120h",
+      "date": "2023-09-07"
+    },
+    {
+      "page": "16",
+      "line": 698,
+      "v": "0.120h p1",
+      "date": "2023-09-14"
+    },
+    {
+      "page": "16",
+      "line": 635,
+      "v": "0.120i",
+      "date": "2023-09-16"
+    },
+    {
+      "page": "16",
+      "line": 623,
+      "v": "0.121",
+      "date": "2023-09-18"
+    },
+    {
+      "page": "16",
+      "line": 568,
+      "v": "0.121 p1",
+      "date": "2023-09-18"
+    },
+    {
+      "page": "16",
+      "line": 471,
+      "v": "0.121a",
+      "date": "2023-09-20"
+    },
+    {
+      "page": "16",
+      "line": 441,
+      "v": "0.121a p1",
+      "date": "2023-09-26"
+    },
+    {
+      "page": "16",
+      "line": 355,
+      "v": "0.121b",
+      "date": "2023-10-01"
+    },
+    {
+      "page": "16",
+      "line": 275,
+      "v": "0.121b p1",
+      "date": "2023-10-02"
+    },
+    {
+      "page": "16",
+      "line": 255,
+      "v": "0.121b p2",
+      "date": "2023-10-08"
+    },
+    {
+      "page": "16",
+      "line": 211,
+      "v": "0.121c",
+      "date": "2023-10-12"
+    },
+    {
+      "page": "16",
+      "line": 111,
+      "v": "0.121c p1",
+      "date": "2023-10-13"
+    },
+    {
+      "page": "16",
+      "line": 89,
+      "v": "0.121c p2",
+      "date": "2023-10-14"
+    },
+    {
+      "page": "16",
+      "line": 85,
+      "v": "0.121c p3",
+      "date": "2023-10-16"
+    },
+    {
+      "page": "16",
+      "line": 1,
+      "v": "0.121c p4",
+      "date": "2023-10-20"
+    },
+    {
+      "page": "17",
+      "line": 1412,
+      "v": "0.121c p5",
+      "date": "2023-10-27"
+    },
+    {
+      "page": "17",
+      "line": 1336,
+      "v": "0.121c p6",
+      "date": "2023-10-30"
+    },
+    {
+      "page": "17",
+      "line": 1313,
+      "v": "0.121c p7",
+      "date": "2023"
+    },
+    {
+      "page": "17",
+      "line": 1246,
+      "v": "0.121c p8",
+      "date": "2023-11-08"
+    },
+    {
+      "page": "17",
+      "line": 1043,
+      "v": "0.121d",
+      "date": "2023-11-16"
+    },
+    {
+      "page": "17",
+      "line": 1036,
+      "v": "0.121d p1",
+      "date": "2023-11-16"
+    },
+    {
+      "page": "17",
+      "line": 1005,
+      "v": "0.121d p2",
+      "date": "2023-11-17"
+    },
+    {
+      "page": "17",
+      "line": 977,
+      "v": "0.121d p3",
+      "date": "2023-11-18"
+    },
+    {
+      "page": "17",
+      "line": 898,
+      "v": "0.121e",
+      "date": "2023-11-21"
+    },
+    {
+      "page": "17",
+      "line": 877,
+      "v": "0.121f",
+      "date": "2023-11-23"
+    },
+    {
+      "page": "17",
+      "line": 841,
+      "v": "0.121f p1",
+      "date": "2023-11-23"
+    },
+    {
+      "page": "17",
+      "line": 817,
+      "v": "0.121f p2",
+      "date": "2023-11-25"
+    },
+    {
+      "page": "17",
+      "line": 685,
+      "v": "0.121f p3",
+      "date": "2023-11-30"
+    },
+    {
+      "page": "17",
+      "line": 630,
+      "v": "0.121g",
+      "date": "2023-12-02"
+    },
+    {
+      "page": "17",
+      "line": 620,
+      "v": "0.121g p1",
+      "date": "2023-12-02"
+    },
+    {
+      "page": "17",
+      "line": 601,
+      "v": "0.121g p2",
+      "date": "2023-12-03"
+    },
+    {
+      "page": "17",
+      "line": 565,
+      "v": "0.121h",
+      "date": "2023-12-04"
+    },
+    {
+      "page": "17",
+      "line": 500,
+      "v": "0.121h p1",
+      "date": "2023-12-14"
+    },
+    {
+      "page": "17",
+      "line": 444,
+      "v": "0.121h p2",
+      "date": "2023-12-16"
+    },
+    {
+      "page": "17",
+      "line": 311,
+      "v": "0.121i",
+      "date": "2023-12-25"
+    },
+    {
+      "page": "17",
+      "line": 280,
+      "v": "0.122",
+      "date": "2023-12-27"
+    },
+    {
+      "page": "17",
+      "line": 216,
+      "v": "0.122 p1",
+      "date": "2023-12-30"
+    },
+    {
+      "page": "17",
+      "line": 190,
+      "v": "0.122 p2",
+      "date": "2023-12-31"
+    },
+    {
+      "page": "17",
+      "line": 182,
+      "v": "0.122a",
+      "date": "2024-01-08"
+    },
+    {
+      "page": "17",
+      "line": 95,
+      "v": "0.122a p1",
+      "date": "2024-01-11"
+    },
+    {
+      "page": "17",
+      "line": 81,
+      "v": "0.122a p2",
+      "date": "2024-01-13"
+    },
+    {
+      "page": "17",
+      "line": 1,
+      "v": "0.122a p3",
+      "date": "2024-01-17"
+    },
+    {
+      "page": "18",
+      "line": 1347,
+      "v": "0.122b",
+      "date": "2024-01-20"
+    },
+    {
+      "page": "18",
+      "line": 1168,
+      "v": "0.122c",
+      "date": "2024-01-27"
+    },
+    {
+      "page": "18",
+      "line": 1148,
+      "v": "0.122c p1",
+      "date": "2024-01-28"
+    },
+    {
+      "page": "18",
+      "line": 1007,
+      "v": "0.122d",
+      "date": "2024-02-06"
+    },
+    {
+      "page": "18",
+      "line": 927,
+      "v": "0.122d p1",
+      "date": "2024-02-06"
+    },
+    {
+      "page": "18",
+      "line": 895,
+      "v": "0.122d p2",
+      "date": "2024-02-07"
+    },
+    {
+      "page": "18",
+      "line": 813,
+      "v": "0.122d p3",
+      "date": "2024-02-07"
+    },
+    {
+      "page": "18",
+      "line": 699,
+      "v": "0.122e",
+      "date": "2024-02-11"
+    },
+    {
+      "page": "18",
+      "line": 684,
+      "v": "0.122e p1",
+      "date": "2024-02-12"
+    },
+    {
+      "page": "18",
+      "line": 636,
+      "v": "0.122e p2",
+      "date": "2024-02-14"
+    },
+    {
+      "page": "18",
+      "line": 534,
+      "v": "0.122f",
+      "date": "2024-02-19"
+    },
+    {
+      "page": "18",
+      "line": 458,
+      "v": "0.122f p1",
+      "date": "2024-02-24"
+    },
+    {
+      "page": "18",
+      "line": 397,
+      "v": "0.122f p2",
+      "date": "2024-02-24"
+    },
+    {
+      "page": "18",
+      "line": 189,
+      "v": "0.122g",
+      "date": "2024-02-25"
+    },
+    {
+      "page": "18",
+      "line": 169,
+      "v": "0.122g p1",
+      "date": "2024-02-29"
+    },
+    {
+      "page": "18",
+      "line": 124,
+      "v": "0.122g p2",
+      "date": "2024-03-01"
+    },
+    {
+      "page": "18",
+      "line": 98,
+      "v": "0.122g p3",
+      "date": "2024-03-03"
+    },
+    {
+      "page": "18",
+      "line": 24,
+      "v": "0.122g p4",
+      "date": "2024-03-03"
+    },
+    {
+      "page": "18",
+      "line": 1,
+      "v": "0.122g p5",
+      "date": "2024-03-05"
+    },
+    {
+      "page": "19",
+      "line": 1460,
+      "v": "0.122h",
+      "date": "2024-03-09"
+    },
+    {
+      "page": "19",
+      "line": 1415,
+      "v": "0.122h p1",
+      "date": "2024-03-10"
+    },
+    {
+      "page": "19",
+      "line": 1362,
+      "v": "0.122h p2",
+      "date": "2024-03-11"
+    },
+    {
+      "page": "19",
+      "line": 1304,
+      "v": "0.122i",
+      "date": "2024-03-13"
+    },
+    {
+      "page": "19",
+      "line": 1260,
+      "v": "0.122i p1",
+      "date": "2024-03-13"
+    },
+    {
+      "page": "19",
+      "line": 1253,
+      "v": "0.122i p2",
+      "date": "2024-03-13"
+    },
+    {
+      "page": "19",
+      "line": 1244,
+      "v": "0.122i p3",
+      "date": "2024-03-14"
+    },
+    {
+      "page": "19",
+      "line": 1114,
+      "v": "0.123",
+      "date": "2024-03-18"
+    },
+    {
+      "page": "19",
+      "line": 1098,
+      "v": "0.123 p1",
+      "date": "2024-03-19"
+    },
+    {
+      "page": "19",
+      "line": 1055,
+      "v": "0.123a",
+      "date": "2024-03-20"
+    },
+    {
+      "page": "19",
+      "line": 997,
+      "v": "0.123a p1",
+      "date": "2024-03-23"
+    },
+    {
+      "page": "19",
+      "line": 926,
+      "v": "0.123a p2",
+      "date": "2024-03-24"
+    },
+    {
+      "page": "19",
+      "line": 887,
+      "v": "0.123a p3",
+      "date": "2024-03-24"
+    },
+    {
+      "page": "19",
+      "line": 634,
+      "v": "0.123b",
+      "date": "2024-04-03"
+    },
+    {
+      "page": "19",
+      "line": 617,
+      "v": "0.123b p1",
+      "date": "2024-04-03"
+    },
+    {
+      "page": "19",
+      "line": 592,
+      "v": "0.123b p2",
+      "date": "2024-04-08"
+    },
+    {
+      "page": "19",
+      "line": 480,
+      "v": "0.123b p3",
+      "date": "2024-04-13"
+    },
+    {
+      "page": "19",
+      "line": 416,
+      "v": "0.123b p4",
+      "date": "2024-04-16"
+    },
+    {
+      "page": "19",
+      "line": 339,
+      "v": "0.123b p5",
+      "date": "2024-04-21"
+    },
+    {
+      "page": "19",
+      "line": 324,
+      "v": "0.123b p6",
+      "date": "2024-04-22"
+    },
+    {
+      "page": "19",
+      "line": 317,
+      "v": "0.123b p7",
+      "date": "2024"
+    },
+    {
+      "page": "19",
+      "line": 249,
+      "v": "0.123b p8",
+      "date": "2024"
+    },
+    {
+      "page": "19",
+      "line": 100,
+      "v": "0.123b p9",
+      "date": "2024-04-29"
+    },
+    {
+      "page": "19",
+      "line": 72,
+      "v": "0.123b p10",
+      "date": "2024-05-05"
+    },
+    {
+      "page": "19",
+      "line": 64,
+      "v": "0.123b p11",
+      "date": "2024-05-06"
+    },
+    {
+      "page": "19",
+      "line": 1,
+      "v": "0.123b p12",
+      "date": "2024-05-06"
+    },
+    {
+      "page": "20",
+      "line": 1066,
+      "v": "0.123c",
+      "date": "2024-05-08"
+    },
+    {
+      "page": "20",
+      "line": 1061,
+      "v": "0.123c p1",
+      "date": "2024-05-09"
+    },
+    {
+      "page": "20",
+      "line": 948,
+      "v": "0.123c p2",
+      "date": "2024-05-13"
+    },
+    {
+      "page": "20",
+      "line": 886,
+      "v": "0.123c p3",
+      "date": "2024-05-18"
+    },
+    {
+      "page": "20",
+      "line": 836,
+      "v": "0.123c p4",
+      "date": "2024-05-18"
+    },
+    {
+      "page": "20",
+      "line": 804,
+      "v": "0.123c p5",
+      "date": "2024-05-18"
+    },
+    {
+      "page": "20",
+      "line": 567,
+      "v": "0.123d",
+      "date": "2024-05-22"
+    },
+    {
+      "page": "20",
+      "line": 1,
+      "v": "0.123e",
+      "date": "2024-05-26"
+    },
+    {
+      "page": "21",
+      "line": 1469,
+      "v": "0.123e p1",
+      "date": "2024-05-26"
+    },
+    {
+      "page": "21",
+      "line": 1339,
+      "v": "0.123e p2",
+      "date": "2024-05-31"
+    },
+    {
+      "page": "21",
+      "line": 1073,
+      "v": "0.123e p3",
+      "date": "2024-06-05"
+    },
+    {
+      "page": "21",
+      "line": 1025,
+      "v": "0.123f",
+      "date": "2024-06-11"
+    },
+    {
+      "page": "21",
+      "line": 990,
+      "v": "0.123g",
+      "date": "2024-06-12"
+    },
+    {
+      "page": "21",
+      "line": 952,
+      "v": "0.123g p1",
+      "date": "2024-06-14"
+    },
+    {
+      "page": "21",
+      "line": 934,
+      "v": "0.123g p2",
+      "date": "2024-06-15"
+    },
+    {
+      "page": "21",
+      "line": 893,
+      "v": "0.123g p3",
+      "date": "2024-06-15"
+    },
+    {
+      "page": "21",
+      "line": 880,
+      "v": "0.123g p4",
+      "date": "2024-06-17"
+    },
+    {
+      "page": "21",
+      "line": 804,
+      "v": "0.123g p5",
+      "date": "2024-06-18"
+    },
+    {
+      "page": "21",
+      "line": 623,
+      "v": "0.123h",
+      "date": "2024-06-23"
+    },
+    {
+      "page": "21",
+      "line": 558,
+      "v": "0.123i",
+      "date": "2024-06-24"
+    },
+    {
+      "page": "21",
+      "line": 464,
+      "v": "0.124",
+      "date": "2024-06-28"
+    },
+    {
+      "page": "21",
+      "line": 325,
+      "v": "0.124a",
+      "date": "2024-07-02"
+    },
+    {
+      "page": "21",
+      "line": 295,
+      "v": "0.124a p1",
+      "date": "2024-07-04"
+    },
+    {
+      "page": "21",
+      "line": 208,
+      "v": "0.124b",
+      "date": "2024-07-05"
+    },
+    {
+      "page": "21",
+      "line": 176,
+      "v": "0.124c",
+      "date": "2024-07-11"
+    },
+    {
+      "page": "21",
+      "line": 32,
+      "v": "0.124c p1",
+      "date": "2024-07-14"
+    },
+    {
+      "page": "21",
+      "line": 9,
+      "v": "0.124c p2",
+      "date": "2024-07-15"
+    },
+    {
+      "page": "21",
+      "line": 1,
+      "v": "0.124c p2",
+      "date": "2024-07-15"
+    },
+    {
+      "page": "22",
+      "line": 980,
+      "v": "0.124d",
+      "date": "2024-07-20"
+    },
+    {
+      "page": "22",
+      "line": 942,
+      "v": "0.124e",
+      "date": "2024-07-24"
+    },
+    {
+      "page": "22",
+      "line": 830,
+      "v": "0.124f",
+      "date": "2024-07-27"
+    },
+    {
+      "page": "22",
+      "line": 818,
+      "v": "0.124f p1",
+      "date": "2024-07-27"
+    },
+    {
+      "page": "22",
+      "line": 681,
+      "v": "0.124f p2",
+      "date": "2024-07-29"
+    },
+    {
+      "page": "22",
+      "line": 610,
+      "v": "0.124f p3",
+      "date": "2024-08-03"
+    },
+    {
+      "page": "22",
+      "line": 505,
+      "v": "0.124g",
+      "date": "2024-08-08"
+    },
+    {
+      "page": "22",
+      "line": 434,
+      "v": "0.124g p1",
+      "date": "2024-08-10"
+    },
+    {
+      "page": "22",
+      "line": 429,
+      "v": "0.124g p2",
+      "date": "2024-08-19"
+    },
+    {
+      "page": "22",
+      "line": 379,
+      "v": "0.124h",
+      "date": "2024-08-20"
+    },
+    {
+      "page": "22",
+      "line": 351,
+      "v": "0.124h p1",
+      "date": "2024-08-23"
+    },
+    {
+      "page": "22",
+      "line": 287,
+      "v": "0.124h p2",
+      "date": "2024-08-30"
+    },
+    {
+      "page": "22",
+      "line": 238,
+      "v": "0.124h p3",
+      "date": "2024-09-01"
+    },
+    {
+      "page": "22",
+      "line": 1,
+      "v": "0.124i",
+      "date": "2024-09-06"
+    },
+    {
+      "page": "23",
+      "line": 1311,
+      "v": "0.125",
+      "date": "2024-09-08"
+    },
+    {
+      "page": "23",
+      "line": 1257,
+      "v": "0.125 p1",
+      "date": "2024-09-09"
+    },
+    {
+      "page": "23",
+      "line": 1233,
+      "v": "0.125 p2",
+      "date": "2024-09-09"
+    },
+    {
+      "page": "23",
+      "line": 1201,
+      "v": "0.125 p3",
+      "date": "2024-09-14"
+    },
+    {
+      "page": "23",
+      "line": 1183,
+      "v": "0.125 p4",
+      "date": "2024-09-15"
+    },
+    {
+      "page": "23",
+      "line": 1104,
+      "v": "0.125 p5",
+      "date": "2024-09-18"
+    },
+    {
+      "page": "23",
+      "line": 1093,
+      "v": "0.125 p6",
+      "date": "2024-09-19"
+    },
+    {
+      "page": "23",
+      "line": 1074,
+      "v": "0.125 p7",
+      "date": "2024-09-20"
+    },
+    {
+      "page": "23",
+      "line": 1010,
+      "v": "0.125 p8",
+      "date": "2024-09-21"
+    },
+    {
+      "page": "23",
+      "line": 974,
+      "v": "0.125a",
+      "date": "2024-09-25"
+    },
+    {
+      "page": "23",
+      "line": 883,
+      "v": "0.125a p1",
+      "date": "2024-09-25"
+    },
+    {
+      "page": "23",
+      "line": 719,
+      "v": "0.125b",
+      "date": "2024-10-01"
+    },
+    {
+      "page": "23",
+      "line": 705,
+      "v": "0.125c",
+      "date": "2024-10-02"
+    },
+    {
+      "page": "23",
+      "line": 668,
+      "v": "0.125c p1",
+      "date": "2024-10-06"
+    },
+    {
+      "page": "23",
+      "line": 535,
+      "v": "0.125c p2",
+      "date": "2024-10-08"
+    },
+    {
+      "page": "23",
+      "line": 513,
+      "v": "0.125c p3",
+      "date": "2024-10-11"
+    },
+    {
+      "page": "23",
+      "line": 456,
+      "v": "0.125d",
+      "date": "2024-10-13"
+    },
+    {
+      "page": "23",
+      "line": 446,
+      "v": "0.125d p1",
+      "date": "2024-10-13"
+    },
+    {
+      "page": "23",
+      "line": 376,
+      "v": "0.125e",
+      "date": "2024-10-14"
+    },
+    {
+      "page": "23",
+      "line": 335,
+      "v": "0.125e p1",
+      "date": "2024-10-14"
+    },
+    {
+      "page": "23",
+      "line": 328,
+      "v": "0.125e p2",
+      "date": "2024-10-15"
+    },
+    {
+      "page": "23",
+      "line": 284,
+      "v": "0.125e p3",
+      "date": "2024-10-16"
+    },
+    {
+      "page": "23",
+      "line": 218,
+      "v": "0.125f",
+      "date": "2024-10-20"
+    },
+    {
+      "page": "23",
+      "line": 87,
+      "v": "0.125f p1",
+      "date": "2024-10-24"
+    },
+    {
+      "page": "23",
+      "line": 77,
+      "v": "0.125f p2",
+      "date": "2024-10-24"
+    },
+    {
+      "page": "23",
+      "line": 38,
+      "v": "0.125f p3",
+      "date": "2024-10-27"
+    },
+    {
+      "page": "23",
+      "line": 1,
+      "v": "0.125f p4",
+      "date": "2024-10-27"
+    },
+    {
+      "page": "24",
+      "line": 1471,
+      "v": "0.125f p5",
+      "date": "2024-11-03"
+    },
+    {
+      "page": "24",
+      "line": 1414,
+      "v": "0.125f p6",
+      "date": "2024-11-08"
+    },
+    {
+      "page": "24",
+      "line": 1373,
+      "v": "0.125f p7",
+      "date": "2024-11-11"
+    },
+    {
+      "page": "24",
+      "line": 1245,
+      "v": "0.125g",
+      "date": "2024-11-16"
+    },
+    {
+      "page": "24",
+      "line": 1204,
+      "v": "0.125g p1",
+      "date": "2024-11-17"
+    },
+    {
+      "page": "24",
+      "line": 1200,
+      "v": "0.125g p2",
+      "date": "2024-11-17"
+    },
+    {
+      "page": "24",
+      "line": 1119,
+      "v": "0.125g p3",
+      "date": "2024-11-20"
+    },
+    {
+      "page": "24",
+      "line": 1110,
+      "v": "0.125g p4",
+      "date": "2024-11-20"
+    },
+    {
+      "page": "24",
+      "line": 1067,
+      "v": "0.125g p5",
+      "date": "2024-11-25"
+    },
+    {
+      "page": "24",
+      "line": 936,
+      "v": "0.125h",
+      "date": "2024-12-06"
+    },
+    {
+      "page": "24",
+      "line": 885,
+      "v": "0.125h p1",
+      "date": "2024-12-09"
+    },
+    {
+      "page": "24",
+      "line": 848,
+      "v": "0.125I",
+      "date": "2024-12-10"
+    },
+    {
+      "page": "24",
+      "line": 840,
+      "v": "0.125I p1",
+      "date": "2024-12-11"
+    },
+    {
+      "page": "24",
+      "line": 782,
+      "v": "0.125i p2",
+      "date": "2024-12-15"
+    },
+    {
+      "page": "24",
+      "line": 754,
+      "v": "0.125I p3",
+      "date": "2024-12-17"
+    },
+    {
+      "page": "24",
+      "line": 494,
+      "v": "0.125I p4",
+      "date": "2024-12-19"
+    },
+    {
+      "page": "24",
+      "line": 271,
+      "v": "0.126",
+      "date": "2024-12-25"
+    },
+    {
+      "page": "24",
+      "line": 248,
+      "v": "0.126 p1",
+      "date": "2024-12-26"
+    },
+    {
+      "page": "24",
+      "line": 145,
+      "v": "0.126a",
+      "date": "2024-12-27"
+    },
+    {
+      "page": "24",
+      "line": 54,
+      "v": "0.126b",
+      "date": "2024-12-28"
+    },
+    {
+      "page": "24",
+      "line": 1,
+      "v": "0.126b p1",
+      "date": "2024-12-30"
+    },
+    {
+      "page": "25",
+      "line": 1499,
+      "v": "0.126b p2",
+      "date": "2025-01-01"
+    },
+    {
+      "page": "25",
+      "line": 1470,
+      "v": "0.126b p3",
+      "date": "2025-01-01"
+    },
+    {
+      "page": "25",
+      "line": 1449,
+      "v": "0.126c",
+      "date": "2025-01-01"
+    },
+    {
+      "page": "25",
+      "line": 1344,
+      "v": "0.126c p1",
+      "date": "2025-01-05"
+    },
+    {
+      "page": "25",
+      "line": 1287,
+      "v": "0.126c p2",
+      "date": "2025-01-06"
+    },
+    {
+      "page": "25",
+      "line": 1210,
+      "v": "0.126c p3",
+      "date": "2025"
+    },
+    {
+      "page": "25",
+      "line": 1174,
+      "v": "0.126c p4",
+      "date": "2025"
+    },
+    {
+      "page": "25",
+      "line": 1128,
+      "v": "0.126d",
+      "date": "2025-01-10"
+    },
+    {
+      "page": "25",
+      "line": 870,
+      "v": "0.126e",
+      "date": "2025-01-15"
+    },
+    {
+      "page": "25",
+      "line": 863,
+      "v": "0.126e p1",
+      "date": "2025-01-15"
+    },
+    {
+      "page": "25",
+      "line": 758,
+      "v": "0.126e p2",
+      "date": "2025-01-22"
+    },
+    {
+      "page": "25",
+      "line": 745,
+      "v": "0.126f",
+      "date": "2025-02-02"
+    },
+    {
+      "page": "25",
+      "line": 564,
+      "v": "0.126f p1",
+      "date": "2025"
+    },
+    {
+      "page": "25",
+      "line": 475,
+      "v": "0.126g",
+      "date": "2025-02-07"
+    },
+    {
+      "page": "25",
+      "line": 429,
+      "v": "0.126h",
+      "date": "2025"
+    },
+    {
+      "page": "25",
+      "line": 376,
+      "v": "0.126h p1",
+      "date": "2025-02-11"
+    },
+    {
+      "page": "25",
+      "line": 365,
+      "v": "0.126f p2",
+      "date": "2025-02-12"
+    },
+    {
+      "page": "25",
+      "line": 169,
+      "v": "0.126h p3",
+      "date": "2025-02-23"
+    },
+    {
+      "page": "25",
+      "line": 132,
+      "v": "0.126h p4",
+      "date": "2025-02-25"
+    },
+    {
+      "page": "25",
+      "line": 93,
+      "v": "0.126i",
+      "date": "2025-03-01"
+    },
+    {
+      "page": "25",
+      "line": 1,
+      "v": "0.127",
+      "date": "2025-03-08"
+    },
+    {
+      "page": "26",
+      "line": 1469,
+      "v": "0.127 p1",
+      "date": "2025-03-09"
+    },
+    {
+      "page": "26",
+      "line": 1462,
+      "v": "0.127 p2",
+      "date": "2025-03-12"
+    },
+    {
+      "page": "26",
+      "line": 1454,
+      "v": "0.127 p3",
+      "date": "2025-03-14"
+    },
+    {
+      "page": "26",
+      "line": 934,
+      "v": "0.127a",
+      "date": "2025-03-25"
+    },
+    {
+      "page": "26",
+      "line": 925,
+      "v": "0.127a p1",
+      "date": "2025-03-25"
+    },
+    {
+      "page": "26",
+      "line": 913,
+      "v": "0.127b",
+      "date": "2025-03-25"
+    },
+    {
+      "page": "26",
+      "line": 877,
+      "v": "0.127b p1",
+      "date": "2025-03-28"
+    },
+    {
+      "page": "26",
+      "line": 551,
+      "v": "0.127c",
+      "date": "2025-04-05"
+    },
+    {
+      "page": "26",
+      "line": 470,
+      "v": "0.127d",
+      "date": "2025-04-06"
+    },
+    {
+      "page": "26",
+      "line": 459,
+      "v": "0.127d p1",
+      "date": "2025-04-13"
+    },
+    {
+      "page": "26",
+      "line": 407,
+      "v": "0.127d p2",
+      "date": "2025-04-15"
+    },
+    {
+      "page": "26",
+      "line": 336,
+      "v": "0.127e",
+      "date": "2025-04-20"
+    },
+    {
+      "page": "26",
+      "line": 259,
+      "v": "0.127e p1",
+      "date": "2025-04-20"
+    },
+    {
+      "page": "26",
+      "line": 164,
+      "v": "0.127e p2",
+      "date": "2025-04-20"
+    },
+    {
+      "page": "26",
+      "line": 144,
+      "v": "0.127e p3",
+      "date": "2025-04-21"
+    },
+    {
+      "page": "26",
+      "line": 114,
+      "v": "0.127e p4",
+      "date": "2025-04-23"
+    },
+    {
+      "page": "26",
+      "line": 1,
+      "v": "0.127e p5",
+      "date": "2025-04-30"
+    },
+    {
+      "page": "27",
+      "line": 1425,
+      "v": "0.127f",
+      "date": "2025-05-03"
+    },
+    {
+      "page": "27",
+      "line": 1357,
+      "v": "0.127f p1",
+      "date": "2025-05-06"
+    },
+    {
+      "page": "27",
+      "line": 1347,
+      "v": "0.127f p2",
+      "date": "2025-05-06"
+    },
+    {
+      "page": "27",
+      "line": 1302,
+      "v": "0.127f p3",
+      "date": "2025-05-07"
+    },
+    {
+      "page": "27",
+      "line": 1296,
+      "v": "0.127f p4",
+      "date": "2025-05-07"
+    },
+    {
+      "page": "27",
+      "line": 1289,
+      "v": "0.127f p5",
+      "date": "2025-05-10"
+    },
+    {
+      "page": "27",
+      "line": 1202,
+      "v": "0.127f p6",
+      "date": "2025-05-14"
+    },
+    {
+      "page": "27",
+      "line": 1063,
+      "v": "0.127f p7",
+      "date": "2025-05-16"
+    },
+    {
+      "page": "27",
+      "line": 1038,
+      "v": "0.127f p8",
+      "date": "2025-05-16"
+    },
+    {
+      "page": "27",
+      "line": 998,
+      "v": "0.127f p9",
+      "date": "2025-05-17"
+    },
+    {
+      "page": "27",
+      "line": 975,
+      "v": "0.127f p10",
+      "date": "2025-05-17"
+    },
+    {
+      "page": "27",
+      "line": 944,
+      "v": "0.127g",
+      "date": "2025-05-22"
+    },
+    {
+      "page": "27",
+      "line": 874,
+      "v": "0.127g p1",
+      "date": "2025-05-24"
+    },
+    {
+      "page": "27",
+      "line": 823,
+      "v": "0.127g p2",
+      "date": "2025-05-28"
+    },
+    {
+      "page": "27",
+      "line": 707,
+      "v": "0.127g p3",
+      "date": "2025-05-31"
+    },
+    {
+      "page": "27",
+      "line": 682,
+      "v": "0.127g p3",
+      "date": "2025-06-04"
+    },
+    {
+      "page": "27",
+      "line": 606,
+      "v": "0.127h",
+      "date": "2025-06-04"
+    },
+    {
+      "page": "27",
+      "line": 533,
+      "v": "0.127h p1",
+      "date": "2025-06-06"
+    },
+    {
+      "page": "27",
+      "line": 467,
+      "v": "0.127h p2",
+      "date": "2025-06-08"
+    },
+    {
+      "page": "27",
+      "line": 440,
+      "v": "0.127h p3",
+      "date": "2025-06-09"
+    },
+    {
+      "page": "27",
+      "line": 218,
+      "v": "0.127h p4",
+      "date": "2025-06-21"
+    },
+    {
+      "page": "27",
+      "line": 159,
+      "v": "0.127i",
+      "date": "2025-06-22"
+    },
+    {
+      "page": "27",
+      "line": 146,
+      "v": "0.127i p1",
+      "date": "2025-06-30"
+    },
+    {
+      "page": "27",
+      "line": 37,
+      "v": "0.127i p2",
+      "date": "2025-07-04"
+    },
+    {
+      "page": "27",
+      "line": 1,
+      "v": "0.127i p3",
+      "date": "2025-07-05"
+    },
+    {
+      "page": "28",
+      "line": 1396,
+      "v": "0.127i p4",
+      "date": "2025-07-10"
+    },
+    {
+      "page": "28",
+      "line": 1345,
+      "v": "0.127i p5",
+      "date": "2025-07-10"
+    },
+    {
+      "page": "28",
+      "line": 1151,
+      "v": "0.127i p6",
+      "date": "2025-07-19"
+    },
+    {
+      "page": "28",
+      "line": 1110,
+      "v": "0.127i p7",
+      "date": "2025-07-19"
+    },
+    {
+      "page": "28",
+      "line": 1074,
+      "v": "0.127i p8",
+      "date": "2025-07-24"
+    },
+    {
+      "page": "28",
+      "line": 1025,
+      "v": "0.127i p9",
+      "date": "2025-07-26"
+    },
+    {
+      "page": "28",
+      "line": 875,
+      "v": "0.127i p10",
+      "date": "2025-07-26"
+    },
+    {
+      "page": "28",
+      "line": 834,
+      "v": "0.127i p11",
+      "date": "2025-07-28"
+    },
+    {
+      "page": "28",
+      "line": 746,
+      "v": "0.127i p12",
+      "date": "2025-07-29"
+    },
+    {
+      "page": "28",
+      "line": 721,
+      "v": "0.128",
+      "date": "2025-08-02"
+    },
+    {
+      "page": "28",
+      "line": 656,
+      "v": "0.128 p1",
+      "date": "2025-08-02"
+    },
+    {
+      "page": "28",
+      "line": 650,
+      "v": "0.128 p2",
+      "date": "2025-08-02"
+    },
+    {
+      "page": "28",
+      "line": 520,
+      "v": "0.128a",
+      "date": "2025-08-09"
+    },
+    {
+      "page": "28",
+      "line": 501,
+      "v": "0.128a p1",
+      "date": "2025-08-09"
+    },
+    {
+      "page": "28",
+      "line": 484,
+      "v": "0.128b",
+      "date": "2025-08-09"
+    },
+    {
+      "page": "28",
+      "line": 450,
+      "v": "0.128b p1",
+      "date": "2025-08-10"
+    },
+    {
+      "page": "28",
+      "line": 286,
+      "v": "0.128b p2",
+      "date": "2025-08-15"
+    },
+    {
+      "page": "28",
+      "line": 163,
+      "v": "0.128c",
+      "date": "2025-08-19"
+    },
+    {
+      "page": "28",
+      "line": 121,
+      "v": "0.128c p1",
+      "date": "2025-08-23"
+    },
+    {
+      "page": "28",
+      "line": 109,
+      "v": "0.128d",
+      "date": "2025-09-02"
+    },
+    {
+      "page": "28",
+      "line": 68,
+      "v": "0.128d p1",
+      "date": "2025-09-05"
+    },
+    {
+      "page": "28",
+      "line": 1,
+      "v": "0.128d p2",
+      "date": "2025-09-08"
+    },
+    {
+      "page": "29",
+      "line": 1239,
+      "v": "0.128d p3",
+      "date": "2025-09-11"
+    },
+    {
+      "page": "29",
+      "line": 1182,
+      "v": "0.128d p4",
+      "date": "2025-09-14"
+    },
+    {
+      "page": "29",
+      "line": 1132,
+      "v": "0.128d p5",
+      "date": "2025-09-15"
+    },
+    {
+      "page": "29",
+      "line": 1078,
+      "v": "0.128e",
+      "date": "2025-09-27"
+    },
+    {
+      "page": "29",
+      "line": 1068,
+      "v": "0.128e p1",
+      "date": "2025-09-27"
+    },
+    {
+      "page": "29",
+      "line": 1045,
+      "v": "0.128e p2",
+      "date": "2025-10-01"
+    },
+    {
+      "page": "29",
+      "line": 777,
+      "v": "0.128e p3",
+      "date": "2025-10-06"
+    },
+    {
+      "page": "29",
+      "line": 718,
+      "v": "0.128e p4",
+      "date": "2025-10-09"
+    },
+    {
+      "page": "29",
+      "line": 670,
+      "v": "0.128e p5",
+      "date": "2025-10-10"
+    },
+    {
+      "page": "29",
+      "line": 588,
+      "v": "0.128f",
+      "date": "2025-10-12"
+    },
+    {
+      "page": "29",
+      "line": 366,
+      "v": "0.128g",
+      "date": "2025-10-22"
+    },
+    {
+      "page": "29",
+      "line": 188,
+      "v": "0.128g p1",
+      "date": "2025-10-26"
+    },
+    {
+      "page": "29",
+      "line": 170,
+      "v": "0.128g p2",
+      "date": "2025-10-28"
+    },
+    {
+      "page": "29",
+      "line": 83,
+      "v": "0.128g p3",
+      "date": "2025-10-31"
+    },
+    {
+      "page": "29",
+      "line": 73,
+      "v": "0.128g p4",
+      "date": "2025-11-10"
+    },
+    {
+      "page": "29",
+      "line": 1,
+      "v": "0.128g p5",
+      "date": "2025-11-15"
+    },
+    {
+      "page": "30",
+      "line": 1522,
+      "v": "0.128h",
+      "date": "2025-12-13"
+    },
+    {
+      "page": "30",
+      "line": 1514,
+      "v": "0.128h p1",
+      "date": "2025-12-14"
+    },
+    {
+      "page": "30",
+      "line": 1474,
+      "v": "0.128h p2",
+      "date": "2025-12-16"
+    },
+    {
+      "page": "30",
+      "line": 1455,
+      "v": "0.128h p3",
+      "date": "2025-12-19"
+    },
+    {
+      "page": "30",
+      "line": 1447,
+      "v": "0.128h p4",
+      "date": "2025-12-29"
+    },
+    {
+      "page": "30",
+      "line": 1424,
+      "v": "0.128h p5",
+      "date": "2025-12-31"
+    },
+    {
+      "page": "30",
+      "line": 1415,
+      "v": "0.128h p6",
+      "date": "2026-01-01"
+    },
+    {
+      "page": "30",
+      "line": 1339,
+      "v": "0.128i",
+      "date": "2026-01-11"
+    },
+    {
+      "page": "30",
+      "line": 1155,
+      "v": "0.128i p1",
+      "date": "2026-01-13"
+    },
+    {
+      "page": "30",
+      "line": 975,
+      "v": "0.128i p2",
+      "date": "2026-01-17"
+    },
+    {
+      "page": "30",
+      "line": 937,
+      "v": "0.128i p3",
+      "date": "2026-01-18"
+    },
+    {
+      "page": "30",
+      "line": 921,
+      "v": "0.128i p4",
+      "date": "2026-01-18"
+    },
+    {
+      "page": "30",
+      "line": 898,
+      "v": "0.128i p5",
+      "date": "2026-01-24"
+    },
+    {
+      "page": "30",
+      "line": 860,
+      "v": "0.128i p6",
+      "date": "2026-02-01"
+    },
+    {
+      "page": "30",
+      "line": 852,
+      "v": "0.128i p7",
+      "date": "2026-02-01"
+    },
+    {
+      "page": "30",
+      "line": 790,
+      "v": "0.128i p8",
+      "date": "2026-02-03"
+    },
+    {
+      "page": "30",
+      "line": 769,
+      "v": "0.128i p9",
+      "date": "2026-02-04"
+    },
+    {
+      "page": "30",
+      "line": 750,
+      "v": "0.128i p10",
+      "date": "2026-02-09"
+    },
+    {
+      "page": "30",
+      "line": 657,
+      "v": "0.129",
+      "date": "2026-03-03"
+    },
+    {
+      "page": "30",
+      "line": 600,
+      "v": "0.129 p1",
+      "date": "2026-03-05"
+    },
+    {
+      "page": "30",
+      "line": 576,
+      "v": "0.129 p2",
+      "date": "2026-03-06"
+    },
+    {
+      "page": "30",
+      "line": 530,
+      "v": "0.129 p3",
+      "date": "2026-03-15"
+    },
+    {
+      "page": "30",
+      "line": 442,
+      "v": "0.129 p4",
+      "date": "2026-03-17"
+    },
+    {
+      "page": "30",
+      "line": 414,
+      "v": "0.129 p5",
+      "date": "2026-03-18"
+    },
+    {
+      "page": "30",
+      "line": 378,
+      "v": "0.129 p6",
+      "date": "2026-03-21"
+    },
+    {
+      "page": "30",
+      "line": 369,
+      "v": "0.129 p7",
+      "date": "2026-03-24"
+    },
+    {
+      "page": "30",
+      "line": 336,
+      "v": "0.129 p8",
+      "date": "2026-04-07"
+    },
+    {
+      "page": "30",
+      "line": 315,
+      "v": "0.129 p9",
+      "date": "2026-04-08"
+    },
+    {
+      "page": "30",
+      "line": 55,
+      "v": "0.129 p10",
+      "date": "2026-04-10"
+    },
+    {
+      "page": "30",
+      "line": 37,
+      "v": "0.129 p11",
+      "date": "2026-04-11"
+    },
+    {
+      "page": "30",
+      "line": 9,
+      "v": "0.129 p12",
+      "date": "2026-04-18"
+    },
+    {
+      "page": "30",
+      "line": 1,
+      "v": "0.129 p13",
+      "date": "2026-05-02"
+    },
+    {
+      "page": "31",
+      "line": 1375,
+      "v": "0.129 p14",
+      "date": "2026-05-04"
+    },
+    {
+      "page": "31",
+      "line": 1366,
+      "v": "0.129 p15",
+      "date": "2026-05-06"
+    },
+    {
+      "page": "31",
+      "line": 1256,
+      "v": "0.129 p16",
+      "date": "2026-05-08"
+    },
+    {
+      "page": "31",
+      "line": 1245,
+      "v": "0.129a",
+      "date": "2026-05-16"
+    },
+    {
+      "page": "31",
+      "line": 1193,
+      "v": "0.129a p1",
+      "date": "2026-05-18"
+    },
+    {
+      "page": "31",
+      "line": 920,
+      "v": "0.129b",
+      "date": "2026-05-24"
+    },
+    {
+      "page": "31",
+      "line": 912,
+      "v": "0.129b p1",
+      "date": "2026-05-24"
+    },
+    {
+      "page": "31",
+      "line": 900,
+      "v": "0.129b p2",
+      "date": "2026-05-30"
+    },
+    {
+      "page": "31",
+      "line": 838,
+      "v": "0.129c",
+      "date": "2026-05-31"
+    },
+    {
+      "page": "31",
+      "line": 829,
+      "v": "0.129c p1",
+      "date": "2026-05-31"
+    },
+    {
+      "page": "31",
+      "line": 817,
+      "v": "0.129c p2",
+      "date": "2026-05-31"
+    },
+    {
+      "page": "31",
+      "line": 812,
+      "v": "0.129c p3",
+      "date": "2026-06-03"
+    },
+    {
+      "page": "31",
+      "line": 801,
+      "v": "0.129c p4",
+      "date": "2026-06-04"
+    },
+    {
+      "page": "31",
+      "line": 790,
+      "v": "0.129c p5",
+      "date": "2026-06-07"
+    },
+    {
+      "page": "31",
+      "line": 779,
+      "v": "0.129c p5",
+      "date": "2026-06-07"
+    },
+    {
+      "page": "31",
+      "line": 750,
+      "v": "0.129c p6",
+      "date": "2026-06-14"
+    },
+    {
+      "page": "31",
+      "line": 557,
+      "v": "0.129c p7",
+      "date": "2026-06-16"
+    },
+    {
+      "page": "31",
+      "line": 547,
+      "v": "0.129c p8",
+      "date": "2026-06-16"
+    },
+    {
+      "page": "31",
+      "line": 537,
+      "v": "0.129c p9",
+      "date": "2026-06-17"
+    },
+    {
+      "page": "31",
+      "line": 496,
+      "v": "0.129c p10",
+      "date": "2026-06-21"
+    },
+    {
+      "page": "31",
+      "line": 476,
+      "v": "0.129c p11",
+      "date": "2026-06-24"
+    },
+    {
+      "page": "31",
+      "line": 444,
+      "v": "0.129c p12",
+      "date": "2026-06-28"
+    },
+    {
+      "page": "31",
+      "line": 239,
+      "v": "0.129c p13",
+      "date": "2026-07-20"
+    },
+    {
+      "page": "31",
+      "line": 224,
+      "v": "0.129c p14",
+      "date": "2026-07-23"
+    },
+    {
+      "page": "31",
+      "line": 175,
+      "v": "0.129c p15",
+      "date": "2026-07-26"
+    },
+    {
+      "page": "31",
+      "line": 101,
+      "v": "0.129c p16",
+      "date": "2026-07-31"
+    },
+    {
+      "page": "31",
+      "line": 67,
+      "v": "0.129c p17",
+      "date": "2026-08-03"
+    },
+    {
+      "page": "31",
+      "line": 32,
+      "v": "0.129c p18",
+      "date": "2026-08-04"
+    },
+    {
+      "page": "31",
+      "line": 27,
+      "v": "0.129c p19",
+      "date": "2026-08-04"
+    },
+    {
+      "page": "31",
+      "line": 1,
+      "v": "0.129c p20",
+      "date": "2026-08-04"
+    },
+    {
+      "page": "32",
+      "line": 1467,
+      "v": "0.129c p21",
+      "date": "2026-08-16"
+    },
+    {
+      "page": "32",
+      "line": 1426,
+      "v": "0.129c p22",
+      "date": "2026-08-17"
+    },
+    {
+      "page": "32",
+      "line": 1411,
+      "v": "0.129c p23",
+      "date": "2026-08-18"
+    },
+    {
+      "page": "32",
+      "line": 1385,
+      "v": "0.129c p24",
+      "date": "2026-08-25"
+    },
+    {
+      "page": "32",
+      "line": 1344,
+      "v": "0.129c p25",
+      "date": "2026-08-31"
+    },
+    {
+      "page": "32",
+      "line": 1332,
+      "v": "0.129c p26",
+      "date": "2026-09-01"
+    },
+    {
+      "page": "32",
+      "line": 1318,
+      "v": "0.129c p27",
+      "date": "2026-09-02"
+    },
+    {
+      "page": "32",
+      "line": 1311,
+      "v": "0.129d",
+      "date": "2026-09-03"
+    },
+    {
+      "page": "32",
+      "line": 1268,
+      "v": "0.129d p1",
+      "date": "2026-09-11"
+    },
+    {
+      "page": "32",
+      "line": 1204,
+      "v": "0.129d p2",
+      "date": "2026-09-13"
+    },
+    {
+      "page": "32",
+      "line": 1194,
+      "v": "0.129d p3",
+      "date": "2026-09-15"
+    },
+    {
+      "page": "32",
+      "line": 1144,
+      "v": "0.129d p4",
+      "date": "2026-09-24"
+    },
+    {
+      "page": "32",
+      "line": 1066,
+      "v": "0.129e",
+      "date": "2026-09-28"
+    },
+    {
+      "page": "32",
+      "line": 851,
+      "v": "0.129e p1",
+      "date": "2026-10-04"
+    },
+    {
+      "page": "32",
+      "line": 832,
+      "v": "0.129e p2",
+      "date": "2026-10-08"
+    },
+    {
+      "page": "32",
+      "line": 799,
+      "v": "0.129e p3",
+      "date": "2026-10-16"
+    },
+    {
+      "page": "32",
+      "line": 681,
+      "v": "0.129e p4",
+      "date": "2026-10-21"
+    },
+    {
+      "page": "32",
+      "line": 668,
+      "v": "0.129e p5",
+      "date": "2026-10-21"
+    },
+    {
+      "page": "32",
+      "line": 653,
+      "v": "0.129f",
+      "date": "2026-10-30"
+    },
+    {
+      "page": "32",
+      "line": 344,
+      "v": "0.129g",
+      "date": "2026-10-31"
+    },
+    {
+      "page": "32",
+      "line": 324,
+      "v": "0.129g p1",
+      "date": "2026-10-31"
+    },
+    {
+      "page": "32",
+      "line": 276,
+      "v": "0.129g p2",
+      "date": "2026-11-03"
+    },
+    {
+      "page": "32",
+      "line": 95,
+      "v": "0.129g p3",
+      "date": "2026-11-07"
+    },
+    {
+      "page": "32",
+      "line": 1,
+      "v": "0.129g p4",
+      "date": "2026-11-08"
+    },
+    {
+      "page": "33",
+      "line": 544,
+      "v": "0.129g p5",
+      "date": "2026-11-10"
+    },
+    {
+      "page": "33",
+      "line": 530,
+      "v": "0.129h",
+      "date": "2026-11-22"
+    },
+    {
+      "page": "33",
+      "line": 495,
+      "v": "0.129h p1",
+      "date": "2026-11-25"
+    },
+    {
+      "page": "33",
+      "line": 465,
+      "v": "0.129h p2",
+      "date": "2026-11-27"
+    },
+    {
+      "page": "33",
+      "line": 161,
+      "v": "0.129h p3",
+      "date": "2026-11-30"
+    },
+    {
+      "page": "33",
+      "line": 132,
+      "v": "0.129h p4",
+      "date": "2026-11-30"
+    },
+    {
+      "page": "33",
+      "line": 98,
+      "v": "0.129h p5",
+      "date": "2026-12-06"
+    },
+    {
+      "page": "33",
+      "line": 70,
+      "v": "0.129h p6",
+      "date": "2026-12-06"
+    },
+    {
+      "page": "33",
+      "line": 58,
+      "v": "0.129h p7",
+      "date": "2026-12-06"
+    },
+    {
+      "page": "33",
+      "line": 1,
+      "v": "0.129h p8",
+      "date": "2026-12-13"
+    }
+  ]
+}

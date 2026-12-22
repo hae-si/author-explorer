@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { forceManyBody, forceSimulation } from 'd3-force-3d';
-import { aggregateAuthorPairs, createCommunityLayout, overviewEdgeStyles } from '../src/community-layout.js';
+import { aggregateAuthorPairs, createCommunityLayout, overviewEdgeStyles, relationshipCurvature } from '../src/community-layout.js';
 import { createYearLayout } from '../src/year-layout.js';
 
 const nodeSize = { nodeWidth: 47, nodeHeight: 34 };
@@ -15,15 +15,16 @@ test('aggregates typed and reverse edges in one undirected spring with logarithm
   const links = [
     relation('music-out', 'a', 'b', 5), relation('music-in', 'b', 'a', 3),
     relation('contribution', 'b', 'a', 2, 'contribution'), relation('proxy', 'a', 'b', 1, 'proxy'),
+    relation('interaction', 'a', 'b', 2, 'interaction'),
     relation('other', 'c', 'd', 2)
   ];
   const original = structuredClone(links);
   const { pairs, pairByLink } = aggregateAuthorPairs(links);
   assert.equal(pairs.length, 2);
-  assert.deepEqual(pairs.map(({ source, target, weight }) => [source, target, weight]), [['a', 'b', 11], ['c', 'd', 2]]);
+  assert.deepEqual(pairs.map(({ source, target, weight }) => [source, target, weight]), [['a', 'b', 13], ['c', 'd', 2]]);
   assert.equal(pairByLink.get('music-in'), pairByLink.get('proxy'));
   assert.equal(pairs[0].normalized, 1);
-  assert.equal(pairs[1].normalized, Math.log1p(2) / Math.log1p(11));
+  assert.equal(pairs[1].normalized, Math.log1p(2) / Math.log1p(13));
 
   const nodes = authors('abcd').map((node, index) => ({ ...node, x: (index % 2) * 300, y: Math.floor(index / 2) * 500 }));
   const layout = createCommunityLayout(nodes, links, nodeSize);
@@ -39,6 +40,16 @@ test('aggregates typed and reverse edges in one undirected spring with logarithm
   simulation.nodes(replacement).tick();
   assert.ok(replacement[0].vx > 0);
   assert.deepEqual(links, original);
+});
+
+test('all four relationship types fit in distinct curve lanes in both directions', () => {
+  const links = ['music', 'contribution', 'proxy', 'interaction'].flatMap(type => [
+    relation(type + '-out', 'a', 'b', 1, type), relation(type + '-in', 'b', 'a', 1, type)
+  ]);
+  const { pairs: [pair] } = aggregateAuthorPairs(links);
+  const lanes = links.map(link => relationshipCurvature(link, pair) * (link.from === 'a' ? 1 : -1));
+  assert.equal(new Set(lanes).size, 8);
+  assert.ok(lanes.every(curve => Math.abs(curve) <= 0.7 + Number.EPSILON));
 });
 
 test('weighted modularity groups dense author sets, separates their positions and handles isolates', () => {
