@@ -1,5 +1,7 @@
 export const schemaVersion = 1;
 export const dataPage = '梦2记作者关系图/数据.json';
+export const collectivePage = '梦2记作者关系图/集体无意识.json';
+export const fangamePage = '梦2记作者关系图/派生.json';
 export const licensePage = '梦2记作者关系图/许可';
 
 const types = ['music', 'contribution', 'proxy'];

@@ -1,10 +1,10 @@
 梦2记作者关系图 · 上线前安装说明
 
-优先在「梦2记作者关系图/测试」验收，完成后再建立正式入口。可请站长指定现有界面管理员安装 Gadget，由项目维护者负责测试和普通页面文案。
+四视图升级时保留现有正式入口、分类和标签。优先在「梦2记作者关系图/测试」验收，完成后再建立正式入口。可请站长指定现有界面管理员安装 Gadget，由项目维护者负责测试和普通页面文案。
 
 请站长确认
 
-2026-12-15 已通过本站公开 API 确认 MediaWiki 1.47.0 启用 Gadgets，且当前登记列表为空。interface-admin 组具备以下三个界面权限。MediaWiki:Gadgets-definition、图谱 JS/CSS、测试页、正式页、数据页和许可页在核查时均待创建。数据页的站点默认内容模型为维基文本，初装时需显式选为 JSON。
+已安装的站点可复用现有 Gadget 登记与挂载片段。新数据页的内容模型须显式选为 JSON。
 
 - Gadget 安装由具备 editinterface、editsitejs、editsitecss 的站内界面管理员（interface-admin）操作。若由项目维护者亲自安装，请按本站规则临时授予该组。具体页面是 MediaWiki:Gadgets-definition、MediaWiki:Gadget-author-explorer 及其 .js、.css 页面。
 - 给项目维护者编辑「梦2记作者关系图/测试」「梦2记作者关系图」「梦2记作者关系图/许可」的权限。由站长或获准编辑首页、导航的人员添加入口。若指定页面有保护，请确认维护者的实际编辑权限及页面保护级别。
@@ -20,14 +20,14 @@ https://www.mediawiki.org/wiki/Manual:Bot_passwords
 
 安装步骤
 
-1. 创建「梦2记作者关系图/数据.json」，内容模型选 JSON，粘贴 data.json。若新页面默认是维基文本，按站点界面用 Special:ChangeContentModel 转成 JSON，再保存并在未登录状态确认可读。
+1. 新增「梦2记作者关系图/集体无意识.json」和「梦2记作者关系图/派生.json」，分别粘贴 collective.json、fangames.json。首次安装还需创建「梦2记作者关系图/数据.json」，粘贴 data.json。三页内容模型均选 JSON。若新页面默认是维基文本，按站点界面用 Special:ChangeContentModel 转成 JSON，再保存并在未登录状态确认可读。
 2. 创建「梦2记作者关系图/许可」，以维基文本粘贴 licenses.wikitext。
 3. 将两个 Gadget-author-explorer 文件的内容分别保存为 MediaWiki:Gadget-author-explorer.js 和 MediaWiki:Gadget-author-explorer.css。将 gadget-label.wikitext 保存到 MediaWiki:Gadget-author-explorer。
 4. 把 gadget-definition.wikitext 的一行加入 MediaWiki:Gadgets-definition。如果页面为空，先加节标题 == 图谱 ==。旧条目保留。
 5. 把 mount.wikitext 贴到测试页。该片段含专用分类，只在有此分类的普通浏览页面加载。正式页使用同一片段。用访客会话检查测试页、手机皮肤、普通条目及页面历史。
 6. 检查站内数据修订、全量世界和作者目录（含版本筛选）、搜索、三种边、来源跳转及许可页。图谱数据载入失败时页面应标注使用上次载入的版本或随包附带的快照。
-7. Gadget 内嵌菜单背景、边框与箭头。缩略图使用维基 CSP 的 img-src 允许的 HTTPS 素材地址。将 data-asset-base 设为包含 assets/thumbs/ 的上级目录，保留末尾斜杠。本站允许 cdn.jsdelivr.net，可使用固定提交的 https://cdn.jsdelivr.net/gh/hae-si/author-explorer@82fabf66e1c434d440fa645d0ddba92ded641c66/src/。更新快照时同步检查该提交是否包含新缩略图。构建时可用 AUTHOR_EXPLORER_WIKI_ASSET_BASE 写入挂载片段。省略地址时，世界与作者位置显示首字 / ♪。图片署名和许可说明随详情与许可页发布。
+7. Gadget 内嵌菜单背景、边框与箭头。缩略图使用维基 CSP 的 img-src 允许的 HTTPS 素材地址。将 data-asset-base 设为包含 assets/thumbs/、assets/fangames/ 的上级目录，保留末尾斜杠。本站允许 cdn.jsdelivr.net，可使用固定提交的 https://cdn.jsdelivr.net/gh/hae-si/author-explorer@82fabf66e1c434d440fa645d0ddba92ded641c66/src/。更新快照时同步检查该提交是否包含新的世界图、派生标题图和菜单素材，并确认固定提交已包含四个视图的本地图片。构建时可用 AUTHOR_EXPLORER_WIKI_ASSET_BASE 写入挂载片段。省略地址时，节点使用首字、音符、握手图标或作品首字占位。图片署名和许可说明随详情与许可页发布。
 
 启用自动发布前，准备可编辑指定 JSON 页的独立账号。安装 Gadget 需要界面管理员；数据账号的写入验证与发布分开。项目源目录的 README 和部署文档记录了试运行、上线与回滚命令。
 
-从旧 Gadget 升级时，先保存新版 JS，再替换 JSON 数据页。新版兼容早期普通 JSON。大快照的数据页包含压缩后的 JSON 负载，供 Gadget 解包读取。可直接阅读未压缩的 dist/graph.json。
+升级前记录现有 JS、CSS、许可页和数据页的修订号。先建两个新增数据页并确认游客可读，再更新许可页、CSS 与 JS。回滚时恢复原 JS、CSS 和许可页修订。原数据页如有变更，恢复其旧修订。新版兼容早期普通 JSON。大快照的数据页包含压缩后的 JSON 负载，供 Gadget 解包读取。可直接阅读未压缩的 dist/graph.json、dist/collective.json 和 dist/fangames.json。自动发布仅更新梦2记数据页。测试时切换四个视图，检查互动证据、同源双向箭头、致敬方向与作者跳转，确认手机菜单、搜索、世界/作品/作者缩略图与占位正常。

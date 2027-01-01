@@ -9,6 +9,7 @@ import { worldVersionStatus } from '../src/catalog.js';
 import { encodeWikiGraph } from './wiki-wire.mjs';
 import { buildChronicle, filterChronicleLinks } from '../src/chronicle.js';
 import { aggregateAuthorPairs, overviewEdgeStyles } from '../src/community-layout.js';
+import { buildFangameViews } from '../src/fangame-view.js';
 
 const dist = new URL('../dist/', import.meta.url);
 const fallback = JSON.parse(await readFile(new URL('graph.json', dist), 'utf8'));
@@ -16,6 +17,13 @@ const mock = { ...fallback, manifest: { ...fallback.manifest, id: 'browser-live-
 const json = JSON.stringify({ query: { pages: [{ revisions: [{ slots: { main: {
   content: JSON.stringify(encodeWikiGraph(mock))
 } } }] }] } });
+const supplements = new Map();
+for (const [name, file] of [['集体无意识', 'collective'], ['派生', 'fangames']]) {
+  const content = await readFile(new URL('wiki/' + file + '.json', dist), 'utf8');
+  supplements.set('梦2记作者关系图/' + name + '.json', JSON.stringify({
+    query: { pages: [{ revisions: [{ slots: { main: { content } } }] }] }
+  }));
+}
 const pages = new Map([
   ['/', ['index.html', 'text/html']], ['/style.css', ['style.css', 'text/css']],
   ['/explorer.js', ['explorer.js', 'text/javascript']],
@@ -39,9 +47,10 @@ const server = createServer(async (request, response) => {
   }
   if (path === '/api.php') {
     apiReads++;
-    assert.equal(new URL(request.url, 'http://localhost').searchParams.get('titles'), '梦2记作者关系图/数据.json');
+    const title = new URL(request.url, 'http://localhost').searchParams.get('titles');
+    assert.ok(title === '梦2记作者关系图/数据.json' || supplements.has(title));
     response.writeHead(unavailable ? 503 : 200, { 'Content-Type': 'application/json' })
-      .end(unavailable ? '{}' : json);
+      .end(unavailable ? '{}' : supplements.get(title) ?? json);
     return;
   }
   if (path === '/wiki-test' || path === '/ordinary') {
@@ -74,10 +83,10 @@ let launchError;
 browser.on('error', error => { launchError = error; });
 let socket;
 const deadline = setTimeout(() => {
-  console.error('Browser preflight exceeded its 55-second deadline.');
+  console.error('Browser preflight exceeded its 90-second deadline.');
   browser.kill();
   process.exit(1);
-}, 55000);
+}, 90000);
 
 try {
   let port;
@@ -140,6 +149,21 @@ try {
   async function snapshotId() {
     return evaluate("document.querySelector('#author-explorer')?.dataset.snapshot");
   }
+  async function hookThumbDraws() {
+    await evaluate(`(() => {
+      if (window.thumbDraws) return;
+      window.thumbDraws = new Set();
+      const paintImage = CanvasRenderingContext2D.prototype.drawImage;
+      CanvasRenderingContext2D.prototype.drawImage = function (source, ...args) {
+        if (source && source.src) window.thumbDraws.add(source.src);
+        return paintImage.call(this, source, ...args);
+      };
+    })()`);
+  }
+  async function thumbnailDrawn(source) {
+    await waitFor(`[...window.thumbDraws].some(src => src.endsWith(${JSON.stringify(source)}))`,
+      'Canvas thumbnail did not draw: ' + source);
+  }
 
   await command('Page.enable');
   await command('Runtime.enable');
@@ -151,7 +175,7 @@ try {
   assert.equal(apiReads, 1);
   assert.equal(await snapshotId(), 'browser-live-test');
   assert.equal(await evaluate("document.querySelector('#licenses').pathname"), '/license-page');
-  assert.equal(await evaluate("document.querySelector('.snapshot-message') === null"), true);
+  assert.equal(await evaluate("document.querySelector('.snapshot-message').hidden"), true);
   assert.match(await evaluate("getComputedStyle(document.querySelector('.menu-tab-arrow')).backgroundImage"),
     /data:image\/png;base64,/);
   await evaluate("document.querySelector('#toggle-options').click()");
@@ -168,6 +192,23 @@ try {
   assert.match(await evaluate("getComputedStyle(document.querySelector('.menu-tab-arrow')).backgroundImage"),
     /data:image\/png;base64,/);
 
+  // Without data-asset-base the wiki build disables local thumbnails instead of requesting broken URLs.
+  await evaluate("document.querySelector('#toggle-options').click()");
+  await waitFor("document.querySelector('#view-options').hidden", 'Settings panel did not close');
+  const wikiPictured = fallback.nodes.find(node => node.firstWorld?.image);
+  assert.ok(wikiPictured, 'Fallback graph includes author first-world thumbnails');
+  assert.equal(await evaluate("document.querySelectorAll('#authors img.thumb-image').length"), 0);
+  await evaluate("(() => { const select=document.querySelector('#author-select'); select.value=" + JSON.stringify(wikiPictured.id) +
+    "; select.dispatchEvent(new Event('change',{bubbles:true})); })()");
+  await waitFor("document.querySelector('#details .thumb-figure .thumb')", 'Wiki no-base author placeholder missing');
+  assert.equal(await evaluate("document.querySelector('#details img.thumb-image') === null"), true);
+  assert.equal(await evaluate("document.querySelector('#details .thumb-error:not([hidden])') === null"), true);
+  await evaluate("document.querySelector('#toggle-worlds').click()");
+  await waitFor("document.querySelector('#world-results .catalog-world')", 'Wiki no-base world list did not render');
+  assert.equal(await evaluate("document.querySelector('#world-results img.thumb-image') === null"), true);
+  assert.ok(await evaluate("document.querySelector('#world-results .catalog-world .thumb-fallback') !== null"));
+  assert.equal(await evaluate("document.querySelector('#world-results .thumb-error:not([hidden])') === null"), true);
+
   unavailable = true;
   await navigate('/wiki-test');
   assert.equal(await snapshotId(), 'browser-live-test');
@@ -179,14 +220,15 @@ try {
 
   await command('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await navigate('/');
+  await hookThumbDraws();
   assert.equal(await evaluate("document.querySelector('#author-select').options.length"), (fallback.catalog?.authors.length ?? fallback.nodes.length) + 1);
-  assert.deepEqual(await evaluate("[...document.querySelectorAll('.kind-toggle')].map(button => button.dataset.type)"),
-    ['contribution', 'music', 'proxy', 'interaction']);
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('.kind-toggle:not([hidden])')].map(button => button.dataset.type)"),
+    ['contribution', 'music', 'interaction']);
   assert.equal(await evaluate("document.querySelectorAll('input[name=type]').length"), 0);
   assert.equal(await evaluate("document.querySelector('#contribution') === null"), true);
   assert.equal(await evaluate("document.querySelector('#coverage') === null"), true);
-  assert.equal(await evaluate("document.querySelectorAll('.kind-toggle[aria-pressed=true]').length"), 4);
-  assert.equal(await evaluate("document.querySelectorAll('.kind-toggle .kind-square').length"), 4);
+  assert.equal(await evaluate("document.querySelectorAll('.kind-toggle:not([hidden])[aria-pressed=true]').length"), 3);
+  assert.equal(await evaluate("document.querySelectorAll('.kind-toggle:not([hidden]) .kind-square').length"), 3);
   assert.ok(await evaluate(`[...document.querySelectorAll('.kind-toggle')].every(button =>
     getComputedStyle(button).backgroundColor === getComputedStyle(document.querySelector('#edge-display')).backgroundColor &&
     getComputedStyle(button.querySelector('.kind-square')).backgroundColor !== 'rgba(0, 0, 0, 0)')`));
@@ -194,6 +236,7 @@ try {
   assert.equal(await evaluate("document.querySelector('.kind-toggle[data-type=music]').getAttribute('aria-pressed')"), 'false');
   await evaluate("document.querySelector('.kind-toggle[data-type=music]').click()");
   assert.equal(await evaluate("document.querySelector('.kind-toggle[data-type=music]').getAttribute('aria-pressed')"), 'true');
+  await thumbnailDrawn(wikiPictured.firstWorld.image.src);
 
   await evaluate(`(() => {
     const ctx = document.querySelector('#graph canvas').getContext('2d');
@@ -221,7 +264,8 @@ try {
     select.value = ${JSON.stringify(value)};
     select.dispatchEvent(new Event('change', { bubbles: true }));
   })()`);
-  await changeSelect('edge-display', 'all');
+  assert.ok(await evaluate("document.querySelector('#edge-display').nextElementSibling.id === 'show-isolated' && [...document.querySelectorAll('.display-toggles button')].every(el => el.getAttribute('aria-pressed') === 'false')"));
+  await evaluate("document.querySelector('#edge-display').click()");
   const catalogue = buildChronicle(fallback);
   const snapshotLinks = catalogue.links;
   const { pairByLink } = aggregateAuthorPairs(snapshotLinks);
@@ -230,7 +274,7 @@ try {
     'Full view did not paint all relationship arrows');
   assert.equal(await evaluate('window.relationArrows.strong'), overviewCount);
   assert.ok(await evaluate('window.relationArrows.weak > 0'));
-  await changeSelect('edge-display', 'overview');
+  await evaluate("document.querySelector('#edge-display').click()");
   const focusAuthor = fallback.links[0].from;
   const focusName = fallback.nodes.find(node => node.id === focusAuthor).name;
   const directCount = snapshotLinks.filter(link => link.from === focusAuthor || link.to === focusAuthor).length;
@@ -266,8 +310,8 @@ try {
     ['priority', 'never', 'hover', 'select', 'always']);
   assert.equal(await evaluate("document.querySelector('#label-display').value"), 'priority');
   const settingsText = await evaluate("document.querySelector('#view-options').innerText");
-  for (const label of ['语言', '菜单样式', '字体样式', '陈列方式', '方向', '名称显示']) assert.ok(settingsText.includes(label), 'Missing setting: ' + label);
-  for (const excluded of ['渲染模式', '连线方式', '旧版本要素', '路径规划模式', '尺寸差值', '堆叠阈值', '快照与来源']) {
+  for (const label of ['语言', '菜单样式', '字体样式', '方向', '名称显示']) assert.ok(settingsText.includes(label), 'Missing setting: ' + label);
+  for (const excluded of ['陈列方式', '渲染模式', '连线方式', '旧版本要素', '路径规划模式', '尺寸差值', '堆叠阈值', '快照与来源']) {
     assert.ok(!settingsText.includes(excluded), 'Unexpected setting: ' + excluded);
   }
   assert.equal(await evaluate("document.querySelector('#coverage') === null"), true);
@@ -372,6 +416,251 @@ try {
   }
   assert.equal(await evaluate('document.documentElement.scrollWidth'), 390);
   assert.equal(await evaluate("getComputedStyle(document.querySelector('#extra-controls')).display"), 'none');
+  const fan = JSON.parse(await readFile(new URL('fangames.json', dist), 'utf8'));
+  const collective = JSON.parse(await readFile(new URL('collective.json', dist), 'utf8'));
+  const fangameViews = buildFangameViews(fan);
+  const cuConnected = new Set(collective.links.flatMap(link => [link.from, link.to]));
+  const cuPictured = collective.nodes.find(node => node.firstWorld?.image && cuConnected.has(node.id));
+  const cuUnpictured = collective.nodes.find(node => !node.firstWorld?.image);
+  const cuWorld = collective.catalog?.worlds?.find(world => world.image);
+  const picturedWork = fan.works.find(w => w.title === '(COLD)');
+  const missingWork = fan.works.find(w => w.title === 'End');
+  const expectedAuthor = fangameViews.authors.fangames.authors.get('2i9');
+  assert.ok(cuPictured?.firstWorld?.image?.src, 'CU build includes first-world author thumbnails');
+  assert.ok(cuUnpictured, 'CU build includes authors without a first-world thumbnail');
+  assert.ok(cuWorld, 'CU build includes world catalogue thumbnails');
+  assert.ok(picturedWork?.image?.src, 'Fangame data includes the (COLD) title image');
+  assert.ok(missingWork && !missingWork.image, 'End keeps its text placeholder (no borrowed image)');
+  assert.ok(expectedAuthor?.imageWork?.image?.src, 'Fangame author 2i9 has an imageWork');
+  const changeView = async view => {
+    await changeSelect('graph-view', view);
+    await waitFor("document.querySelector('#author-explorer').dataset.view === " + JSON.stringify(view),
+      'View did not load: ' + view);
+  };
+  const kinds = () => evaluate("[...document.querySelectorAll('.kind-toggle:not([hidden])')].map(el => el.dataset.type)");
+  const work = title => String(fan.works.find(w => w.title === title).id);
+  const selectNode = id => changeSelect('author-select', id);
+  await evaluate('window.thumbDraws?.clear()');
+  await changeView('collective');
+  assert.deepEqual(await kinds(), ['contribution', 'music']);
+  assert.equal(await snapshotId(), collective.manifest.id);
+  assert.equal(await evaluate("document.querySelector('#author-select').options.length"), collective.nodes.length + 1);
+  assert.ok(await evaluate("document.querySelector('#chronicle-panel').hidden && document.querySelector('#event-year').parentElement.hidden"));
+  assert.equal(await evaluate("document.querySelector('#event-year').value"), 'all');
+  await thumbnailDrawn(cuPictured.firstWorld.image.src);
+  const music = collective.links.find(link => link.type === 'music');
+  await selectNode(music.from);
+  await evaluate("document.querySelector('#relationships .music').closest('button').click()");
+  assert.ok(await evaluate("document.querySelector('#details .evidence a[href*=\"oldid=\"]') !== null"));
+  await evaluate("document.querySelector('#toggle-authors').click()");
+  await waitFor("document.querySelectorAll('#authors img.thumb-image').length > 0", 'CU author list has no thumbnails');
+  await waitFor("[...document.querySelectorAll('#authors img.thumb-image')].some(image => image.complete && image.naturalWidth > 0)",
+    'CU author list thumbnails did not load');
+  await selectNode(cuPictured.id);
+  await waitFor("document.querySelector('#details img.thumb-image')?.complete && document.querySelector('#details img.thumb-image')?.naturalWidth > 0",
+    'CU author detail thumbnail did not load');
+  assert.match(await evaluate("document.querySelector('#details .thumb-image').getAttribute('src')"),
+    /\/assets\/thumbs\/[\w-]+\.webp$/);
+  assert.match(await evaluate("document.querySelector('#details').innerText"), /图片署名/);
+  assert.match(await evaluate("document.querySelector('#details').innerText"), /Yume Wiki 文件页/);
+  await selectNode(cuUnpictured.id);
+  await waitFor("document.querySelector('#details .thumb-empty .thumb-fallback')", 'CU author without a first world did not show a placeholder');
+  assert.equal(await evaluate("document.querySelector('#details img.thumb-image') === null"), true);
+  await evaluate("document.querySelector('#toggle-worlds').click()");
+  await evaluate("(() => { const scope=document.querySelector('#world-scope'); scope.value='all'; scope.dispatchEvent(new Event('change')); })()");
+  await evaluate("(() => { const search=document.querySelector('#world-search'); search.value=" + JSON.stringify(cuWorld.title) +
+    "; search.dispatchEvent(new Event('input')); })()");
+  await waitFor("document.querySelector('#world-results img.thumb-image')?.complete && document.querySelector('#world-results img.thumb-image')?.naturalWidth > 0",
+    'CU world catalogue thumbnail did not load');
+  assert.match(await evaluate("document.querySelector('#world-results img.thumb-image').getAttribute('src')"),
+    /\/assets\/thumbs\/[\w-]+\.webp$/);
+  assert.ok(await evaluate("document.querySelector('#world-results').innerText.includes(" + JSON.stringify(cuWorld.title) + ")"));
+  await evaluate('window.thumbDraws?.clear()');
+  await changeView('works');
+  await thumbnailDrawn(picturedWork.image.src);
+  assert.deepEqual(await kinds(), ['sameOrigin', 'reference']);
+  assert.ok(await evaluate("document.querySelector('#layout-mode').closest('#filters') && document.querySelector('#show-isolated').closest('#filters')"));
+  assert.equal(await evaluate("document.querySelector('#layout-mode').options[1].textContent"), '按发行年份');
+  await evaluate("window.yearGuides.clear()");
+  await changeSelect('layout-mode', 'year');
+  await waitFor("window.yearGuides.has('2027') && window.yearGuides.has('年份未知')", 'Work release years not drawn');
+  await changeSelect('layout-mode', 'free');
+  await selectNode(work('(COLD)'));
+  await waitFor("document.querySelector('#details img.thumb-image')?.complete && document.querySelector('#details img.thumb-image')?.naturalWidth > 0",
+    'Fangame work detail thumbnail did not load');
+  assert.match(await evaluate("document.querySelector('#details .thumb-image').getAttribute('src')"),
+    /\/assets\/fangames\/[\w-]+\.webp$/);
+  assert.ok(await evaluate("document.querySelector('#details .thumb-image').getAttribute('alt')"));
+  assert.ok(await evaluate("document.querySelector('#details').innerText.includes(" + JSON.stringify('标题画面 · ' + picturedWork.title) + ")"));
+  assert.equal(await evaluate("document.querySelector('#details .thumb-attribution a')?.href"), picturedWork.image.page);
+  assert.ok((await evaluate("document.querySelector('#details').innerText")).includes(picturedWork.image.title));
+  assert.ok((await evaluate("document.querySelector('#details').innerText")).includes(picturedWork.image.rights));
+  await selectNode(work('End'));
+  assert.equal(await evaluate("document.querySelector('#details img.thumb-image') === null"), true);
+  assert.equal(await evaluate("document.querySelector('#details .thumb-fallback')?.textContent"), 'E');
+  await evaluate("document.querySelector('#toggle-worlds').click()");
+  await evaluate("(() => { const search=document.querySelector('#world-search'); search.value=" + JSON.stringify(picturedWork.title) +
+    "; search.dispatchEvent(new Event('input')); })()");
+  await waitFor("document.querySelector('#world-results img.thumb-image')?.complete && document.querySelector('#world-results img.thumb-image')?.naturalWidth > 0",
+    'Fangame work catalogue thumbnail did not load');
+  assert.match(await evaluate("document.querySelector('#world-results img.thumb-image').getAttribute('src')"),
+    /\/assets\/fangames\/[\w-]+\.webp$/);
+  assert.ok(await evaluate("document.querySelector('#world-results').innerText.includes(" + JSON.stringify(picturedWork.title) + ")"));
+  assert.equal(await evaluate('document.documentElement.scrollWidth'), 390);
+  await evaluate("document.querySelector('#show-isolated').click()");
+  assert.equal(await evaluate("document.querySelector('#show-isolated').getAttribute('aria-pressed')"), 'true');
+  await evaluate("document.querySelector('#show-isolated').click()");
+  assert.equal(await evaluate("document.querySelector('#show-isolated').getAttribute('aria-pressed')"), 'false');
+  const noEdges = fan.works.find(w => !fan.references.some(r => r.from === w.id || r.to === w.id) &&
+    !fan.works.some(other => other !== w && other.authors.some(id => w.authors.includes(id))));
+  await selectNode(String(noEdges.id));
+  assert.ok((await evaluate("document.querySelector('#details').innerText")).includes(noEdges.title));
+  await evaluate("document.querySelector('#clear-focus').click()");
+  assert.equal(await evaluate("document.querySelector('#show-isolated').getAttribute('aria-pressed')"), 'false');
+  assert.equal(await evaluate("document.querySelector('#author-select').options.length"), fan.works.length + 1);
+  await selectNode(work('Dream Factory'));
+  await evaluate("document.querySelector('.kind-toggle[data-type=reference]').click()");
+  const sharedCount = await evaluate("document.querySelectorAll('#relationships .sameOrigin').length");
+  assert.ok(sharedCount > 0);
+  await waitFor('window.relationArrows?.strong === ' + sharedCount * 2, 'Shared works did not draw two arrows per link');
+  await evaluate("document.querySelector('.kind-toggle[data-type=reference]').click()");
+  await changeSelect('direction', 'in');
+  assert.ok(await evaluate("document.querySelector('#relationships .sameOrigin') !== null"));
+  await changeSelect('direction', 'out');
+  assert.ok(await evaluate("document.querySelector('#relationships .sameOrigin') !== null"));
+  await evaluate("[...document.querySelectorAll('#relationships .sameOrigin')].find(el=>el.parentNode.innerText.includes('Yume 2kki')).closest('button').click()");
+  assert.match(await evaluate("document.querySelector('#details').innerText"), /Samenika/);
+  assert.match(await evaluate("document.querySelector('#details').innerText"), /Kontena/);
+  await selectNode(work('Demencia'));
+  const demencia = fan.works.find(w => w.title === 'Demencia');
+  if (demencia.image?.src) {
+    await waitFor("document.querySelector('#details img.thumb-image')?.complete && document.querySelector('#details img.thumb-image')?.naturalWidth > 0",
+      'Demencia title image did not load');
+    assert.match(await evaluate("document.querySelector('#details .thumb-image').getAttribute('src')"),
+      /\/assets\/fangames\/[\w-]+\.webp$/);
+    assert.ok(await evaluate("document.querySelector('#details a[href*=DemenciaTS]') !== null"));
+    assert.match(await evaluate("document.querySelector('#details').innerText"), /CC BY-SA 3\.0/);
+  } else {
+    assert.ok(await evaluate("document.querySelector('#details .thumb-fallback').textContent === 'D' && !!document.querySelector('#details a[href*=DemenciaTS]')"));
+  }
+  await selectNode(work('(COLD)'));
+  await evaluate("[...document.querySelectorAll('#relationships .reference')].find(el=>el.parentNode.innerText.includes('If Nil then')).closest('button').click()");
+  assert.match(await evaluate("document.querySelector('#details').innerText"), /Nozomi/);
+  assert.match(await evaluate("document.querySelector('#details').innerText"), /Smiling/);
+  await selectNode(work('Dream Factory'));
+  await evaluate('window.thumbDraws?.clear()');
+  await evaluate("[...document.querySelectorAll('#details button')].find(el=>el.textContent==='2i9').click()");
+  await waitFor("document.querySelector('#author-select').value === '2i9'", 'Work to creator navigation failed');
+  await thumbnailDrawn(expectedAuthor.imageWork.image.src);
+  assert.deepEqual(await kinds(), ['collaboration', 'reference']);
+  assert.equal(await evaluate("document.querySelector('#layout-mode').options[1].textContent"), '按首作发行年份');
+  assert.match(await evaluate("document.querySelector('#details').innerText"), /首作发行年份 · 2007/);
+  await evaluate("window.yearGuides.clear()");
+  await changeSelect('layout-mode', 'year');
+  await waitFor("window.yearGuides.has('2007') && window.yearGuides.has('年份未知')", 'First release years not drawn');
+  await changeSelect('layout-mode', 'free');
+  await waitFor("document.querySelector('#details img.thumb-image')?.complete && document.querySelector('#details img.thumb-image')?.naturalWidth > 0",
+    'Fangame author detail thumbnail did not load');
+  const authorImageSrc = await evaluate("document.querySelector('#details .thumb-image').getAttribute('src')");
+  assert.match(authorImageSrc, /\/assets\/fangames\/[\w-]+\.webp$/);
+  assert.ok(authorImageSrc.endsWith(expectedAuthor.imageWork.image.src), 'Fangame author image is not the earliest available imageWork');
+  assert.ok(await evaluate("document.querySelector('#details .thumb-image').getAttribute('alt')"));
+  assert.ok(await evaluate("document.querySelector('#details').innerText.includes(" + JSON.stringify('标题画面 · ' + expectedAuthor.imageWork.title) + ")"));
+  assert.equal(await evaluate("document.querySelector('#details .thumb-attribution a')?.href"), expectedAuthor.imageWork.image.page);
+  assert.ok((await evaluate("document.querySelector('#details').innerText")).includes(expectedAuthor.imageWork.image.rights));
+  await evaluate("document.querySelector('#toggle-authors').click()");
+  await waitFor("[...document.querySelectorAll('#authors img.thumb-image')].some(image => image.complete && image.naturalWidth > 0)",
+    'Fangame author list thumbnails did not load');
+  assert.match(await evaluate("document.querySelector('#authors img.thumb-image').getAttribute('src')"),
+    /\/assets\/fangames\/[\w-]+\.webp$/);
+  await evaluate("document.querySelector('#toggle-evidence').click()");
+  await waitFor("document.querySelector('#relation-panel') && !document.querySelector('#relation-panel').hidden",
+    'Evidence panel did not reopen after the author list');
+  assert.ok(await evaluate("document.querySelector('#relationships .collaboration') !== null"));
+  await evaluate("document.querySelector('.kind-toggle[data-type=reference]').click()");
+  await waitFor('window.relationArrows?.strong === 22', 'Dream Factory collaboration did not draw 11 double arrows');
+  await evaluate("document.querySelector('.kind-toggle[data-type=reference]').click()");
+  await evaluate("document.querySelector('#clear-focus').click()");
+  assert.equal(await evaluate("document.querySelector('#graph-view').value"), 'authors');
+  await evaluate("const input=document.querySelector('#author-search'); input.value='Samenika'; input.dispatchEvent(new Event('input',{bubbles:true}))");
+  assert.equal(await evaluate("document.querySelector('#search-results li').textContent"), '2i9');
+  await evaluate("document.querySelector('#search-results li').click()");
+  await evaluate("[...document.querySelectorAll('#details button')].find(el=>el.textContent==='梦2记作者').click()");
+  await waitFor("document.querySelector('#author-select').value === '2i9' && document.querySelector('#graph-view').value === '2kki'", 'Cross-game navigation failed');
+  const contributor = fallback.catalog.authors.find(a => a.roles.includes('贡献署名') &&
+    a.roles.every(r => ['作者目录', '贡献署名'].includes(r)));
+  await selectNode(contributor.id);
+  assert.ok(await evaluate("document.querySelector('#details svg path') !== null"));
+  await evaluate("document.querySelector('#toggle-authors').click()");
+  assert.equal(await evaluate("document.querySelectorAll('#authors svg path').length"), 29);
+
+  const ferdy = fallback.nodes.find(node => node.name === 'Ferdy');
+  await selectNode(ferdy.id);
+  await evaluate("[...document.querySelectorAll('#details button')].find(el=>el.textContent==='派生作者').click()");
+  await waitFor("document.querySelector('#author-select').value === 'stheven'", 'Alias navigation failed');
+  await evaluate('window.thumbDraws?.clear()');
+  await changeView('2kki');
+  await thumbnailDrawn(wikiPictured.firstWorld.image.src);
+  const proxy = snapshotLinks.find(link => link.evidence.some(id => catalogue.evidence[id].type === 'proxy'));
+  await selectNode(proxy.from);
+  await evaluate("[...document.querySelectorAll('#relationships .interaction')].find(el=>el.parentNode.innerText.includes(" +
+    JSON.stringify(fallback.nodes.find(node => node.id === proxy.to).name) + ")).closest('button').click()");
+  assert.match(await evaluate("document.querySelector('#details').innerText"), /互动.*证据/);
+  assert.match(await evaluate("document.querySelector('#details').innerText"), /代为实装/);
+  unavailable = false;
+  await navigate('/wiki-test');
+  const before = apiReads;
+  await changeView('collective');
+  await changeView('authors');
+  await changeView('works');
+  assert.equal(apiReads, before + 2);
+  const noBaseWork = fan.works.find(w => w.image?.src);
+  if (noBaseWork) {
+    await selectNode(String(noBaseWork.id));
+    assert.equal(await evaluate("document.querySelector('#details img.thumb-image') === null"), true);
+    assert.ok(await evaluate("document.querySelector('#details .thumb-fallback') !== null"));
+    assert.equal(await evaluate("document.querySelector('#details .thumb-error:not([hidden])') === null"), true);
+    await evaluate("document.querySelector('#clear-focus').click(); document.querySelector('#close-panel').click()");
+  }
+  await evaluate("document.querySelector('#toggle-controls').click()");
+  await changeSelect('language', 'en');
+  assert.equal(await evaluate("document.querySelector('#toggle-worlds').textContent"), 'Game catalogue');
+  assert.equal(await evaluate("document.querySelector('#toggle-authors').textContent"), 'Works');
+  assert.equal(await evaluate("document.documentElement.scrollWidth"), 390);
+  await changeSelect('language', 'zh-Hans');
+  assert.ok(await evaluate("document.querySelector('.snapshot-message').hidden"));
+  assert.equal(await evaluate("document.querySelector('#author-explorer').dataset.view"), 'works');
+  unavailable = true;
+  await evaluate('localStorage.clear()');
+  await navigate('/wiki-test');
+  await changeView('collective');
+  assert.match(await evaluate("document.querySelector('.snapshot-message').innerText"), /随 Gadget/);
+  await changeView('works');
+  assert.match(await evaluate("document.querySelector('.snapshot-message').innerText"), /随 Gadget/);
+  const beforeOffline = apiReads;
+  await command('Page.navigate', { url: new URL('index.html', dist).href });
+  await waitFor("location.protocol === 'file:' && document.querySelector('#version')?.textContent", 'Offline package failed to open');
+  await hookThumbDraws();
+  await changeView('works');
+  await thumbnailDrawn(picturedWork.image.src);
+  await selectNode(work('(COLD)'));
+  await waitFor("document.querySelector('#details img.thumb-image')?.complete && document.querySelector('#details img.thumb-image')?.naturalWidth > 0",
+    'Offline fangame work thumbnail did not load');
+  assert.match(await evaluate("document.querySelector('#details .thumb-image').getAttribute('src')"),
+    /\/assets\/fangames\/[\w-]+\.webp$/);
+  await evaluate('window.thumbDraws?.clear()');
+  await changeView('authors');
+  await thumbnailDrawn(expectedAuthor.imageWork.image.src);
+  await selectNode('2i9');
+  await waitFor("document.querySelector('#details .thumb-image')?.complete && document.querySelector('#details .thumb-image')?.naturalWidth > 0",
+    'Offline fangame author thumbnail did not load');
+  await evaluate('window.thumbDraws?.clear()');
+  await changeView('collective');
+  await thumbnailDrawn(cuPictured.firstWorld.image.src);
+  await evaluate('window.thumbDraws?.clear()');
+  await changeView('2kki');
+  await thumbnailDrawn(wikiPictured.firstWorld.image.src);
+  assert.equal(apiReads, beforeOffline);
   assert.deepEqual(errors, []);
   await changeSelect('language', 'en');
   assert.equal(await evaluate("document.querySelector('#clear-focus').textContent"), 'Reset');
@@ -382,7 +671,7 @@ try {
   assert.equal(await evaluate("document.querySelector('#clear-focus').textContent"), '重設');
   await changeSelect('language', 'zh-Hans');
   await evaluate("document.querySelector('#clear-focus').click()");
-  assert.equal(await evaluate("document.querySelector('#graph-view') === null"), true);
+  assert.equal(await evaluate("document.querySelector('#graph-view').options.length === 4"), true);
   await changeSelect('event-year', '2024');
   await evaluate(`(() => {
     if (document.querySelector('#relation-panel').hidden || document.querySelector('#sidebar').hidden)
@@ -403,7 +692,7 @@ try {
   assert.equal(await evaluate("document.querySelectorAll('#relationships small.interaction').length"), knownInteractions);
   assert.equal(await evaluate("document.querySelectorAll('#relationships small.contribution').length"), 0);
   assert.deepEqual(errors, []);
-  console.log('Browser preflight passed: Wiki fallbacks, mobile, arrows, year layout, thumbnails, menu themes, chronicle, interaction evidence and language controls.');
+  console.log('Browser preflight passed: four views, cross-links, dual arrows, evidence, Wiki fallbacks, mobile, offline, year layout, thumbnails, themes and languages.');
 } finally {
   clearTimeout(deadline);
   socket?.close();

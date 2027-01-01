@@ -28,6 +28,24 @@ test('type and year filters rebuild author-pair weights from matching evidence o
   assert.equal(links[0].weight, 2);
 });
 
+test('proxy evidence merges only by ordered pair and retains source records and dates', () => {
+  const evidence = { first: { type: 'proxy', observations: [{ version: '0.129b' }] },
+    second: { type: 'proxy', observations: [{ version: '0.129b' }] }, meeting: {}, reply: {} };
+  const links = [
+    { id: 'one', type: 'proxy', from: 'a', to: 'b', evidence: ['first', 'second'], weight: 2 },
+    { id: 'two', type: 'interaction', from: 'a', to: 'b', evidence: ['meeting'], weight: 1 },
+    { id: 'three', type: 'interaction', from: 'b', to: 'a', evidence: ['reply'], weight: 1 }
+  ];
+  const result = buildChronicle({ links, evidence, nodes: [{ id: 'a' }, { id: 'b' }] });
+  assert.equal(result.links.length, 2);
+  assert.ok(result.links.every(link => link.type === 'interaction'));
+  assert.deepEqual(result.links.find(link => link.from === 'a').evidence, ['meeting', 'first', 'second']);
+  assert.equal(result.links.find(link => link.from === 'a').weight, 3);
+  assert.deepEqual(filterChronicleLinks(result, new Set(['interaction']), '2026')[0].evidence, ['first', 'second']);
+  assert.equal(result.evidence.first, evidence.first);
+  assert.deepEqual(links[0].evidence, ['first', 'second']);
+});
+
 test('a dated G3 edit stays in the timeline and leaves existing world contribution undated', () => {
   const from = 'wiki-b25laXJva2FtYXJh';
   const to = 'wiki-NzEw';

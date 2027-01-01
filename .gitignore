@@ -1,5 +1,7 @@
-/docs/
+/docs/*
+!/docs/FANGAMES.md
 /dist/
 /node_modules/
 /data/current.json.*.tmp
 /local-reference/
+/scripts/__pycache__/

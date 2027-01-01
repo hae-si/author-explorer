@@ -382,6 +382,29 @@ test('cacheThumbnails writes deduplicated WebP assets, prunes stale files and re
   }
 });
 
+test('cacheThumbnails supports a custom asset prefix and protects other datasets from pruning', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'author-explorer-prefix-'));
+  try {
+    const bytes = Buffer.from('shared-webp-bytes');
+    const hash = thumbnailHash(bytes);
+    await writeFile(join(directory, 'cafebabecafebabe.webp'), 'other dataset');
+    await writeFile(join(directory, 'stale0000000000.webp'), 'stale');
+    const result = await cacheThumbnails(new Map([
+      ['A', { fileTitle: 'File:A.png', src: 'https://yume.wiki/images/a.png', page: 'https://yume.wiki/File:A.png' }]
+    ]), {
+      assetsDir: directory, assetPrefix: 'assets/fangames', keep: ['cafebabecafebabe'],
+      fetchImage: async () => bytes, convert: async buffer => buffer, prune: true
+    });
+    assert.equal(result.thumbnails.get('A').src, 'assets/fangames/' + hash + '.webp');
+    assert.equal(result.stats.pruned, 1);
+    assert.deepEqual((await readdir(directory)).sort(), [
+      'cafebabecafebabe.webp', hash + '.webp'
+    ].sort());
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
 function snapshotFixture() {
   return {
     snapshot: {
@@ -633,6 +656,7 @@ test('buildGraph forwards a local world picture to every author who debuted ther
 
 test('current snapshot covers every catalogue world with cached WebP assets and stays under the wiki budget', async () => {
   const current = JSON.parse(readFileSync(new URL('../data/current.json', import.meta.url), 'utf8'));
+  const unconscious = JSON.parse(readFileSync(new URL('../data/unconscious.json', import.meta.url), 'utf8'));
   const notEmpty = value => typeof value === 'string' && value.trim().length > 0;
   const assetPattern = /^assets\/thumbs\/([0-9a-f]{16})\.webp$/;
   const assertImage = (image, name) => {
@@ -671,6 +695,28 @@ test('current snapshot covers every catalogue world with cached WebP assets and 
   assert.ok(imageSources.length <= cover);
   assert.equal(new Set(imageSources.map(id => current.sources[id].url)).size, imageSources.length);
 
+  // src/assets/thumbs/ is shared by Yume 2kki and Collective Unconscious. Collect both datasets'
+  // references and require the directory to match their union exactly (nothing missing, nothing
+  // left behind by an older run or another dataset).
+  for (const world of unconscious.catalog.worlds) {
+    const image = world.image;
+    assert.ok(image, 'missing Collective Unconscious catalogue thumbnail: ' + world.title);
+    const match = assetPattern.exec(image.src);
+    assert.ok(match, 'Collective Unconscious remote or invalid src for ' + world.title);
+    referencedHashes.add(match[1]);
+    assert.equal(image.page, world.imageSource.url, world.title);
+    assert.ok(notEmpty(image.label) && notEmpty(image.credit) && notEmpty(image.rights), world.title);
+    assert.equal(image.width, 256, world.title);
+    assert.equal(image.height, 192, world.title);
+  }
+  for (const world of unconscious.worlds) {
+    const image = world.image;
+    assert.ok(image, 'missing Collective Unconscious world thumbnail: ' + world.name);
+    const match = assetPattern.exec(image.src);
+    assert.ok(match, 'Collective Unconscious remote or invalid src for ' + world.name);
+    referencedHashes.add(match[1]);
+    assert.ok(Array.isArray(image.sources) && image.sources.length === 1, world.name);
+  }
   const assetsDirectory = new URL('../src/assets/thumbs/', import.meta.url);
   const files = (await readdir(assetsDirectory)).filter(name => name.endsWith('.webp'));
   const referencedFiles = new Set([...referencedHashes].map(hash => hash + '.webp'));

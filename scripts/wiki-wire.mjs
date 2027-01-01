@@ -2,11 +2,15 @@ import { gzipSync, gunzipSync } from 'node:zlib';
 import { validateGraph } from '../src/graph-format.js';
 
 export function encodeWikiGraph(graph) {
-  const json = JSON.stringify(graph);
-  if (Buffer.byteLength(json) <= 1_000_000) return graph;
+  if (Buffer.byteLength(JSON.stringify(graph)) <= 1_000_000) return graph;
+  return compressSnapshot(graph, graph.manifest.id);
+}
+
+export function compressSnapshot(data, snapshot) {
+  const json = JSON.stringify(data);
   const encoded = {
     encoding: 'gzip+base64',
-    snapshot: graph.manifest.id,
+    snapshot,
     payload: gzipSync(json).toString('base64')
   };
   if (encoded.payload.length > 1_000_000) throw Error('Wiki snapshot exceeds the page size budget');

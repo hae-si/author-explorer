@@ -1,4 +1,6 @@
 function versionTuple(value) {
+  const semantic = /^0\.(\d+)\.(\d+)$/.exec(value.trim());
+  if (semantic) return [Number(semantic[1]), Number(semantic[2]), 0];
   const match = /^0\.(\d+)([a-z])?(?:\s+patch\s+(\d+))?$/i.exec(value.trim());
   if (!match) return null;
   return [Number(match[1]), match[2]?.toLowerCase().charCodeAt(0) ?? 0, Number(match[3] ?? 0)];
@@ -28,6 +30,10 @@ export function worldVersionStatus(world, version) {
     if (compare(removed, date) <= 0) return 'absent';
   } else if (world.removedFlag) return 'unknown';
   for (const gap of world.gaps) {
+    if (/^0\.\d+\.\d+$/.test(gap)) {
+      if (compare(versionTuple(gap), date) === 0) return 'absent';
+      continue;
+    }
     const [start, end] = gap.split('-').map(versionTuple);
     if (!start || !end) return 'unknown';
     if (compare(start, date) <= 0 && compare(end, date) > 0) return 'absent';

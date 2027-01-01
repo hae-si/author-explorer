@@ -48,6 +48,19 @@ export function buildChronicle(data) {
     links.set(id, link);
   }
 
+  // Merge the display categories after matching historical implementation records.
+  const interactions = new Map([...links.values()].filter(link => link.type === 'interaction')
+    .map(link => [JSON.stringify([link.from, link.to]), link]));
+  for (const link of links.values()) {
+    if (link.type !== 'proxy') continue;
+    const pair = JSON.stringify([link.from, link.to]);
+    const merged = interactions.get(pair) ?? { ...link, type: 'interaction', id: 'interaction:' + pair, evidence: [] };
+    merged.evidence = [...new Set([...merged.evidence, ...link.evidence])];
+    merged.weight = merged.evidence.length;
+    links.delete(link.id);
+    links.set(merged.id, merged);
+    interactions.set(pair, merged);
+  }
   return { links: [...links.values()], evidence, yearsByEvidence, events, releases: chronicle.releases };
 }
 

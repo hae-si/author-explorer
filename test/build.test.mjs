@@ -1,11 +1,23 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { escapeAttribute, mountWikitext, wikiAssetBase } from '../scripts/build.mjs';
+import { compressSnapshot } from '../scripts/wiki-wire.mjs';
+import { decodeWikiGraph } from '../src/wiki-data.js';
+import { validateFangames } from '../src/fangame-view.js';
+import fan from '../data/fangames.json' with { type: 'json' };
+
+test('supplementary data pages round-trip and reject mismatched batches', async () => {
+  const payload = compressSnapshot(fan, fan.checked);
+  assert.ok(Buffer.byteLength(JSON.stringify(payload)) < 1_000_000);
+  const decoded = await decodeWikiGraph(payload, validateFangames);
+  assert.deepEqual(decoded, fan);
+  await assert.rejects(decodeWikiGraph({ ...payload, snapshot: 'wrong' }, validateFangames), /ID mismatch/);
+});
 
 test('mount.wikitext keeps its default markup when no wiki asset base is configured', () => {
   const plain = mountWikitext();
   assert.equal(plain,
-    '<div id="author-explorer">正在加载梦2记作者关系图。若画布未出现，可查看[[梦2记作者关系图/数据.json|当前快照]]与[['
+    '<div id="author-explorer">正在加载梦日记派生作者关系图。若画布未出现，可查看[[梦2记作者关系图/数据.json|当前快照]]与[['
     + '梦2记作者关系图/许可|署名和许可]]。</div>\n[[Category:作者关系图挂载]]\n');
   assert.equal(plain.includes('data-asset-base'), false);
   assert.equal(mountWikitext('   '), plain);

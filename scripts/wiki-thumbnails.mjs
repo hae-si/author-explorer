@@ -176,7 +176,7 @@ export async function convertThumbnail(buffer, { sharpImpl = sharp } = {}) {
 }
 
 export const thumbnailHash = bytes => createHash('sha256').update(bytes).digest('hex').slice(0, 16);
-export const thumbnailAssetPath = hash => thumbnailAssetPrefix + hash + '.webp';
+export const thumbnailAssetPath = (hash, prefix = thumbnailAssetPrefix) => prefix + hash + '.webp';
 
 async function mapLimit(values, limit, task) {
   let index = 0;
@@ -190,11 +190,19 @@ async function mapLimit(values, limit, task) {
 // src/assets/thumbs by the first 16 hex digits of the WebP SHA-256. Identical WebP bytes (and
 // identical source URLs) are only downloaded, converted and written once.
 export async function cacheThumbnails(thumbnails, {
-  assetsDir = thumbnailAssetDirectory, fetchImage = downloadThumbnail, convert = convertThumbnail,
-  prune = true, log, concurrency = 8
+  assetsDir = thumbnailAssetDirectory, assetPrefix = thumbnailAssetPrefix,
+  fetchImage = downloadThumbnail, convert = convertThumbnail,
+  keep = [], prune = true, log, concurrency = 8
 } = {}) {
   const entries = thumbnails instanceof Map ? [...thumbnails.entries()] : Object.entries(thumbnails ?? {});
   const directory = assetsDir instanceof URL ? fileURLToPath(assetsDir) : String(assetsDir);
+  const prefix = String(assetPrefix).endsWith('/') ? String(assetPrefix) : String(assetPrefix) + '/';
+  // Shared asset directories (thumbs/) hold more than one dataset. `keep` names files that belong
+  // to another dataset (asset path, file name or bare hash) so pruning never removes them.
+  const keepNames = new Set([...(keep ?? [])].map(value => {
+    const name = String(value).split('/').pop();
+    return name.endsWith('.webp') ? name : name + '.webp';
+  }));
   await mkdir(directory, { recursive: true });
   const titlesByRemote = new Map();
   for (const [title, item] of entries) {
@@ -237,7 +245,7 @@ export async function cacheThumbnails(thumbnails, {
   if (prune && !failuresBeforePrune) {
     const used = new Set([...files.keys()].map(hash => hash + '.webp'));
     for (const name of await readdir(directory)) {
-      if (/^[\w-]+\.webp$/.test(name) && !used.has(name)) {
+      if (/^[\w-]+\.webp$/.test(name) && !used.has(name) && !keepNames.has(name)) {
         await rm(join(directory, name), { force: true });
         pruned++;
       }
@@ -250,7 +258,7 @@ export async function cacheThumbnails(thumbnails, {
     if (result?.hash) {
       cached.set(title, {
         fileTitle: item.fileTitle,
-        src: thumbnailAssetPath(result.hash),
+        src: thumbnailAssetPath(result.hash, prefix),
         page: item.page,
         width: thumbnailWidth,
         height: thumbnailHeight
@@ -401,11 +409,50 @@ export async function collectThumbnails(worlds, { request = wikiRequest, retries
   };
 }
 
+// Resolves 256px thumbnails for File: titles directly through prop=imageinfo. Datasets such as
+// Collective Unconscious already record the file page in their source data instead of pageimages.
+export async function collectFileThumbnails(files, { request = wikiRequest, retries = 2, log } = {}) {
+  const titles = [];
+  const seen = new Set();
+  for (const file of files) {
+    const raw = typeof file === 'string' ? file : (file?.fileTitle ?? file?.title);
+    if (typeof raw !== 'string' || !raw.trim()) throw new Error('Invalid file title for thumbnail');
+    const title = normalizeFileTitle(raw);
+    if (!seen.has(title)) {
+      seen.add(title);
+      titles.push(title);
+    }
+  }
+  const images = new Map();
+  for (const batch of batches(titles, fallbackBatchSize)) {
+    const response = await query(request, {
+      action: 'query', prop: 'imageinfo', iiprop: 'url|size', iiurlwidth: String(thumbnailWidth),
+      redirects: '1', titles: batch.join('|'), format: 'json', formatversion: '2'
+    }, retries);
+    const pages = collectPages(response, batch);
+    for (const title of batch) {
+      const info = pages.get(title)?.imageinfo?.[0];
+      if (!info) continue;
+      const src = httpsUrl(info.thumburl) ? info.thumburl : (httpsUrl(info.url) ? info.url : null);
+      if (!src) continue;
+      images.set(title, {
+        fileTitle: title,
+        src,
+        page: httpsUrl(info.descriptionurl) ? info.descriptionurl : filePageUrl(title),
+        width: info.thumbwidth ?? info.width,
+        height: info.thumbheight ?? info.height
+      });
+    }
+    if (log) log(`File thumbnails checked: ${images.size}/${titles.length}`);
+  }
+  return images;
+}
+
 export async function fetchAndCacheThumbnails(worlds, options = {}) {
-  const { request, retries, log, assetsDir, fetchImage, convert, prune, concurrency } = options;
+  const { request, retries, log, assetsDir, assetPrefix, fetchImage, convert, keep, prune, concurrency } = options;
   const collected = await collectThumbnails(worlds, { request, retries, log });
   const cached = await cacheThumbnails(collected.thumbnails, {
-    assetsDir, fetchImage, convert, prune, log, concurrency
+    assetsDir, assetPrefix, fetchImage, convert, keep, prune, log, concurrency
   });
   return {
     thumbnails: cached.thumbnails,
@@ -418,6 +465,13 @@ export async function fetchAndCacheThumbnails(worlds, options = {}) {
       downloadFailures: cached.failures.length
     }
   };
+}
+
+// Local image sources referenced by a world snapshot (catalogue and graph worlds). Other datasets
+// sharing src/assets/thumbs/ add these to `keep` while refreshing their own thumbnails.
+export function worldImageAssetSources(data) {
+  return [...(data?.catalog?.worlds ?? []), ...(data?.worlds ?? [])]
+    .flatMap(world => world.image?.src ? [world.image.src] : []);
 }
 
 export function snapshotDigest({ sources, catalog, facts, authors }) {

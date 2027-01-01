@@ -2,7 +2,8 @@ import { build } from 'esbuild';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { cp, mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import { buildGraph } from './model.mjs';
-import { encodeWikiGraph } from './wiki-wire.mjs';
+import { validateFangames } from '../src/fangame-view.js';
+import { compressSnapshot, encodeWikiGraph } from './wiki-wire.mjs';
 import { dataPage, licensePage, validateGraph } from '../src/graph-format.js';
 
 const root = new URL('../', import.meta.url);
@@ -23,7 +24,7 @@ export function wikiAssetBase(env = process.env) {
 export function mountWikitext(assetBase = '') {
   const base = typeof assetBase === 'string' ? assetBase.trim() : '';
   const attribute = base ? ' data-asset-base="' + escapeAttribute(base) + '"' : '';
-  return '<div id="author-explorer"' + attribute + '>正在加载梦2记作者关系图。若画布未出现，可查看[['
+  return '<div id="author-explorer"' + attribute + '>正在加载梦日记派生作者关系图。若画布未出现，可查看[['
     + dataPage + '|当前快照]]与[[' + licensePage + '|署名和许可]]。</div>\n[[Category:作者关系图挂载]]\n';
 }
 
@@ -31,6 +32,20 @@ export async function main() {
   const current = JSON.parse(await read('data/current.json'));
   const graph = validateGraph({ ...buildGraph(current), catalog: current.catalog });
   const wireGraph = encodeWikiGraph(graph);
+  const cu = JSON.parse(await read('data/unconscious.json'));
+  const collective = validateGraph({ ...buildGraph(cu), catalog: cu.catalog });
+  const fan = validateFangames(JSON.parse(await read('data/fangames.json')));
+  const wireCollective = compressSnapshot(collective, collective.manifest.id);
+  const wireFan = compressSnapshot(fan, fan.checked);
+  const fanIds = new Map(fan.authors.map(author => [author.id, author.id]));
+  const gameIds = new Map(graph.nodes.map(node => [node.name, node.id]));
+  for (const author of fan.authors) {
+    if (!author.identitySource) continue;
+    for (const alias of author.aliases) {
+      const id = gameIds.get(alias);
+      if (id && !fanIds.has(id)) fanIds.set(id, author.id);
+    }
+  }
   const uiSource = path('src/assets/ui/');
   let uiInfo;
   try {
@@ -65,11 +80,17 @@ export async function main() {
     minify: true,
     metafile: true,
     write: false,
-    define: { PILOT_DATA: JSON.stringify(wireGraph), PILOT_SHELL: JSON.stringify(shell),
+    define: { PILOT_DATA: JSON.stringify(wireGraph),
+      VIEW_DIRECTORIES: JSON.stringify({
+        '2kki': graph.nodes.map(node => [node.id, node.id]),
+        collective: collective.nodes.map(node => [node.id, node.id]), authors: [...fanIds]
+      }),
+      COLLECTIVE_DATA: JSON.stringify(wireCollective), FANGAME_DATA: JSON.stringify(wireFan), PILOT_SHELL: JSON.stringify(shell),
       WIKI_BUILD: String(wiki), WIKI_MENU_IMAGES: JSON.stringify(wiki ? menuImages : null) }
   });
 
   const [standalone, wiki] = await Promise.all([bundle(false), bundle(true)]);
+  if (wiki.outputFiles[0].contents.byteLength > 2_000_000) throw Error('Wiki Gadget exceeds the size budget');
   const packages = new Set([...Object.keys(standalone.metafile.inputs), ...Object.keys(wiki.metafile.inputs)]
     .flatMap(input => {
       const locations = [...input.matchAll(/(?:^|\/)node_modules\/((?:@[^/]+\/)?[^/]+)\//g)];
@@ -91,13 +112,17 @@ export async function main() {
   }));
   await writeFile(path('dist/explorer.js'), standalone.outputFiles[0].contents);
   await writeFile(path('dist/graph.json'), JSON.stringify(graph, null, 2) + '\n');
+  await writeFile(path('dist/collective.json'), JSON.stringify(collective) + '\n');
+  await writeFile(path('dist/fangames.json'), JSON.stringify(fan) + '\n');
   await cp(path('src/index.html'), path('dist/index.html'));
   await cp(path('src/style.css'), path('dist/style.css'));
   const assetPattern = /^assets\/(?:thumbs\/[\w-]+\.webp|[\w-]+\.(?:png|webp|jpe?g))$/i;
   const thumbnails = new Set([
+    ...fan.works.flatMap(work => work.image?.src ? [work.image.src] : []),
     ...graph.nodes.flatMap(node => node.firstWorld?.image?.src ? [node.firstWorld.image.src] : []),
+    ...collective.catalog.worlds.flatMap(world => world.image?.src ? [world.image.src] : []),
     ...(graph.catalog?.worlds ?? []).flatMap(world => world.image?.src ? [world.image.src] : [])
-  ].filter(src => assetPattern.test(src)));
+  ].filter(src => assetPattern.test(src) || /^assets\/fangames\/[\w-]+\.webp$/.test(src)));
   for (const base of ['dist/', 'dist/wiki/']) {
     for (const src of thumbnails) {
       const destination = path(base + src);
@@ -127,11 +152,25 @@ export async function main() {
     + 'https://creativecommons.org/licenses/by-nc-sa/4.0/\n'
     + 'Selected wiki text and structured fields in graph.json, the full catalogue, and the evidence panels. '
     + 'The excerpts are shortened and wikitext markup has been removed. Their source pages and revisions appear in the evidence.\n'
-    + 'World thumbnails are cached from Yume Wiki file thumbnails as 256x192 WebP. Copyright belongs to their original authors; '
-    + 'the thumbnail licence is not the CC BY-NC-SA text licence. Each image stores credit, rights and a link to its file page.\n'
+    + 'World thumbnails for Yume 2kki and Collective Unconscious, and fangame title images, are cached from Yume Wiki '
+    + 'file thumbnails as 256x192 WebP. Copyright belongs to their original authors; the thumbnail licence is not the '
+    + 'CC BY-NC-SA text licence. Each image stores credit, rights and a link to its file page; an explicit file-page licence '
+    + 'such as CC BY-SA 3.0 is recorded in the rights text.\n'
     + 'https://yume.wiki/YumeWiki:Copyrights';
   notices.unshift(themeNotice);
-  notices.unshift(wikiNotice);
+  notices.unshift(wikiNotice, '集体无意识 · https://yume.wiki/Collective_Unconscious · ' +
+    collective.manifest.version + '\n派生作品 · ' + fan.source + ' · ' + fan.checked +
+    '\nYume Wiki contributors · CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/' +
+    '\nThis licence covers wiki text and structured fields. Cached world, author and fangame title images keep their own ' +
+    'copyright and file-page licence; their credit and rights are listed below.');
+  for (const { image } of fan.works) {
+    if (image?.src) notices.push([image.title, image.page, image.credit, image.rights].join('\n'));
+  }
+  for (const world of collective.catalog.worlds) {
+    const image = world.image;
+    if (!image?.src) continue;
+    notices.push([world.imageSource?.title ?? image.label ?? world.title, image.page, image.credit, image.rights].join('\n'));
+  }
   const credits = notices.join('\n\n----------------\n\n') + '\n';
   await writeFile(path('dist/third-party.txt'), credits);
 
@@ -139,6 +178,8 @@ export async function main() {
   await writeFile(path('dist/wiki/Gadget-author-explorer.js'), wiki.outputFiles[0].contents);
   await cp(path('src/style.css'), path('dist/wiki/Gadget-author-explorer.css'));
   await writeFile(path('dist/wiki/data.json'), JSON.stringify(wireGraph) + '\n');
+  await writeFile(path('dist/wiki/collective.json'), JSON.stringify(wireCollective) + '\n');
+  await writeFile(path('dist/wiki/fangames.json'), JSON.stringify(wireFan) + '\n');
   await cp(path('deploy/wiki-handoff.txt'), path('dist/wiki/README.txt'));
   await writeFile(path('dist/wiki/gadget-label.wikitext'), '在图谱专页显示梦2记作者关系图。\n');
   await writeFile(path('dist/wiki/licenses.wikitext'), '<pre>\n' + credits.replaceAll('&', '&amp;')

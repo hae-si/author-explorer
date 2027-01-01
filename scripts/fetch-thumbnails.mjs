@@ -3,7 +3,7 @@ import { readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { validateGraph } from '../src/graph-format.js';
 import { buildGraph } from './model.mjs';
-import { attachThumbnails, fetchAndCacheThumbnails } from './wiki-thumbnails.mjs';
+import { attachThumbnails, fetchAndCacheThumbnails, worldImageAssetSources } from './wiki-thumbnails.mjs';
 
 const root = new URL('../', import.meta.url);
 const destination = new URL('data/current.json', root);
@@ -14,8 +14,14 @@ async function main() {
     throw new Error('Snapshot has no catalogue worlds');
   }
   const before = current.snapshot.id;
+  let keep = [];
+  try {
+    keep = worldImageAssetSources(JSON.parse(await readFile(new URL('data/unconscious.json', root), 'utf8')));
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
   const { thumbnails, gaps, stats } = await fetchAndCacheThumbnails(current.catalog.worlds, {
-    log: message => console.log(message)
+    keep, log: message => console.log(message)
   });
   attachThumbnails(current, thumbnails, { gaps });
   const graph = validateGraph({ ...buildGraph(current), catalog: current.catalog });

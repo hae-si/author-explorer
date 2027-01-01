@@ -9,7 +9,7 @@
   --theme-base-bg: #110e1b; --theme-alt-bg: #2b203e; --theme-shadow: #000;
   --theme-base: #eee8fc; --theme-alt: #dcd0ff; --theme-selected-text: #fff6cd; --theme-muted: #c3b8d6;
   --ink: var(--theme-base); --dim: var(--theme-muted); --chrome: var(--theme-alt); --edge: var(--theme-alt);
-  --music: #e2cf8e; --contribution: #d5adb8; --proxy: #adcef6;
+  --music: #e2cf8e; --contribution: #d5adb8; --shared: #adcef6;
   position: relative; isolation: isolate; overflow: hidden;
   min-height: 590px; height: min(900px, 83dvh);
   color: var(--ink); color-scheme: dark;
@@ -69,14 +69,18 @@
 .explorer .extra-controls { display: contents; }
 .explorer :is(.scope-controls,.relationship-controls) { display: flex; gap: 10px 15px; flex-wrap: wrap; align-items: center; }
 .explorer .relationship-controls { justify-content: flex-end; flex-basis: 100%; }
-.explorer #author-select { min-width: clamp(150px, 22vw, 350px); }
+.explorer .display-toggles { display: flex; gap: 7px; flex-wrap: wrap; }
+.explorer #author-select { width: clamp(150px, 22vw, 350px); max-width: 60vw; }
+.explorer #graph-view { max-width: min(60vw, 260px); }
+.explorer #details button { margin: 2px; white-space: normal; overflow-wrap: anywhere; }
 .explorer .search-control { position: relative; }
 .explorer #author-search { width: clamp(105px, 15vw, 220px); }
 .explorer .kinds { display: flex; align-items: center; gap: 8px; border: 0; padding: 0; flex-wrap: wrap; }
 .explorer .kind-toggle { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .explorer .kind-toggle[data-type=music] { --kind-color: var(--music); }
 .explorer .kind-toggle[data-type=contribution] { --kind-color: var(--contribution); }
-.explorer .kind-toggle[data-type=proxy] { --kind-color: var(--proxy); }
+.explorer .kind-toggle:is([data-type=sameOrigin],[data-type=collaboration]) { --kind-color: var(--shared); }
+.explorer .kind-toggle[data-type=reference] { --kind-color: var(--music); }
 .explorer .kind-toggle[data-type=interaction] { --kind-color: #b5d9ac; }
 .explorer .interaction { color: #b5d9ac; }
 .explorer #chronicle-panel { margin-block: .6em; }
@@ -91,7 +95,8 @@
 .explorer .search-results { position: absolute; top: calc(100% + 5px); left: 0; right: 0; min-width: 160px; z-index: 2; padding: 4px 6px; max-height: 220px; overflow: auto; border-width: 6px; border-image: var(--theme-border) 8 round; background-size: 70px; }
 .explorer .search-results li { padding: 5px 7px; cursor: pointer; }
 .explorer .search-results [aria-selected=true] { background-color: var(--theme-alt-bg); color: var(--theme-selected-text); }
-.explorer .music { color: var(--music); } .explorer .contribution { color: var(--contribution); } .explorer .proxy { color: var(--proxy); }
+.explorer .music { color: var(--music); } .explorer .contribution { color: var(--contribution); } .explorer :is(.sameOrigin,.collaboration) { color: var(--shared); }
+.explorer .reference { color: var(--music); }
 .explorer .side-tabs { position: absolute; z-index: 4; right: 0; top: 43%; display: grid; gap: 4px; }
 .explorer .side-tabs button { writing-mode: vertical-rl; min-width: 36px; min-height: 64px; padding: 11px 6px; letter-spacing: .12em; }
 .explorer .sidebar {
@@ -125,6 +130,7 @@
   background: linear-gradient(135deg, var(--theme-alt-bg) 25%, var(--theme-base-bg) 25% 50%, var(--theme-alt-bg) 50% 75%, var(--theme-base-bg) 75%);
   background-size: 8px 8px;
 }
+.explorer .thumb-fallback svg { width: 75%; height: 75%; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
 .explorer .thumb-author .thumb-fallback { font-size: 16px; }
 .explorer .thumb-world .thumb-fallback { font-size: 20px; }
 .explorer .thumb-detail .thumb-fallback { font-size: 34px; }
@@ -201,7 +207,7 @@
   .explorer .mobile-controls-toggle { display: block; }
   .explorer .extra-controls { display: none; flex-basis: 100%; flex-wrap: wrap; justify-content: flex-start; gap: 7px; }
   .explorer .relationship-controls { justify-content: flex-start; }
-  .explorer #author-select { min-width: 110px; }
+  .explorer #author-select { width: min(55vw, 250px); }
   .explorer[data-controls=open] .extra-controls { display: flex; }
   .explorer #graph { top: var(--toolbar-bottom, 72px); }
   .explorer .sidebar { top: 25%; bottom: 10%; }

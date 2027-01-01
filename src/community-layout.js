@@ -5,6 +5,15 @@ const communityGap = 105;
 const goldenAngle = Math.PI * (3 - Math.sqrt(5));
 export const layoutVelocityDecay = 0.4;
 
+export function connectedNodes(nodes, links) {
+  const connected = new Set();
+  for (const link of links) {
+    connected.add(link.from);
+    connected.add(link.to);
+  }
+  return nodes.filter(node => connected.has(node.id));
+}
+
 export function aggregateAuthorPairs(links) {
   const pairs = new Map();
   const pairByLink = new Map();
