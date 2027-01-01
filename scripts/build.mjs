@@ -181,7 +181,7 @@ export async function main() {
   await writeFile(path('dist/wiki/collective.json'), JSON.stringify(wireCollective) + '\n');
   await writeFile(path('dist/wiki/fangames.json'), JSON.stringify(wireFan) + '\n');
   await cp(path('deploy/wiki-handoff.txt'), path('dist/wiki/README.txt'));
-  await writeFile(path('dist/wiki/gadget-label.wikitext'), '在图谱专页显示梦2记作者关系图。\n');
+  await writeFile(path('dist/wiki/gadget-label.wikitext'), '在图谱专页显示梦日记派生作者关系图。\n');
   await writeFile(path('dist/wiki/licenses.wikitext'), '<pre>\n' + credits.replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;').replaceAll('>', '&gt;') + '</pre>\n');
   await writeFile(path('dist/wiki/gadget-definition.wikitext'),

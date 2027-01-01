@@ -10,7 +10,7 @@
 
 771 部作品中有 769 部带标题图，另两部（End、Late july, midsummer）没有 image。769 张标题图已缓存为 `src/assets/fangames/` 下的 256×192 WebP（按内容去重为 768 个文件）；每张图保留文件页、修订、`credit`、`rights` 和 `image.src`。Demencia 的文件页标注 CC BY-SA 3.0，`rights` 记录该许可并链接到许可文本；其余图片未找到明确许可，授权状态以文件页为准。没有标题图的两部作品在画布、目录和详情中使用首字占位。作品详情可打开文件页和许可链接。
 
-运行 `npm run wiki:fangames` 需要 Python 3.9 以上及 curl；采集后会调用 `scripts/fetch-extra-thumbnails.mjs --fangames` 缓存标题图。采集脚本复用 `dist/fangame-sources/` 缓存。新批次使用空缓存目录，避免混用不同日期的页面。先核对目录和待核清单，再运行 `npm test`。`npm run wiki:thumbnails` 会一次刷新梦2记、集体无意识和派生标题图。作者投影入口为 `src/fangame-model.js`。项目界面使用「梦日记派生作者关系图」，现有 Wiki 页面、标签和数据路径待后续迁移。
+运行 `npm run wiki:fangames` 需要 Python 3.9 以上及 curl；采集后会调用 `scripts/fetch-extra-thumbnails.mjs --fangames` 缓存标题图。采集脚本复用 `dist/fangame-sources/` 缓存。新批次使用空缓存目录，避免混用不同日期的页面。先核对目录和待核清单，再运行 `npm test`。`npm run wiki:thumbnails` 会一次刷新梦2记、集体无意识和派生标题图。作者投影入口为 `src/fangame-model.js`。项目界面使用「梦日记派生作者关系图」，Wiki 正式页和 Gadget 标签已更名，数据和许可子页沿用旧路径。
 
 本批作品图生成 539 条同源边和 2,357 条致敬边。作者图生成 156 条合作边和 1,456 条致敬边。已核对 Ruri 与 River、Beloth 与 Rurima、Noyemi K 与 Milica、QMark 与 SpectrumW 等署名。梦2记的 Ferdy 与 Stheven 在派生名录按一人计，世界图保留原始署名和事实。大型作品中，梦2记合并别名后有 138 位制作者，集体无意识补入 bralsra 后有 85 位，Uneven Dream 补入 gummy 与 Hashtag_Underscore 后有 26 位。
 

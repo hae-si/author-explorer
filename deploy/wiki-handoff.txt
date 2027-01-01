@@ -1,13 +1,13 @@
-梦2记作者关系图 · 上线前安装说明
+梦日记派生作者关系图 · 安装与更新说明
 
-四视图升级时保留现有正式入口、分类和标签。优先在「梦2记作者关系图/测试」验收，完成后再建立正式入口。可请站长指定现有界面管理员安装 Gadget，由项目维护者负责测试和普通页面文案。
+正式页为「梦日记派生作者关系图」，旧标题「梦2记作者关系图」重定向至新页。保留现有分类和旧标题下的四个数据及许可子页。优先在「梦2记作者关系图/测试」验收，完成后再建立正式入口。可请站长指定现有界面管理员安装 Gadget，由项目维护者负责测试和普通页面文案。
 
 请站长确认
 
 已安装的站点可复用现有 Gadget 登记与挂载片段。新数据页的内容模型须显式选为 JSON。
 
 - Gadget 安装由具备 editinterface、editsitejs、editsitecss 的站内界面管理员（interface-admin）操作。若由项目维护者亲自安装，请按本站规则临时授予该组。具体页面是 MediaWiki:Gadgets-definition、MediaWiki:Gadget-author-explorer 及其 .js、.css 页面。
-- 给项目维护者编辑「梦2记作者关系图/测试」「梦2记作者关系图」「梦2记作者关系图/许可」的权限。由站长或获准编辑首页、导航的人员添加入口。若指定页面有保护，请确认维护者的实际编辑权限及页面保护级别。
+- 给项目维护者编辑「梦2记作者关系图/测试」「梦日记派生作者关系图」「梦2记作者关系图/许可」的权限。由站长或获准编辑首页、导航的人员添加入口。若指定页面有保护，请确认维护者的实际编辑权限及页面保护级别。
 - 请由站长安排创建普通名字空间中的「梦2记作者关系图/数据.json」，确认主槽内容模型为 JSON、游客可读取。本站公开权限表显示，已注册用户组具备 editcontentmodel。初装可请有权限的账号使用 Special:ChangeContentModel，站方如调整页面保护，按实际保护级别验收。
 - 自动更新可在人工安装验收后再开。专用账号须能通过 Action API 编辑现有的 JSON 数据页，若页面受保护，权限需与保护级别匹配。使用 Special:BotPasswords 签发 API 凭据，核对本站 Special:ListGrants 中的 basic 和 editpage。脚本使用 nocreate 和 assert=user，日常更新无需创建页面、安装 Gadget 或标记机器人编辑。请站长确认从拟用的 GitHub Actions 环境能访问 API。
 - 请确认允许使用的公开 HTTPS 素材目录，托管 dist/wiki/assets/ 后提供基址。素材的署名与授权按各文件来源核对。
@@ -26,7 +26,7 @@ https://www.mediawiki.org/wiki/Manual:Bot_passwords
 4. 把 gadget-definition.wikitext 的一行加入 MediaWiki:Gadgets-definition。如果页面为空，先加节标题 == 图谱 ==。旧条目保留。
 5. 把 mount.wikitext 贴到测试页。该片段含专用分类，只在有此分类的普通浏览页面加载。正式页使用同一片段。用访客会话检查测试页、手机皮肤、普通条目及页面历史。
 6. 检查站内数据修订、全量世界和作者目录（含版本筛选）、搜索、三种边、来源跳转及许可页。图谱数据载入失败时页面应标注使用上次载入的版本或随包附带的快照。
-7. Gadget 内嵌菜单背景、边框与箭头。缩略图使用维基 CSP 的 img-src 允许的 HTTPS 素材地址。将 data-asset-base 设为包含 assets/thumbs/、assets/fangames/ 的上级目录，保留末尾斜杠。本站允许 cdn.jsdelivr.net，可使用固定提交的 https://cdn.jsdelivr.net/gh/hae-si/author-explorer@82fabf66e1c434d440fa645d0ddba92ded641c66/src/。更新快照时同步检查该提交是否包含新的世界图、派生标题图和菜单素材，并确认固定提交已包含四个视图的本地图片。构建时可用 AUTHOR_EXPLORER_WIKI_ASSET_BASE 写入挂载片段。省略地址时，节点使用首字、音符、握手图标或作品首字占位。图片署名和许可说明随详情与许可页发布。
+7. Gadget 内嵌菜单背景、边框与箭头。缩略图使用维基 CSP 的 img-src 允许的 HTTPS 素材地址。将 data-asset-base 设为包含 assets/thumbs/、assets/fangames/ 的上级目录，保留末尾斜杠。本站允许 cdn.jsdelivr.net，可使用固定提交的 https://cdn.jsdelivr.net/gh/hae-si/author-explorer@1ae0ba9d2704012ab644bad6eb88a70a3ff83da5/src/。更新快照时同步检查该提交是否包含新的世界图、派生标题图和菜单素材，并确认固定提交已包含四个视图的本地图片。构建时可用 AUTHOR_EXPLORER_WIKI_ASSET_BASE 写入挂载片段。省略地址时，节点使用首字、音符、握手图标或作品首字占位。图片署名和许可说明随详情与许可页发布。
 
 启用自动发布前，准备可编辑指定 JSON 页的独立账号。安装 Gadget 需要界面管理员；数据账号的写入验证与发布分开。项目源目录的 README 和部署文档记录了试运行、上线与回滚命令。
 

@@ -8,7 +8,7 @@
 
 ## 四个视图
 
-派生目录、署名与致敬记录已采集到 `data/fangames.json`。运行 `npm run wiki:fangames` 可从本地缓存重建数据。超过 15 位制作者的作品保留同源和致敬，不生成派生作者边。Wiki 页面和 Gadget 标签暂沿用原名，待后续迁移。
+派生目录、署名与致敬记录已采集到 `data/fangames.json`。运行 `npm run wiki:fangames` 可从本地缓存重建数据。超过 15 位制作者的作品保留同源和致敬，不生成派生作者边。[Wiki 正式页](https://yume2kkizh.miraheze.org/wiki/梦日记派生作者关系图)和 Gadget 标签已更新为「梦日记派生作者关系图」。旧标题保留重定向，数据及许可页沿用旧路径。
 
 | 视图 | 数据 | 关系 |
 | --- | --- | --- |
