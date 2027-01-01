@@ -1,0 +1,2 @@
+<div id="author-explorer" data-asset-base="https://cdn.jsdelivr.net/gh/hae-si/author-explorer@1ae0ba9d2704012ab644bad6eb88a70a3ff83da5/src/">正在加载梦日记派生作者关系图。若画布未出现，可查看[[梦2记作者关系图/数据.json|当前快照]]与[[梦2记作者关系图/许可|署名和许可]]。</div>
+[[Category:作者关系图挂载]]
