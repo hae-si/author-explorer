@@ -8,7 +8,8 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { worldVersionStatus } from '../src/catalog.js';
 import { encodeWikiGraph } from './wiki-wire.mjs';
 import { buildChronicle, filterChronicleLinks } from '../src/chronicle.js';
-import { aggregateAuthorPairs, overviewEdgeStyles } from '../src/community-layout.js';
+import { nodeMetrics, nodeScales } from '../src/node-size.js';
+import { aggregateAuthorPairs, connectedNodes, overviewEdgeStyles } from '../src/community-layout.js';
 import { buildFangameViews } from '../src/fangame-view.js';
 
 const dist = new URL('../dist/', import.meta.url);
@@ -309,8 +310,39 @@ try {
   assert.deepEqual(await evaluate("[...document.querySelectorAll('#label-display option')].map(option => option.value)"),
     ['priority', 'never', 'hover', 'select', 'always']);
   assert.equal(await evaluate("document.querySelector('#label-display').value"), 'priority');
+  assert.equal(await evaluate("document.querySelector('#node-size').value"), 'pagerank');
+  await evaluate(`window.widths = new Set();
+    const ctx = document.querySelector('#graph canvas').getContext('2d');
+    const stroke = ctx.strokeRect.bind(ctx);
+    ctx.strokeRect = (...args) => {
+      window.widths.add(args[2]);
+      return stroke(...args);
+    };`);
+  await changeSelect('node-size', 'uniform');
+  await waitFor('window.widths.has(47)', 'Uniform node width missing');
+  const metrics = nodeMetrics(fallback.nodes, snapshotLinks, fallback.catalog.worlds.map(world => ({
+    ...world, inSnapshot: worldVersionStatus(world, fallback.manifest.version)
+  })));
+  const visibleNodes = connectedNodes(fallback.nodes, snapshotLinks);
+  for (const mode of ['edges', 'works', 'pagerank']) {
+    await evaluate('window.widths.clear()');
+    await changeSelect('node-size', mode);
+    const scales = nodeScales(metrics, mode);
+    const widths = visibleNodes.map(node => scales.get(node.id) * 47);
+    await waitFor(`window.widths.has(${Math.max(...widths)}) && window.widths.has(${Math.min(...widths)})`,
+      'Missing scaled nodes for ' + mode);
+  }
+  const toggleMusic = "document.querySelector('.kind-toggle[data-type=music]').click()";
+  const rankScales = nodeScales(metrics, 'pagerank');
+  const filteredWidths = connectedNodes(fallback.nodes, snapshotLinks.filter(link => link.type !== 'music'))
+    .map(node => rankScales.get(node.id) * 47);
+  await evaluate('window.widths.clear()');
+  await evaluate(toggleMusic);
+  await waitFor(`window.widths.has(${Math.max(...filteredWidths)}) && window.widths.has(${Math.min(...filteredWidths)})`,
+    'Filtering changed the PageRank sizes');
+  await evaluate(toggleMusic);
   const settingsText = await evaluate("document.querySelector('#view-options').innerText");
-  for (const label of ['语言', '菜单样式', '字体样式', '方向', '名称显示']) assert.ok(settingsText.includes(label), 'Missing setting: ' + label);
+  for (const label of ['语言', '菜单样式', '字体样式', '方向', '节点大小', '名称显示']) assert.ok(settingsText.includes(label), 'Missing setting: ' + label);
   for (const excluded of ['陈列方式', '渲染模式', '连线方式', '旧版本要素', '路径规划模式', '尺寸差值', '堆叠阈值', '快照与来源']) {
     assert.ok(!settingsText.includes(excluded), 'Unexpected setting: ' + excluded);
   }
@@ -476,7 +508,10 @@ try {
     /\/assets\/thumbs\/[\w-]+\.webp$/);
   assert.ok(await evaluate("document.querySelector('#world-results').innerText.includes(" + JSON.stringify(cuWorld.title) + ")"));
   await evaluate('window.thumbDraws?.clear()');
+  await changeSelect('node-size', 'works');
   await changeView('works');
+  assert.ok(await evaluate("document.querySelector('#node-size option[value=works]').disabled"));
+  assert.equal(await evaluate("document.querySelector('#node-size').value"), 'pagerank');
   await thumbnailDrawn(picturedWork.image.src);
   assert.deepEqual(await kinds(), ['sameOrigin', 'reference']);
   assert.ok(await evaluate("document.querySelector('#layout-mode').closest('#filters') && document.querySelector('#show-isolated').closest('#filters')"));
@@ -553,6 +588,8 @@ try {
   await waitFor("document.querySelector('#author-select').value === '2i9'", 'Work to creator navigation failed');
   await thumbnailDrawn(expectedAuthor.imageWork.image.src);
   assert.deepEqual(await kinds(), ['collaboration', 'reference']);
+  assert.equal(await evaluate("document.querySelector('#node-size').value"), 'works');
+  await changeSelect('node-size', 'pagerank');
   assert.equal(await evaluate("document.querySelector('#layout-mode').options[1].textContent"), '按首作发行年份');
   assert.match(await evaluate("document.querySelector('#details').innerText"), /首作发行年份 · 2007/);
   await evaluate("window.yearGuides.clear()");

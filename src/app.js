@@ -1,3 +1,4 @@
+import { nodeMetrics, nodeScales } from './node-size.js';
 import { worldVersionStatus } from './catalog.js';
 import ForceGraph from 'force-graph';
 import { initGraphTouch } from './graph-touch.js';
@@ -119,6 +120,7 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages, loadVi
   const sidebar = byId('sidebar');
   const authorSelect = byId('author-select');
   const searchResults = byId('search-results');
+  const nodeSize = byId('node-size');
   const labelDisplay = byId('label-display');
   const layoutMode = byId('layout-mode');
   const showIsolated = byId('show-isolated');
@@ -149,6 +151,9 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages, loadVi
   const defaultFont = Number.isInteger(defaultFontStyle) && defaultFontStyle >= 0 && defaultFontStyle < 7
     ? defaultFontStyle : 0;
   const storedSettings = readStoredSettings();
+  let sizeMode = [...nodeSize.options].some(option => option.value === storedSettings.nodeSize)
+    ? storedSettings.nodeSize : 'pagerank';
+  nodeSize.value = sizeMode;
   if ([...language.options].some(option => option.value === storedSettings.language)) language.value = storedSettings.language;
   const eventYears = [...new Set([...chronicle.yearsByEvidence.values()].flatMap(years => [...years]))].sort().reverse();
   for (const year of eventYears) eventYear.append(new Option(year, year));
@@ -191,7 +196,7 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages, loadVi
   function storeSettings() {
     try {
       window.localStorage?.setItem(settingsStorageKey, JSON.stringify({
-        menuTheme: currentThemeId, fontStyle: currentFontStyle, language: language.value
+        menuTheme: currentThemeId, fontStyle: currentFontStyle, language: language.value, nodeSize: sizeMode
       }));
     } catch {
       // Storage is optional (private mode, file URLs, embedded previews).
@@ -255,6 +260,17 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages, loadVi
 
   const makeNodes = () => data.nodes.map(author => ({ ...author, roles: authors.get(author.id)?.roles ?? author.roles ?? [] }));
   let graphNodes = makeNodes();
+  let metrics;
+  let scales;
+  function applyNodeSizes() {
+    scales = nodeScales(metrics, nodeSize.value);
+    for (const node of graphNodes) node.sizeScale = scales.get(node.id);
+  }
+  function measureView() {
+    metrics = nodeMetrics(graphNodes, chronicle.links, catalog ? worldDirectory : []);
+    applyNodeSizes();
+  }
+  measureView();
   let layoutNodes = connectedNodes(graphNodes, currentLinks);
   let layout = createCommunityLayout(layoutNodes, currentLinks, { nodeWidth, nodeHeight });
   let nodesById = new Map(layoutNodes.map(node => {
@@ -288,12 +304,15 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages, loadVi
     .graphData({ nodes: sceneNodes, links: graphLinks })
     .backgroundColor('rgba(0,0,0,0)')
     .nodeRelSize(nodeWidth / 2)
+    .nodeVal(node => node.sizeScale ** 2)
     .minZoom(0.035)
     .maxZoom(4.2)
     .nodeCanvasObject(drawNode)
     .nodePointerAreaPaint((node, color, ctx) => {
       ctx.fillStyle = color;
-      ctx.fillRect(node.x - nodeWidth / 2, node.y - nodeHeight / 2, nodeWidth, nodeHeight);
+      const width = nodeWidth * node.sizeScale;
+      const height = nodeHeight * node.sizeScale;
+      ctx.fillRect(node.x - width / 2, node.y - height / 2, width, height);
     })
     .linkVisibility(link => state.edge === link.id || edgeStyles.has(link.id))
     .linkColor(link => {
@@ -459,21 +478,23 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages, loadVi
     const selected = state.author === node.id;
     const hovered = state.hover === node.id;
     const image = photos.get(node.id);
-    const x = node.x - nodeWidth / 2;
-    const y = node.y - nodeHeight / 2;
+    const width = nodeWidth * node.sizeScale;
+    const height = nodeHeight * node.sizeScale;
+    const x = node.x - width / 2;
+    const y = node.y - height / 2;
     ctx.save();
     ctx.globalAlpha = activeNodes.has(node.id) || hovered ? 1 : 0.2;
     ctx.fillStyle = '#332746';
-    ctx.fillRect(x, y, nodeWidth, nodeHeight);
+    ctx.fillRect(x, y, width, height);
     if (image?.complete && image.naturalWidth) {
       const cropHeight = Math.min(image.naturalHeight, image.naturalWidth * nodeHeight / nodeWidth);
       const cropWidth = cropHeight * nodeWidth / nodeHeight;
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(image, (image.naturalWidth - cropWidth) / 2, (image.naturalHeight - cropHeight) / 2,
-        cropWidth, cropHeight, x, y, nodeWidth, nodeHeight);
+        cropWidth, cropHeight, x, y, width, height);
     } else {
       ctx.fillStyle = '#483858';
-      for (let step = 4; step < nodeWidth - 4; step += 6) ctx.fillRect(x + step, y + 4, 1, nodeHeight - 8);
+      for (let step = 4; step < width - 4; step += 6) ctx.fillRect(x + step, y + 4, 1, height - 8);
       if (isContributorWithoutWorld(node)) {
         ctx.translate(node.x - 12, node.y - 12);
         ctx.strokeStyle = '#e9d9ff';
@@ -492,9 +513,9 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages, loadVi
     }
     ctx.strokeStyle = selected ? '#fff1a3' : (hovered ? '#f5e9ff' : '#a797c7');
     ctx.lineWidth = (selected || hovered ? 2.2 : 1.1) / scale;
-    ctx.strokeRect(x, y, nodeWidth, nodeHeight);
+    ctx.strokeRect(x, y, width, height);
     if (labelVisible(node, selected, hovered, scale)) {
-      drawExplorerCaption(ctx, node.name, node.x, node.y, nodeWidth - 3,
+      drawExplorerCaption(ctx, node.name, node.x, node.y, width - 3,
         Math.max(7, 12 / scale), selected || hovered ? canvasPalette.alt : canvasPalette.base);
     }
     ctx.restore();
@@ -581,7 +602,7 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages, loadVi
     for (const node of priorityNodes) {
       if (!activeNodes.has(node.id) || node.id === state.author || node.id === state.hover) continue;
       if (scale < 0.24 && layout.authors.get(node.id).rank !== 0) continue;
-      const y = node.y + nodeHeight / 2 + 7 / scale;
+      const y = node.y + nodeHeight * node.sizeScale / 2 + 7 / scale;
       const width = Math.min(76 / scale, ctx.measureText(node.name).width);
       const box = { x: node.x, y, width };
       if (boxes.some(other => Math.abs(other.x - box.x) < (other.width + box.width) / 2 + 4 / scale &&
@@ -786,7 +807,7 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages, loadVi
       if (isolated) {
         const author = authors.get(isolated);
         const y = byYear ? yearLayout.target(author) : 0;
-        sceneNodes = [{ ...author, x: 0, y, fx: 0, fy: y }];
+        sceneNodes = [{ ...author, sizeScale: scales.get(isolated) ?? 1, x: 0, y, fx: 0, fy: y }];
       } else {
         sceneNodes = layoutNodes;
         if (byYear) for (const node of sceneNodes) node.y = yearLayout.limit(node, node.y);
@@ -1277,6 +1298,8 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages, loadVi
   function updateViewControls() {
     const works = view === 'works';
     const fan = Boolean(data.fangames);
+    nodeSize.options[2].disabled = works;
+    nodeSize.value = works && sizeMode === 'works' ? 'pagerank' : sizeMode;
     byId('toggle-authors').textContent = localize(works ? '作品' : '作者');
     byId('toggle-worlds').textContent = localize(fan ? '作品目录' : '世界');
     authorSelect.parentElement.firstChild.nodeValue = localize(works ? '作品' : '作者') + ' ';
@@ -1335,6 +1358,7 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages, loadVi
     yearLayout = createYearLayout(authorDirectory);
     freePositions.clear();
     graphNodes = makeNodes();
+    measureView();
     loadPhotos();
     renderSnapshotLabel();
     showMessage(note);
@@ -1457,6 +1481,13 @@ export function mountExplorer(root, data, { licenseUrl, note, menuImages, loadVi
     applyMenuTheme(currentThemeId, Number(fontStyleSelect.value));
     storeSettings();
     graph.nodeCanvasObject(drawNode);
+  });
+  nodeSize.addEventListener('change', () => {
+    sizeMode = nodeSize.value;
+    storeSettings();
+    applyNodeSizes();
+    rebuildLayout();
+    fitView();
   });
   labelDisplay.addEventListener('change', () => graph.nodeCanvasObject(drawNode));
   byId('fit-view').addEventListener('click', () => fitView());

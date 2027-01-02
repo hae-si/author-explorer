@@ -80,6 +80,10 @@ const messages = new Map(`搜索|搜尋|検索|Search
 方向|方向|方向|Direction
 流出|流出|出る関係|Outgoing
 流入|流入|入る関係|Incoming
+节点大小|節點大小|ノードの大きさ|Node size
+边数|邊數|辺の数|Edge count
+作品数|作品數|作品数|Work count
+统一|統一|均一|Uniform
 名称显示|名稱顯示|名前の表示|Name labels
 优先显示重要作者|優先顯示重要作者|主要な作者を優先|Prioritize key authors
 始终隐藏|一律隱藏|常に非表示|Always hide

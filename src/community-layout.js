@@ -136,9 +136,11 @@ export function createCommunityLayout(nodes, links, { nodeWidth, nodeHeight }) {
     }
   }
 
+  const scales = new Map(nodes.map(node => [node.id, node.sizeScale ?? 1]));
+  const scale = id => scales.get(id) ?? 1;
   const nodeRadius = Math.hypot(nodeWidth, nodeHeight) / 2;
   const hubSpace = id => Math.min(15, 3 * Math.log2(1 + degree(id)));
-  const collisionRadius = node => nodeRadius + 5 + hubSpace(node.id);
+  const collisionRadius = node => nodeRadius * scale(node.id) + 5 + hubSpace(node.id);
   const charge = node => -260 - 16 * Math.min(30, degree(node.id));
   const springs = pairs.map(({ source, target, normalized }) => {
     const from = authors.get(source).community;
@@ -169,6 +171,7 @@ export function createCommunityLayout(nodes, links, { nodeWidth, nodeHeight }) {
 
   function createPlacementForce({ isYear, yearLayout }) {
     let activeNodes = [];
+    const maxWidth = nodeWidth * Math.max(1, ...scales.values());
     const force = alpha => {
       const byYear = isYear();
       for (const node of activeNodes) {
@@ -189,7 +192,8 @@ export function createCommunityLayout(nodes, links, { nodeWidth, nodeHeight }) {
       const retention = 1 - layoutVelocityDecay;
       const projected = activeNodes.map(node => ({
         node, x: node.fx ?? node.x + node.vx * retention, y: node.fy ?? node.y + node.vy * retention,
-        halfWidth: (nodeWidth + hubSpace(node.id)) / 2
+        halfWidth: (nodeWidth * scale(node.id) + hubSpace(node.id)) / 2,
+        halfHeight: nodeHeight * scale(node.id) / 2
       }));
       const padding = 8;
       for (let pass = 0; pass < 4; pass++) {
@@ -200,10 +204,10 @@ export function createCommunityLayout(nodes, links, { nodeWidth, nodeHeight }) {
           const left = projected[i];
           for (let j = i + 1; j < projected.length; j++) {
             const right = projected[j];
-            if (sortedX[j] - left.x >= nodeWidth + padding + 15) break;
+            if (sortedX[j] - left.x >= maxWidth + padding + 15) break;
             const gap = right.x - left.x;
             const overlap = left.halfWidth + right.halfWidth + padding - gap;
-            if (overlap <= 0 || Math.abs(left.y - right.y) >= nodeHeight + padding) continue;
+            if (overlap <= 0 || Math.abs(left.y - right.y) >= left.halfHeight + right.halfHeight + padding) continue;
             const leftFixed = left.node.fx != null;
             const rightFixed = right.node.fx != null;
             if (leftFixed && rightFixed) continue;
